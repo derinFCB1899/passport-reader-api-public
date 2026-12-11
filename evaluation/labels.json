@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "de-2005": {"given_names":"ERIKA","surname":"MUSTERMANN","passport_number":"122066666","nationality":"D","birth_date":"640812","sex":"F","expiry_date":"151101"},
+    "de-2017": {"given_names":"ERIKA","surname":"MUSTERMANN","passport_number":"C01X00T47","nationality":"D","birth_date":"640812","sex":"F","expiry_date":"270228"},
+    "kaya": {"given_names":"LARA","surname":"KAYA","passport_number":"XK4836729","nationality":"UTO","birth_date":"930615","sex":"F","expiry_date":"320831"},
+    "demir": {"given_names":"CAN EFE","surname":"DEMIR","passport_number":"TA7953268","nationality":"UTO","birth_date":"880929","sex":"M","expiry_date":"300214"}
+  },
+  "cases": [
+    {"file":"de-2005.jpg","group":"official_specimen","profile":"de-2005","hidden":[]},
+    {"file":"de-2017.jpg","group":"official_specimen","profile":"de-2017","hidden":[]},
+    {"file":"kaya.png","group":"synthetic","profile":"kaya","hidden":[]},
+    {"file":"demir.png","group":"synthetic","profile":"demir","hidden":[]},
+    {"file":"demir-blur.jpg","group":"synthetic","profile":"demir","hidden":[]},
+    {"file":"kaya-names-hidden.png","group":"synthetic","profile":"kaya","hidden":["given_names","surname"]},
+    {"file":"kaya-visual-zone.png","group":"synthetic","profile":"kaya","hidden":[]},
+    {"file":"blank.png","group":"negative_control","profile":"kaya","hidden":["given_names","surname","passport_number","nationality","birth_date","sex","expiry_date"]}
+  ]
+}
