@@ -8,6 +8,7 @@ import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from itertools import groupby
 from pathlib import Path
 
@@ -119,6 +120,11 @@ class Piece:
     stop: int
     alphabet: str
 
+    def strip(self, view):
+        """Use the same crop and initial scale for every OCR recognizer."""
+        crop = view.crop(self.row.box(self.start, self.stop))
+        return crop.resize((round(crop.width * 44 / crop.height), 44), Image.Resampling.BICUBIC)
+
 
 def _pieces(rows, mask):
     pieces = []
@@ -162,23 +168,32 @@ def _pieces(rows, mask):
     return pieces
 
 
-def _recognize(binary, view, pieces):
+def accepted_text(piece, value, confidence):
+    """Apply fixed field gates. Confidence is a score on the recognizer's 0–100 scale."""
+    threshold = 60 if piece.alphabet == LETTERS else 35
+    if (len(value) == piece.stop - piece.start and confidence >= threshold
+            and all(char in piece.alphabet for char in value)):
+        return value
+    return None
+
+
+def _recognize(binary, view, pieces, *, tessdata_dir=None, accept=accepted_text):
     """Read each field in its own row. Keep word confidence and exact cell count."""
     results = {}
     for alphabet, group in groupby(sorted(pieces, key=lambda p: p.alphabet), key=lambda p: p.alphabet):
         group = list(group)
-        strips = []
-        for piece in group:
-            crop = view.crop(piece.row.box(piece.start, piece.stop))
-            strips.append(crop.resize((round(crop.width * 44 / crop.height), 44), Image.Resampling.BICUBIC))
+        strips = [piece.strip(view) for piece in group]
         spacing = 86
         sheet = Image.new("L", (max(im.width for im in strips) + 56, len(group) * spacing), 255)
         for index, strip in enumerate(strips):
             sheet.paste(strip, (28, spacing * index + 20))
         stream = io.BytesIO()
         sheet.save(stream, "PNG")
-        command = [binary, "stdin", "stdout", "-l", "eng", "--oem", "1", "--psm", "6",
-                   "-c", "tessedit_char_whitelist=" + alphabet, "tsv"]
+        command = [binary, "stdin", "stdout"]
+        if tessdata_dir is not None:
+            command.extend(["--tessdata-dir", str(tessdata_dir)])
+        command.extend(["-l", "eng", "--oem", "1", "--psm", "6",
+                        "-c", "tessedit_char_whitelist=" + alphabet, "tsv"])
         try:
             proc = subprocess.run(command, input=stream.getvalue(), capture_output=True, timeout=10, check=True)
         except (OSError, subprocess.SubprocessError) as error:
@@ -197,12 +212,14 @@ def _recognize(binary, view, pieces):
                 first_cell_end = 28 + strips[index].width / 5
                 results[piece] = "P" if value.startswith("P") and tokens[0][2] < first_cell_end else None
                 continue
-            threshold = 60 if alphabet == LETTERS else 35
-            supported = (len(value) == piece.stop - piece.start and tokens
-                         and min(t[1] for t in tokens) >= threshold
-                         and all(c in alphabet for c in value))
-            results[piece] = value if supported else None
+            confidence = min((t[1] for t in tokens), default=-1)
+            results[piece] = accept(piece, value, confidence)
     return results
+
+
+def tesseract_recognizer(tessdata_dir=None):
+    """Bind one recognizer to a weight directory without changing process state."""
+    return partial(_recognize, _binary(), tessdata_dir=tessdata_dir)
 
 
 def _checked(value, digit):
@@ -245,12 +262,12 @@ def _validated(values, row_count):
     return fields
 
 
-def _read(binary, view, mask):
+def _read(recognizer, view, mask):
     rows = _rows(mask)
     if not rows:
         return dict.fromkeys(FIELDS)
     pieces = _pieces(rows, mask)
-    readings = _recognize(binary, view, pieces)
+    readings = recognizer(view, pieces)
     grouped = defaultdict(list)
     for piece, text in readings.items():
         grouped[piece.field].append(text)
@@ -258,9 +275,10 @@ def _read(binary, view, mask):
     return _validated(values, len(rows))
 
 
-def extract(image: Image.Image) -> dict[str, str | None]:
+def extract(image: Image.Image, *, recognizer=None) -> dict[str, str | None]:
     """Return agreed, validated MRZ values. Dates preserve their printed YYMMDD."""
-    binary = _binary()
+    if recognizer is None:
+        recognizer = tesseract_recognizer()
     gray = ImageOps.exif_transpose(image).convert("L")
     # The upright data page places its two MRZ lines at the bottom. Exclude the
     # portrait and most visual fields before looking for a fixed-width grid.
@@ -270,7 +288,7 @@ def extract(image: Image.Image) -> dict[str, str | None]:
         return dict.fromkeys(FIELDS)
     gray = gray.resize((target_width, max(1, round(gray.height * target_width / gray.width))), Image.Resampling.LANCZOS)
     contrast = ImageChops.subtract(gray.filter(ImageFilter.BoxBlur(max(4, target_width // 100))), gray)
-    first = _read(binary, gray, contrast.point(lambda v: 255 if v > 40 else 0))
+    first = _read(recognizer, gray, contrast.point(lambda v: 255 if v > 40 else 0))
     enhanced = ImageEnhance.Contrast(gray).enhance(1.3)
-    second = _read(binary, enhanced, contrast.point(lambda v: 255 if v > 42 else 0))
+    second = _read(recognizer, enhanced, contrast.point(lambda v: 255 if v > 42 else 0))
     return {k: first[k] if first[k] == second[k] else None for k in FIELDS}

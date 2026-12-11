@@ -1,0 +1,649 @@
+{
+  "measured_at_utc": "2026-12-11T13:28:13.711571+00:00",
+  "configuration": "tesseract-td3",
+  "model": {
+    "id": "tesseract-td3",
+    "revision": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_mib": 16108,
+    "gpu_inventory": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 596.49",
+    "python": "3.13.1",
+    "packages": {
+      "Pillow": "12.3.0",
+      "fastapi": "0.124.0",
+      "starlette": "0.50.0",
+      "pydantic": "2.12.4",
+      "httpx": "0.28.1",
+      "python-multipart": "0.0.32",
+      "psutil": "7.2.2",
+      "huggingface-hub": "0.36.0"
+    },
+    "source_sha256": {
+      "passport_reader/__init__.py": "23140f32b0b0b33bb3645c19d76f12d0725a747f3a86a8f98049ca58db4f6d0f",
+      "passport_reader/api.py": "8f10536d4556bdb6e60daf692b912bb630db7421ab5fe05486a055dbaaa771dd",
+      "passport_reader/config.py": "96b6e5c39e39c5526dd7729a990b57a32b53b29e79dd23aafeb75cbe8cabeeb0",
+      "passport_reader/engine.py": "c5fa4ba5c7e5a94561303ffd13571883a60469c2ca14143661997068937302fa",
+      "passport_reader/ocr.py": "dd16610447c51004a8a6c5059640b0451b33f8fe7c68851a7ef850c2b43c3bea",
+      "passport_reader/registry.py": "4f5de20a1f610657131d516e339f0af727a66d31fe0c7ffb16d4e710c66dccab",
+      "passport_reader/reliability.py": "a80f9663abce3e8a3e1b306f725e99c71b33bafb9dcdfa96a746dcd34621266c",
+      "passport_reader/schema.py": "962fead0b7dc1db47fcb146f1828b6b982dbafb6cef617a550db08d37217a9e5",
+      "passport_reader/td3.py": "8844e254fc379f609ac8b41a81805d8151b2b08bb348a5bba292050ddd82818d",
+      "passport_reader/vlm.py": "9aed501831f3a4f5fd5e3cb88c77be1556d5cfe568767a66971e0a9bd96e6c89",
+      "benchmarks/__init__.py": "3ea3f0661444e1c48cf2d6ff616d6ef8430848f07bd0da21130c95cf79332e6d",
+      "benchmarks/ablation.py": "e700ab1a44ce44c6b00477ee70eef82f94eab55f9534da01ae9bfd2293164860",
+      "benchmarks/evaluate.py": "ea34d967173c6ca3c55597fa5074b56226c1b8161453e38394bdf235b21ac299",
+      "benchmarks/metrics.py": "349a65a733b5462fbadad9f952c3c4693178cdc804b7e5b47bd0cd98730b1927",
+      "benchmarks/reporting.py": "30d8993a9b2511962d2a1525d68f234bba248bd5a0f8ce03adc0804c4656cc98"
+    },
+    "requested_settings": {
+      "PASSPORT_DEVICE": null,
+      "PASSPORT_PRECISION": null,
+      "PASSPORT_MODELS": null,
+      "PASSPORT_DEFAULT_MODEL": null
+    },
+    "tesseract_version": "tesseract v5.4.0.20240606",
+    "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "device_used": "cpu",
+    "loaded_runtime": {
+      "backend": "tesseract",
+      "device": "cpu",
+      "revision": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    }
+  },
+  "dataset": {
+    "version": "official-mustermann-v2",
+    "manifest_sha256": "204e2e1b7c181ec1d9c368f45651c7363f8f2c505ed8c76371756ee733283530",
+    "split": "development",
+    "images": 2,
+    "source_groups": 1
+  },
+  "completed_images": 2,
+  "cases": [
+    {
+      "file": "samples/de-2005.jpg",
+      "group": "erika-mustermann",
+      "split": "development",
+      "condition": "official_specimen",
+      "layout": "germany-2005",
+      "sha256": "56f7b482d22386e0a5d3bbdd68e2ed41ae531a6dee692ed078f169719471221d",
+      "source": "https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2005.jpg",
+      "expected": {
+        "document_type": "passport",
+        "surname": "MUSTERMANN",
+        "given_names": "ERIKA",
+        "passport_number": "122066666",
+        "nationality": "D",
+        "issuing_country": "D",
+        "sex": "F",
+        "date_of_birth": "1964-08-12",
+        "date_of_issue": "2005-11-02",
+        "date_of_expiry": "2015-11-01",
+        "place_of_birth": "BERLIN",
+        "mrz": [
+          "P<D<<MUSTERMANN<<ERIKA<<<<<<<<<<<<<<<<<<<<<<",
+          "1220666665D<<6408125F1511011<<<<<<<<<<<<<<<0"
+        ]
+      },
+      "unavailable": {},
+      "actual": {
+        "given_names": "ERIKA",
+        "surname": "MUSTERMANN",
+        "passport_number": "122066666",
+        "nationality": "D",
+        "date_of_birth": null,
+        "sex": null,
+        "date_of_issue": null,
+        "date_of_expiry": null,
+        "issuing_country": "D",
+        "place_of_birth": null,
+        "mrz": null,
+        "document_type": "passport"
+      },
+      "sources": {
+        "document_type": [
+          "mrz"
+        ],
+        "given_names": [
+          "mrz"
+        ],
+        "surname": [
+          "mrz"
+        ],
+        "passport_number": [
+          "mrz"
+        ],
+        "nationality": [
+          "mrz"
+        ],
+        "date_of_birth": [
+          "mrz"
+        ],
+        "sex": [],
+        "date_of_issue": [],
+        "date_of_expiry": [
+          "mrz"
+        ],
+        "issuing_country": [
+          "mrz"
+        ],
+        "place_of_birth": [],
+        "mrz": [
+          "mrz"
+        ]
+      },
+      "states": {
+        "document_type": "accepted",
+        "given_names": "accepted",
+        "surname": "accepted",
+        "passport_number": "accepted",
+        "nationality": "accepted",
+        "date_of_birth": "ambiguous",
+        "sex": "unreadable",
+        "date_of_issue": "unsupported",
+        "date_of_expiry": "ambiguous",
+        "issuing_country": "accepted",
+        "place_of_birth": "unsupported",
+        "mrz": "unreadable"
+      },
+      "checks": {
+        "passport_number": true,
+        "date_of_birth": true,
+        "date_of_expiry": true,
+        "optional_data": true,
+        "composite": null
+      },
+      "status": "partial",
+      "api_request_ms": 7154.698,
+      "processing_time_ms": 7145.814,
+      "outcomes": {
+        "document_type": "exact",
+        "given_names": "exact",
+        "surname": "exact",
+        "passport_number": "exact",
+        "nationality": "exact",
+        "date_of_birth": "missed",
+        "sex": "missed",
+        "date_of_issue": "missed",
+        "date_of_expiry": "missed",
+        "issuing_country": "exact",
+        "place_of_birth": "missed",
+        "mrz": "missed"
+      }
+    },
+    {
+      "file": "samples/de-2017.jpg",
+      "group": "erika-mustermann",
+      "split": "development",
+      "condition": "official_specimen",
+      "layout": "germany-2017",
+      "sha256": "10cac226b35d00337bef6725481f91b7c3127b4d7b0901194b26904a1a162f85",
+      "source": "https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2017.jpg",
+      "expected": {
+        "document_type": "passport",
+        "surname": "MUSTERMANN",
+        "given_names": "ERIKA",
+        "passport_number": "C01X00T47",
+        "nationality": "D",
+        "issuing_country": "D",
+        "sex": "F",
+        "date_of_birth": "1964-08-12",
+        "date_of_issue": "2017-03-01",
+        "date_of_expiry": "2027-02-28",
+        "place_of_birth": "BERLIN",
+        "mrz": [
+          "P<D<<MUSTERMANN<<ERIKA<<<<<<<<<<<<<<<<<<<<<<",
+          "C01X00T478D<<6408125F2702283<<<<<<<<<<<<<<<4"
+        ]
+      },
+      "unavailable": {},
+      "actual": {
+        "given_names": "ERIKA",
+        "surname": "MUSTERMANN",
+        "passport_number": "C01X00T47",
+        "nationality": "D",
+        "date_of_birth": null,
+        "sex": "F",
+        "date_of_issue": null,
+        "date_of_expiry": null,
+        "issuing_country": null,
+        "place_of_birth": null,
+        "mrz": null,
+        "document_type": "passport"
+      },
+      "sources": {
+        "document_type": [
+          "mrz"
+        ],
+        "given_names": [
+          "mrz"
+        ],
+        "surname": [
+          "mrz"
+        ],
+        "passport_number": [
+          "mrz"
+        ],
+        "nationality": [
+          "mrz"
+        ],
+        "date_of_birth": [
+          "mrz"
+        ],
+        "sex": [
+          "mrz"
+        ],
+        "date_of_issue": [],
+        "date_of_expiry": [
+          "mrz"
+        ],
+        "issuing_country": [],
+        "place_of_birth": [],
+        "mrz": [
+          "mrz"
+        ]
+      },
+      "states": {
+        "document_type": "accepted",
+        "given_names": "accepted",
+        "surname": "accepted",
+        "passport_number": "accepted",
+        "nationality": "accepted",
+        "date_of_birth": "ambiguous",
+        "sex": "accepted",
+        "date_of_issue": "unsupported",
+        "date_of_expiry": "ambiguous",
+        "issuing_country": "unreadable",
+        "place_of_birth": "unsupported",
+        "mrz": "unreadable"
+      },
+      "checks": {
+        "passport_number": true,
+        "date_of_birth": true,
+        "date_of_expiry": true,
+        "optional_data": true,
+        "composite": true
+      },
+      "status": "partial",
+      "api_request_ms": 5972.4,
+      "processing_time_ms": 5967.488,
+      "outcomes": {
+        "document_type": "exact",
+        "given_names": "exact",
+        "surname": "exact",
+        "passport_number": "exact",
+        "nationality": "exact",
+        "date_of_birth": "missed",
+        "sex": "exact",
+        "date_of_issue": "missed",
+        "date_of_expiry": "missed",
+        "issuing_country": "missed",
+        "place_of_birth": "missed",
+        "mrz": "missed"
+      }
+    }
+  ],
+  "run_status": "completed",
+  "overall": {
+    "exact": 12,
+    "normalized_only": 0,
+    "wrong": 0,
+    "missed": 12,
+    "correct_null": 0,
+    "unsupported_fill": 0,
+    "decisions": 24,
+    "eligible": 24,
+    "unavailable": 0,
+    "returned": 12,
+    "exact_match": 0.5,
+    "normalized_exact_match": 0.5,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.666667,
+    "coverage": 0.5,
+    "abstention_rate": 0.5,
+    "false_acceptance_rate": 0.0,
+    "hallucination_proxy_rate": null
+  },
+  "full_documents": 0,
+  "document_accuracy": 0.0,
+  "by_field": {
+    "document_type": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 2,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "given_names": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 2,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "surname": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 2,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "passport_number": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 2,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "nationality": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 2,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "date_of_birth": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 2,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 0,
+      "exact_match": 0.0,
+      "normalized_exact_match": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "sex": {
+      "exact": 1,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 1,
+      "exact_match": 0.5,
+      "normalized_exact_match": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.666667,
+      "coverage": 0.5,
+      "abstention_rate": 0.5,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "date_of_issue": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 2,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 0,
+      "exact_match": 0.0,
+      "normalized_exact_match": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "date_of_expiry": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 2,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 0,
+      "exact_match": 0.0,
+      "normalized_exact_match": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "issuing_country": {
+      "exact": 1,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 1,
+      "exact_match": 0.5,
+      "normalized_exact_match": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.666667,
+      "coverage": 0.5,
+      "abstention_rate": 0.5,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "place_of_birth": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 2,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 0,
+      "exact_match": 0.0,
+      "normalized_exact_match": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "mrz": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 2,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 2,
+      "eligible": 2,
+      "unavailable": 0,
+      "returned": 0,
+      "exact_match": 0.0,
+      "normalized_exact_match": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    }
+  },
+  "by_condition": {
+    "official_specimen": {
+      "exact": 12,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 12,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 24,
+      "eligible": 24,
+      "unavailable": 0,
+      "returned": 12,
+      "exact_match": 0.5,
+      "normalized_exact_match": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.666667,
+      "coverage": 0.5,
+      "abstention_rate": 0.5,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    }
+  },
+  "by_unavailable_reason": {},
+  "selective": {
+    "as_returned": {
+      "exact": 12,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 12,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 24,
+      "eligible": 24,
+      "unavailable": 0,
+      "returned": 12,
+      "exact_match": 0.5,
+      "normalized_exact_match": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.666667,
+      "coverage": 0.5,
+      "abstention_rate": 0.5,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "both_zones_only": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 24,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 24,
+      "eligible": 24,
+      "unavailable": 0,
+      "returned": 0,
+      "exact_match": 0.0,
+      "normalized_exact_match": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    }
+  },
+  "performance": {
+    "first_request_ms": 7154.698,
+    "median_request_ms": 6563.549,
+    "median_after_first_ms": 5972.4,
+    "median_processing_ms": 6556.651,
+    "peak_sampled_process_tree_rss_mib": 101.43,
+    "peak_cuda_allocated_mib": null
+  },
+  "states": {
+    "accepted": 12,
+    "ambiguous": 4,
+    "unreadable": 4,
+    "unsupported": 4
+  }
+}

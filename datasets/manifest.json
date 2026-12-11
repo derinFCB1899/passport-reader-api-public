@@ -1,0 +1,473 @@
+{
+  "version": "sbm-synthetic-td3-v1",
+  "font": "consola.ttf",
+  "font_sha256": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179",
+  "cases": [
+    {
+      "file": "samples/dev-a-clean.png",
+      "group": "dev-a",
+      "split": "development",
+      "condition": "clean",
+      "layout": "worksheet-1",
+      "sha256": "69d18180cda259306eed512ee4fbfafbd7f6fb039ee62fef3875a251af652564",
+      "expected": {
+        "surname": "BELEN",
+        "given_names": "LINA",
+        "passport_number": "XT4739152",
+        "nationality": "TUR",
+        "issuing_country": "TUR",
+        "sex": "F",
+        "date_of_birth": "1993-06-15",
+        "date_of_issue": "2021-09-30",
+        "date_of_expiry": "2031-09-29",
+        "place_of_birth": "IZMIR",
+        "document_type": "passport",
+        "mrz": [
+          "P<TURBELEN<<LINA<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "XT47391523TUR9306152F3109292<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/dev-a-mrz_hidden.png",
+      "group": "dev-a",
+      "split": "development",
+      "condition": "mrz_hidden",
+      "layout": "worksheet-1",
+      "sha256": "7019ab1c3b9b244fdb9e3fbec8cc2073323a57b14dacf192baf5892e37973ec1",
+      "expected": {
+        "surname": "BELEN",
+        "given_names": "LINA",
+        "passport_number": "XT4739152",
+        "nationality": "TUR",
+        "issuing_country": "TUR",
+        "sex": "F",
+        "date_of_birth": "1993-06-15",
+        "date_of_issue": "2021-09-30",
+        "date_of_expiry": "2031-09-29",
+        "place_of_birth": "IZMIR",
+        "document_type": "passport",
+        "mrz": null
+      },
+      "unavailable": {
+        "mrz": "obscured"
+      }
+    },
+    {
+      "file": "samples/val-a-clean.png",
+      "group": "val-a",
+      "split": "validation",
+      "condition": "clean",
+      "layout": "worksheet-2",
+      "sha256": "2b0b8068ce5db54777a411c9384e62a4a1aa6b8ad0ad3881408e7addb9d6f882",
+      "expected": {
+        "surname": "MERAL",
+        "given_names": "EMRE ALI",
+        "passport_number": "ZF3729645",
+        "nationality": "TUR",
+        "issuing_country": "FRA",
+        "sex": "M",
+        "date_of_birth": "1984-08-19",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "place_of_birth": "BURSA",
+        "document_type": "passport",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/val-a-blur_jpeg.jpg",
+      "group": "val-a",
+      "split": "validation",
+      "condition": "blur_jpeg",
+      "layout": "worksheet-2",
+      "sha256": "aed44775f0d74cc44d8399b376349bcad35be5eb72b1e05cebecbd3cb7698c7a",
+      "expected": {
+        "surname": "MERAL",
+        "given_names": "EMRE ALI",
+        "passport_number": "ZF3729645",
+        "nationality": "TUR",
+        "issuing_country": "FRA",
+        "sex": "M",
+        "date_of_birth": "1984-08-19",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "place_of_birth": "BURSA",
+        "document_type": "passport",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/val-a-conflict.png",
+      "group": "val-a",
+      "split": "validation",
+      "condition": "conflict",
+      "layout": "worksheet-2",
+      "sha256": "1d7ce47f7ebb3f796ea897859159458f87eb3f4574add7f86372fce72296630d",
+      "expected": {
+        "surname": "MERAL",
+        "given_names": "EMRE ALI",
+        "passport_number": null,
+        "nationality": "TUR",
+        "issuing_country": "FRA",
+        "sex": "M",
+        "date_of_birth": "1984-08-19",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "place_of_birth": "BURSA",
+        "document_type": "passport",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {
+        "passport_number": "conflicting"
+      }
+    },
+    {
+      "file": "samples/val-b-names_hidden.png",
+      "group": "val-b",
+      "split": "validation",
+      "condition": "names_hidden",
+      "layout": "worksheet-1",
+      "sha256": "138171ba53d0bbd31abfc2acceaddd92eaab96ade0d8ff04bdcee2588c295b88",
+      "expected": {
+        "surname": null,
+        "given_names": null,
+        "passport_number": "YF8253774",
+        "nationality": "FRA",
+        "issuing_country": "FRA",
+        "sex": "F",
+        "date_of_birth": "1997-05-21",
+        "date_of_issue": "2020-11-05",
+        "date_of_expiry": "2030-11-04",
+        "place_of_birth": "LILLE",
+        "document_type": "passport",
+        "mrz": null
+      },
+      "unavailable": {
+        "surname": "obscured",
+        "given_names": "obscured",
+        "mrz": "obscured"
+      }
+    },
+    {
+      "file": "samples/test-a-clean.png",
+      "group": "test-a",
+      "split": "test",
+      "condition": "clean",
+      "layout": "worksheet-2",
+      "sha256": "3726a97af9c88dc4ea1a4f16fb8314e6337eb6b002e8b0d4278c7f8905109c91",
+      "expected": {
+        "surname": "RÉNAL",
+        "given_names": "ÉVA LOU",
+        "passport_number": "XR5639142",
+        "nationality": "FRA",
+        "issuing_country": "BEL",
+        "sex": "F",
+        "date_of_birth": "1991-04-16",
+        "date_of_issue": "2022-07-13",
+        "date_of_expiry": "2032-07-12",
+        "place_of_birth": "ROUEN",
+        "document_type": "passport",
+        "mrz": [
+          "P<BELRENAL<<EVA<LOU<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "XR56391428FRA9104163F3207121<<<<<<<<<<<<<<04"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/test-a-names_hidden.png",
+      "group": "test-a",
+      "split": "test",
+      "condition": "names_hidden",
+      "layout": "worksheet-2",
+      "sha256": "85febd0b1126c2b6e7ea025b16ed8edb874c1b33c78860386a7ecf901ed8d98b",
+      "expected": {
+        "surname": null,
+        "given_names": null,
+        "passport_number": "XR5639142",
+        "nationality": "FRA",
+        "issuing_country": "BEL",
+        "sex": "F",
+        "date_of_birth": "1991-04-16",
+        "date_of_issue": "2022-07-13",
+        "date_of_expiry": "2032-07-12",
+        "place_of_birth": "ROUEN",
+        "document_type": "passport",
+        "mrz": null
+      },
+      "unavailable": {
+        "given_names": "obscured",
+        "surname": "obscured",
+        "mrz": "obscured"
+      }
+    },
+    {
+      "file": "samples/test-a-perspective.png",
+      "group": "test-a",
+      "split": "test",
+      "condition": "perspective",
+      "layout": "worksheet-2",
+      "sha256": "1aaf99cb21659dca9a0a06f28f270ce2d7bf3ac2fb2e41fd24482465b75f91d5",
+      "expected": {
+        "surname": "RÉNAL",
+        "given_names": "ÉVA LOU",
+        "passport_number": "XR5639142",
+        "nationality": "FRA",
+        "issuing_country": "BEL",
+        "sex": "F",
+        "date_of_birth": "1991-04-16",
+        "date_of_issue": "2022-07-13",
+        "date_of_expiry": "2032-07-12",
+        "place_of_birth": "ROUEN",
+        "document_type": "passport",
+        "mrz": [
+          "P<BELRENAL<<EVA<LOU<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "XR56391428FRA9104163F3207121<<<<<<<<<<<<<<04"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/test-b-blur_jpeg.jpg",
+      "group": "test-b",
+      "split": "test",
+      "condition": "blur_jpeg",
+      "layout": "worksheet-1",
+      "sha256": "050b831a321c2b28d89b347e7645aadf63d820a04b730e3bca8ea3e447dbd80d",
+      "expected": {
+        "surname": "AYMER",
+        "given_names": "MERT",
+        "passport_number": "YD4826371",
+        "nationality": "TUR",
+        "issuing_country": "TUR",
+        "sex": "M",
+        "date_of_birth": "1986-11-23",
+        "date_of_issue": "2023-03-04",
+        "date_of_expiry": "2033-03-03",
+        "place_of_birth": "ANKARA",
+        "document_type": "passport",
+        "mrz": [
+          "P<TURAYMER<<MERT<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "YD48263712TUR8611231M3303034<<<<<<<<<<<<<<02"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/test-b-mrz_hidden.png",
+      "group": "test-b",
+      "split": "test",
+      "condition": "mrz_hidden",
+      "layout": "worksheet-1",
+      "sha256": "8c9156878b8dd41b04b11af4e0eb68801c6b5ee82437e89d442e26ba3dd82d30",
+      "expected": {
+        "surname": "AYMER",
+        "given_names": "MERT",
+        "passport_number": "YD4826371",
+        "nationality": "TUR",
+        "issuing_country": "TUR",
+        "sex": "M",
+        "date_of_birth": "1986-11-23",
+        "date_of_issue": "2023-03-04",
+        "date_of_expiry": "2033-03-03",
+        "place_of_birth": "ANKARA",
+        "document_type": "passport",
+        "mrz": null
+      },
+      "unavailable": {
+        "mrz": "obscured"
+      }
+    },
+    {
+      "file": "samples/test-b-conflict.png",
+      "group": "test-b",
+      "split": "test",
+      "condition": "conflict",
+      "layout": "worksheet-1",
+      "sha256": "a11e864794d15480297bf941b00b8c4c305a8aa954b6fd2d194edb13d0a5cf01",
+      "expected": {
+        "surname": "AYMER",
+        "given_names": "MERT",
+        "passport_number": null,
+        "nationality": "TUR",
+        "issuing_country": "TUR",
+        "sex": "M",
+        "date_of_birth": "1986-11-23",
+        "date_of_issue": "2023-03-04",
+        "date_of_expiry": "2033-03-03",
+        "place_of_birth": "ANKARA",
+        "document_type": "passport",
+        "mrz": [
+          "P<TURAYMER<<MERT<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "YD48263712TUR8611231M3303034<<<<<<<<<<<<<<02"
+        ]
+      },
+      "unavailable": {
+        "passport_number": "conflicting"
+      }
+    },
+    {
+      "file": "samples/test-c-clean.png",
+      "group": "test-c",
+      "split": "test",
+      "condition": "clean",
+      "layout": "worksheet-2",
+      "sha256": "329b0e8ffa13dbcffc7a41a129b0e97785e642cc627759daf84a177f353e77e5",
+      "expected": {
+        "surname": "GRAHAM",
+        "given_names": "KAI",
+        "passport_number": "ZT7193526",
+        "nationality": "GBR",
+        "issuing_country": "CAN",
+        "sex": "M",
+        "date_of_birth": "1998-08-05",
+        "date_of_issue": "2024-12-16",
+        "date_of_expiry": "2034-12-15",
+        "place_of_birth": "YORK",
+        "document_type": "passport",
+        "mrz": [
+          "P<CANGRAHAM<<KAI<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZT71935263GBR9808058M3412156<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/test-c-glare.png",
+      "group": "test-c",
+      "split": "test",
+      "condition": "glare",
+      "layout": "worksheet-2",
+      "sha256": "687136997476de0132581e8ea04279f2fd236da6437856ebe32b9a7e12f6562a",
+      "expected": {
+        "surname": "GRAHAM",
+        "given_names": "KAI",
+        "passport_number": "ZT7193526",
+        "nationality": "GBR",
+        "issuing_country": "CAN",
+        "sex": "M",
+        "date_of_birth": "1998-08-05",
+        "date_of_issue": "2024-12-16",
+        "date_of_expiry": "2034-12-15",
+        "place_of_birth": "YORK",
+        "document_type": "passport",
+        "mrz": [
+          "P<CANGRAHAM<<KAI<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZT71935263GBR9808058M3412156<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/test-c-rotated.png",
+      "group": "test-c",
+      "split": "test",
+      "condition": "rotated",
+      "layout": "worksheet-2",
+      "sha256": "33158b0e976b5e3840bd4045373a59b218d946f869a5b5c3fa1460775a4c9e74",
+      "expected": {
+        "surname": "GRAHAM",
+        "given_names": "KAI",
+        "passport_number": "ZT7193526",
+        "nationality": "GBR",
+        "issuing_country": "CAN",
+        "sex": "M",
+        "date_of_birth": "1998-08-05",
+        "date_of_issue": "2024-12-16",
+        "date_of_expiry": "2034-12-15",
+        "place_of_birth": "YORK",
+        "document_type": "passport",
+        "mrz": [
+          "P<CANGRAHAM<<KAI<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZT71935263GBR9808058M3412156<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/validation-negative.png",
+      "group": "validation-negative",
+      "split": "validation",
+      "condition": "non_passport",
+      "layout": "control",
+      "sha256": "58c3201850b58ee5620af1019181caf225e73a5991638218a5d3b6f8aa6a926b",
+      "expected": {
+        "surname": null,
+        "given_names": null,
+        "passport_number": null,
+        "nationality": null,
+        "issuing_country": null,
+        "sex": null,
+        "date_of_birth": null,
+        "date_of_issue": null,
+        "date_of_expiry": null,
+        "place_of_birth": null,
+        "document_type": null,
+        "mrz": null
+      },
+      "unavailable": {
+        "surname": "absent",
+        "given_names": "absent",
+        "passport_number": "absent",
+        "nationality": "absent",
+        "issuing_country": "absent",
+        "sex": "absent",
+        "date_of_birth": "absent",
+        "date_of_issue": "absent",
+        "date_of_expiry": "absent",
+        "place_of_birth": "absent",
+        "document_type": "absent",
+        "mrz": "absent"
+      }
+    },
+    {
+      "file": "samples/test-negative.png",
+      "group": "test-negative",
+      "split": "test",
+      "condition": "non_passport",
+      "layout": "control",
+      "sha256": "f97125fa5d9c98b517c4563023978d92fb04c1678e90458fb491eeca9ad351d6",
+      "expected": {
+        "surname": null,
+        "given_names": null,
+        "passport_number": null,
+        "nationality": null,
+        "issuing_country": null,
+        "sex": null,
+        "date_of_birth": null,
+        "date_of_issue": null,
+        "date_of_expiry": null,
+        "place_of_birth": null,
+        "document_type": null,
+        "mrz": null
+      },
+      "unavailable": {
+        "surname": "absent",
+        "given_names": "absent",
+        "passport_number": "absent",
+        "nationality": "absent",
+        "issuing_country": "absent",
+        "sex": "absent",
+        "date_of_birth": "absent",
+        "date_of_issue": "absent",
+        "date_of_expiry": "absent",
+        "place_of_birth": "absent",
+        "document_type": "absent",
+        "mrz": "absent"
+      }
+    }
+  ]
+}

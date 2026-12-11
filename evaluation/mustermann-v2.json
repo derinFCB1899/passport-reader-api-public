@@ -1,0 +1,59 @@
+{
+  "version": "official-mustermann-v2",
+  "cases": [
+    {
+      "file": "samples/de-2005.jpg",
+      "group": "erika-mustermann",
+      "split": "development",
+      "condition": "official_specimen",
+      "layout": "germany-2005",
+      "sha256": "56f7b482d22386e0a5d3bbdd68e2ed41ae531a6dee692ed078f169719471221d",
+      "source": "https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2005.jpg",
+      "expected": {
+        "document_type": "passport",
+        "surname": "MUSTERMANN",
+        "given_names": "ERIKA",
+        "passport_number": "122066666",
+        "nationality": "D",
+        "issuing_country": "D",
+        "sex": "F",
+        "date_of_birth": "1964-08-12",
+        "date_of_issue": "2005-11-02",
+        "date_of_expiry": "2015-11-01",
+        "place_of_birth": "BERLIN",
+        "mrz": [
+          "P<D<<MUSTERMANN<<ERIKA<<<<<<<<<<<<<<<<<<<<<<",
+          "1220666665D<<6408125F1511011<<<<<<<<<<<<<<<0"
+        ]
+      },
+      "unavailable": {}
+    },
+    {
+      "file": "samples/de-2017.jpg",
+      "group": "erika-mustermann",
+      "split": "development",
+      "condition": "official_specimen",
+      "layout": "germany-2017",
+      "sha256": "10cac226b35d00337bef6725481f91b7c3127b4d7b0901194b26904a1a162f85",
+      "source": "https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2017.jpg",
+      "expected": {
+        "document_type": "passport",
+        "surname": "MUSTERMANN",
+        "given_names": "ERIKA",
+        "passport_number": "C01X00T47",
+        "nationality": "D",
+        "issuing_country": "D",
+        "sex": "F",
+        "date_of_birth": "1964-08-12",
+        "date_of_issue": "2017-03-01",
+        "date_of_expiry": "2027-02-28",
+        "place_of_birth": "BERLIN",
+        "mrz": [
+          "P<D<<MUSTERMANN<<ERIKA<<<<<<<<<<<<<<<<<<<<<<",
+          "C01X00T478D<<6408125F2702283<<<<<<<<<<<<<<<4"
+        ]
+      },
+      "unavailable": {}
+    }
+  ]
+}

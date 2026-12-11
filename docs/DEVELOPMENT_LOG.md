@@ -1,0 +1,29 @@
+# Development record
+
+## 11 December 2026
+
+The starting directory was the existing Git checkout for `derinFCB1899/passport-reader-api-public`. Both the local base and GitHub's advertised main referred to `8b0a4b6f5368af1434e85de1032e92d55166be8f`. It already contained a Tesseract API, annotated examples, a historical benchmark and unit tests. An edited OCR engine and untracked comparison scripts and selection images predated this work. They were inspected and retained. The earlier selection images have no part in the new benchmark or Colab bundle.
+
+| Check before installing | Observation |
+| --- | --- |
+| Operating system and CPU | Windows 11 build 26300, Intel64 Family 6 Model 154, 12 logical processors |
+| Memory and storage | 15.73 GiB physical RAM. Around 1 GiB was available at inspection. Initial free disk space was about 28 GiB. These snapshots change with other workloads. |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU, 8,188 MiB VRAM, WDDM driver 596.49. NVIDIA-SMI advertised CUDA 13.2 driver compatibility. PyTorch was absent in the initial interpreter. |
+| Python | Default Python 3.13.1. The Windows launcher also listed Python 3.12, 3.11, 3.10 and 3.9. |
+| OCR and tooling | Tesseract 5.4.0.20240606 with English weights, Git 2.47.1.windows.1 and GitHub CLI 2.97.0. FastAPI, Pydantic, Pillow and HTTPX were present. The selected Qwen weights and Transformers were absent. |
+| Baseline | All 17 original unit tests passed before the API change. The remote pointer was verified with a read-only git query. |
+
+## Engineering decisions and verification
+
+1. Reuse the existing Python package and preserve `/v1/passports/extract`. A clean-room rewrite would have lost the reference behavior and its measured history. The current service uses the same character geometry through its OCR adapter.
+2. Audit all nine candidate repositories before selecting weights. Compare the native 2B and 8B Qwen3-VL checkpoints, and a pinned document LoRA on its matching 2B parent. Several other candidates had incomplete weights, unclear training provenance or a different artifact type from the name. [Model audit](MODEL_RESEARCH.md)
+3. Keep the production runtime offline. Uploads and OCR text stay in memory. Only the explicit model-fetch command uses the network. Add a bounded multipart request, an enabled-model allowlist, a single resident adapter and a strict field/evidence schema.
+4. Build identity-grouped, versioned synthetic splits; retain the official German specimens as a separate development check. Lock the reliability rules before examining the held-out results. Compare the default and best English Tesseract weights on identical images. [Dataset](../datasets/README.md) · [Comparison](../results/comparison.md)
+5. Exercise the local CPU installation in isolation. Run unit and HTTP contract tests, start a Uvicorn server on loopback, fetch health and Swagger, and send the clean fictional worksheet over a real multipart connection. All twelve returned values agreed with the annotation. The checked-in response includes measured duration and weights identity. [Recorded response](../results/demo-response.json)
+6. Prepare three Colab notebooks with a checked source bundle containing only required code and synthetic test fixtures. Compile all notebook cells and test the bundle's unpacking checks and in-process development benchmark locally. The notebooks record skipped and failed configurations separately. [Colab workflow](COLAB.md)
+
+The older published metrics describe the seven-field task. Current interview materials use separate measurements for the expanded data contract. Review the observed accent errors and reduced coverage on the official specimens before drawing conclusions about a deployment population.
+
+The final CPU replay used the isolated Python 3.13 environment. Project tests caught a semantic edge case: a string of filler characters can have a valid check digit for an empty mandatory identifier. A regression test now requires the mandatory raw-zone content before returning the whole MRZ. After that change the same test and validation splits were run again with both weight sets. The field outcomes were unchanged. Each final JSON records the source digests of its run.
+
+The same visual/MRZ observations were also replayed on the five validation images with one evidence source enabled at a time. Both single-source policies returned a number on the constructed conflict. The combined policy withheld it. That example supports cross-checking disagreements but is too small to estimate their population frequency. [Validation ablation](../results/validation-ablation.json)

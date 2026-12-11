@@ -1,0 +1,3 @@
+# Report identifiers hash the distributed JSON bytes.
+datasets/manifest.json -text whitespace=cr-at-eol
+evaluation/mustermann-v2.json -text whitespace=cr-at-eol

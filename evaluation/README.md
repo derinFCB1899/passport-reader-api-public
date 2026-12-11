@@ -1,67 +1,44 @@
-# Pasaport okuma deneyini tekrarlama
+# Historical seven-field benchmark
 
-Her görüntü için yedi alan beklenir. Referans değerler [labels.json](labels.json) dosyasında tutulur. Resmî örneklerin etiketleri görselden, sentetik etiketler iki kurmaca kişi kaydından alınmıştır. Etiketler OCR çıktısı çalıştırılmadan önce sabitlenmiştir. Adlar büyük harfli MRZ yazımıyla, tarihler YYMMDD biçiminde karşılaştırılır. Alman pasaportundaki `D<<` kodunun dolgu işaretleri çıkarıldığında `D` kalır.
+This directory reproduces the original API experiment. It covers given names, surname, passport number, nationality, date of birth, sex and expiry. Reference values are the printed MRZ spellings. Dates use YYMMDD. The German issuing code D<< becomes D after removing filler characters. The new evidence-aware service has a different response and its own [benchmark protocol](../docs/BENCHMARK_METHODOLOGY.md).
 
-## Görüntüler
+## Source images and labels
 
-| Dosya | Kaynak ve görülebilen bilgiler |
+| File | Source and condition |
 | --- | --- |
-| [de-2005.jpg](samples/de-2005.jpg) | Alman İçişleri Bakanlığının 2005 tarihli Erika Mustermann örneği. Yedi alan görünür. [Kaynak ve kullanım bilgisi](https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2005.jpg) |
-| [de-2017.jpg](samples/de-2017.jpg) | Aynı kurmaca kişinin 2017 tarihli farklı tasarımı. Yedi alan görünür. [Kaynak ve kullanım bilgisi](https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2017.jpg) |
-| [kaya.png](samples/kaya.png), [demir.png](samples/demir.png) | İki temiz sentetik görüntü. İkinci kişinin iki ön adı var. Her birinde yedi alan görünür. |
-| [demir-blur.jpg](samples/demir-blur.jpg) | DEMİR örneği yarı boyuta küçültüldü, 0,65 piksel Gauss bulanıklığı ve JPEG sıkıştırması uygulandı. Yedi alan gözle okunabiliyor. |
-| [kaya-names-hidden.png](samples/kaya-names-hidden.png) | Ad ve soyad, hem basılı alanda hem makinece okunabilir bölgede (MRZ) kapatıldı. Beş alan görünür. |
-| [kaya-visual-zone.png](samples/kaya-visual-zone.png) | Yalnızca MRZ kapalı. Yedi alan da üst kısımdan okunabildiği için dönen her `null` kaçırılmış bir alan sayılır. |
-| [blank.png](samples/blank.png) | Belge içermeyen beyaz görüntü. Yedi alanda da `null` beklenir. |
+| [de-2005.jpg](samples/de-2005.jpg) | German Interior Ministry's official 2005 Erika Mustermann specimen. All seven fields visible. [Source and rights](https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2005.jpg) |
+| [de-2017.jpg](samples/de-2017.jpg) | A second official design with the same fictional identity. [Source and rights](https://commons.wikimedia.org/wiki/File:Mustermann_Reisepass_2017.jpg) |
+| [kaya.png](samples/kaya.png), [demir.png](samples/demir.png) | Invented clean records, the latter with two given names. |
+| [demir-blur.jpg](samples/demir-blur.jpg) | Half resolution, 0.65 px Gaussian blur and JPEG compression. All seven fields remain visible. |
+| [kaya-names-hidden.png](samples/kaya-names-hidden.png) | Names covered in both printed zones, leaving five readable fields. |
+| [kaya-visual-zone.png](samples/kaya-visual-zone.png) | Only the MRZ is covered. All seven visual fields remain eligible. |
+| [blank.png](samples/blank.png) | Negative control with seven expected nulls. |
+| [fin.png](holdout/samples/fin.png) | Finnish government specimen published via PRADO. The original project set aside this image until the reader was fixed. [Source and rights](https://commons.wikimedia.org/wiki/File:FINpassportbiodatapage.png) |
 
-İki JPG, Alman makamlarınca yayımlanmış resmî örneklerdir. Wikimedia Commons bunları Almanya'da kamu malı (PD-GermanGov) olarak işaretler. Kaynak görsellerin SHA-256 özetleri aşağıdadır.
+Commons attributes the two German JPEGs to the German government and marks those files public domain in Germany. Its Finnish file page marks the specimen public domain in Finland. The respective pages provide attribution and jurisdiction-specific terms. The two Mustermann designs share an identity. The original annotations were transcribed from the specimen images, with synthetic values taken from their generating records. [Development labels](labels.json) · [Finnish labels](holdout/labels.json)
 
-```text
-56f7b482d22386e0a5d3bbdd68e2ed41ae531a6dee692ed078f169719471221d  de-2005.jpg
-10cac226b35d00337bef6725481f91b7c3127b4d7b0901194b26904a1a162f85  de-2017.jpg
-```
-
-Sentetik görüntüler repoda hazırdır. Yeniden üretmek için `python -m evaluation.generate_samples` çalıştırılabilir. Birlikte verilen sürüm Windows'ta Consolas kullanılarak çizildi. Başka yazı tipi seçmek için `--font` ile eş aralıklı TrueType yazı tipinin yolunu verin. Yazı tipi değişikliği OCR sonuçlarını etkileyebilir.
-
-## Ölçüm
-
-Proje kökünde aşağıdaki komutlardan birini çalıştırın. İkinci komut için API açık olmalıdır.
-
-```powershell
-python -m evaluation.measure --output evaluation/results.json
-python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --output evaluation/results.json
-```
-
-Rapor, her görüntünün JSON çıktısını ve alan, görüntü grubu ve toplam düzeyindeki sayımları içerir. Eşleşme tam metin karşılaştırmasıdır.
-
-| Ölçü | Hesap |
+| File | Original SHA-256 |
 | --- | --- |
-| Dolu yanıt doğruluğu (`precision`) | Doğru dönen değer / dönen tüm dolu değerler. Kapalı alanlara yazılan değerler paydaya girer. |
-| Okunabilir alanlarda doğru okuma oranı (`readable_recall`) | Doğru dolu değer / okunabilir tüm alanlar. |
-| Okunabilir alanları doldurma oranı (`readable_coverage`) | Okunabilir alanlarda dönen dolu değer / okunabilir tüm alanlar. |
-| Kapalı veya olmayan alanı doldurma oranı (`unsafe_fill_rate`) | Değer dönen kapalı veya olmayan alan / kapalı veya olmayan tüm alanlar. |
+| de-2005.jpg | `56f7b482d22386e0a5d3bbdd68e2ed41ae531a6dee692ed078f169719471221d` |
+| de-2017.jpg | `10cac226b35d00337bef6725481f91b7c3127b4d7b0901194b26904a1a162f85` |
+| fin.png | `3509fa5c0a09d93a889ac2f3f8173b42857227b95a6414fd04fe322afcbaea20` |
 
-Paydası sıfır olan oran `null` olur. Sekiz görüntüde toplam 56 alan vardır. Bunlardan 47'si okunabilir, 9'u kapalı veya boştur. İki resmî görüntü aynı kişinin farklı örnekleridir. Sentetik görüntüler aynı iki kayıttan türetilmiştir. Bu küçük geliştirme kümesindeki sonuçları başka ülkelerin pasaportlarına, telefon fotoğraflarına veya bağımsız bir test kümesine genellemek için ayrı ölçüm gerekir.
+The historical synthetic images can be regenerated with `python -m evaluation.generate_samples`. They were rendered using Windows Consolas. A different monospace font supplied via `--font` changes pixels and can change OCR results.
 
-## Ayrı tutulan Finlandiya örneği
+## Recorded results
 
-Finlandiya hükûmetinin PRADO üzerinden yayımladığı, üzerinde “SPECIMEN” yazan sayfa ilk sekiz görüntünün dışında tutuldu. Wikimedia Commons bu dosyayı Finlandiya'da kamu malı olarak işaretler. [Örnek görüntü](holdout/samples/fin.png) · [Kaynak ve kullanım bilgisi](https://commons.wikimedia.org/wiki/File:FINpassportbiodatapage.png)
-
-Yedi alan gözle okunarak [ayrı referans dosyasına](holdout/labels.json) kaydedildi. Motorun geliştirme örneklerindeki ayarları tamamlandıktan sonra bu görüntü ilk kez değerlendirildi. Sonuca göre motor ayarı yapılmadı. Görüntünün SHA-256 özeti `3509fa5c0a09d93a889ac2f3f8173b42857227b95a6414fd04fe322afcbaea20`.
-
-```powershell
-python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --labels evaluation/holdout/labels.json --output evaluation/holdout/results.json
-```
-
-## Sonuçlar
-
-Deney Windows'ta Python 3.13.1, Pillow 12.3.0 ve Tesseract 5.4.0.20240606 ile çalıştırıldı. İngilizce `eng.traineddata` dosyasının SHA-256 özeti `7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2`.
-
-| Küme | Doğru dolu / görünür | Hatalı dolu yanıt | Görünürken boş kalan | Gizli veya yokken dolu |
+| Set | Correct returns / readable | Wrong non-null | Missed readable | Filled hidden or absent |
 | --- | ---: | ---: | ---: | ---: |
-| Geliştirme, 8 görüntü | 36 / 47 (%76,6) | 0 | 11 | 0 / 9 |
-| Ayrı test, 1 Finlandiya örneği | 7 / 7 | 0 | 0 | Ölçülemedi |
+| Development, 8 images | 36/47 | 0 | 11 | 0/9 |
+| Finnish specimen, 1 image | 7/7 | 0 | 0 | No hidden fields |
 
-Geliştirme kümesinde MRZ kapalıyken üst yazılardan okunabilen yedi alanın tamamı boş kaldı. Bulanık örnekte doğum ve bitiş tarihleri, 2005 Alman örneğinde uyruk, 2017 Alman örneğinde pasaport numarası boş döndü. Finlandiya örneğinde yedi alanın tamamı görünür olduğundan gizli alan davranışı yalnızca geliştirme kümesinde ölçüldü. Bir bağımsız belgeyle ülke düzeyinde başarı tahmini yapılamaz.
+The 56 development decisions included 47 readable fields and nine hidden or absent fields. Precision divides correct returns by all non-null returns. Readable recall divides correct returns by readable fields. Readable coverage counts all returns on readable fields, including mistakes, over readable fields. Unsafe fill rate counts returns on hidden/absent fields over those fields. A zero denominator produces null. The MRZ-only reader missed seven visible fields on the image with a covered MRZ, two dates on the blurred image, nationality on the 2005 specimen and the number on the 2017 specimen. One held-out document gives little information about other issuers or phone captures. [Development report](results.json) · [Finnish report](holdout/results.json)
 
-[Geliştirme sonuçları](results.json) · [Ayrı test sonuçları](holdout/results.json)
+The historical run used Windows, Python 3.13.1, Pillow 12.3.0 and Tesseract 5.4.0.20240606. The English weight digest was `7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2`. To compare current behavior, start the local service and use a separate result path.
+
+```powershell
+python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --output results/repeat-legacy-dev.json
+python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --labels evaluation/holdout/labels.json --output results/repeat-legacy-finland.json
+```
+
+Omitting `--url` runs the seven-field reader directly in the evaluation process.

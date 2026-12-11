@@ -1,0 +1,131 @@
+{
+  "document_type": "passport",
+  "status": "complete",
+  "data": {
+    "given_names": "LINA",
+    "surname": "BELEN",
+    "passport_number": "XT4739152",
+    "nationality": "TUR",
+    "date_of_birth": "1993-06-15",
+    "sex": "F",
+    "date_of_issue": "2021-09-30",
+    "date_of_expiry": "2031-09-29",
+    "issuing_country": "TUR",
+    "place_of_birth": "IZMIR",
+    "mrz": [
+      "P<TURBELEN<<LINA<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+      "XT47391523TUR9306152F3109292<<<<<<<<<<<<<<06"
+    ]
+  },
+  "validation": {
+    "mrz_detected": true,
+    "checks": {
+      "passport_number": true,
+      "date_of_birth": true,
+      "date_of_expiry": true,
+      "optional_data": true,
+      "composite": true
+    },
+    "uncertain_fields": [],
+    "fields": {
+      "document_type": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "given_names": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "surname": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "passport_number": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "nationality": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "date_of_birth": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "sex": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "date_of_issue": {
+        "state": "accepted",
+        "sources": [
+          "visual"
+        ],
+        "reason": "visual_views_agree"
+      },
+      "date_of_expiry": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "issuing_country": {
+        "state": "accepted",
+        "sources": [
+          "mrz",
+          "visual"
+        ],
+        "reason": "zones_agree"
+      },
+      "place_of_birth": {
+        "state": "accepted",
+        "sources": [
+          "visual"
+        ],
+        "reason": "visual_views_agree"
+      },
+      "mrz": {
+        "state": "accepted",
+        "sources": [
+          "mrz"
+        ],
+        "reason": "two_lines_and_all_checks"
+      }
+    }
+  },
+  "model": {
+    "id": "tesseract-td3",
+    "revision": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "processing_time_ms": 12076.235
+}

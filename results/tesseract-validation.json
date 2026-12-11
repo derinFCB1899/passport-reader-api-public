@@ -1,0 +1,1173 @@
+{
+  "measured_at_utc": "2026-12-11T13:27:14.462603+00:00",
+  "configuration": "tesseract-td3",
+  "model": {
+    "id": "tesseract-td3",
+    "revision": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_mib": 16108,
+    "gpu_inventory": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 596.49",
+    "python": "3.13.1",
+    "packages": {
+      "Pillow": "12.3.0",
+      "fastapi": "0.124.0",
+      "starlette": "0.50.0",
+      "pydantic": "2.12.4",
+      "httpx": "0.28.1",
+      "python-multipart": "0.0.32",
+      "psutil": "7.2.2",
+      "huggingface-hub": "0.36.0"
+    },
+    "source_sha256": {
+      "passport_reader/__init__.py": "23140f32b0b0b33bb3645c19d76f12d0725a747f3a86a8f98049ca58db4f6d0f",
+      "passport_reader/api.py": "8f10536d4556bdb6e60daf692b912bb630db7421ab5fe05486a055dbaaa771dd",
+      "passport_reader/config.py": "96b6e5c39e39c5526dd7729a990b57a32b53b29e79dd23aafeb75cbe8cabeeb0",
+      "passport_reader/engine.py": "c5fa4ba5c7e5a94561303ffd13571883a60469c2ca14143661997068937302fa",
+      "passport_reader/ocr.py": "dd16610447c51004a8a6c5059640b0451b33f8fe7c68851a7ef850c2b43c3bea",
+      "passport_reader/registry.py": "4f5de20a1f610657131d516e339f0af727a66d31fe0c7ffb16d4e710c66dccab",
+      "passport_reader/reliability.py": "a80f9663abce3e8a3e1b306f725e99c71b33bafb9dcdfa96a746dcd34621266c",
+      "passport_reader/schema.py": "962fead0b7dc1db47fcb146f1828b6b982dbafb6cef617a550db08d37217a9e5",
+      "passport_reader/td3.py": "8844e254fc379f609ac8b41a81805d8151b2b08bb348a5bba292050ddd82818d",
+      "passport_reader/vlm.py": "9aed501831f3a4f5fd5e3cb88c77be1556d5cfe568767a66971e0a9bd96e6c89",
+      "benchmarks/__init__.py": "3ea3f0661444e1c48cf2d6ff616d6ef8430848f07bd0da21130c95cf79332e6d",
+      "benchmarks/ablation.py": "e700ab1a44ce44c6b00477ee70eef82f94eab55f9534da01ae9bfd2293164860",
+      "benchmarks/evaluate.py": "ea34d967173c6ca3c55597fa5074b56226c1b8161453e38394bdf235b21ac299",
+      "benchmarks/metrics.py": "349a65a733b5462fbadad9f952c3c4693178cdc804b7e5b47bd0cd98730b1927",
+      "benchmarks/reporting.py": "30d8993a9b2511962d2a1525d68f234bba248bd5a0f8ce03adc0804c4656cc98"
+    },
+    "requested_settings": {
+      "PASSPORT_DEVICE": null,
+      "PASSPORT_PRECISION": null,
+      "PASSPORT_MODELS": null,
+      "PASSPORT_DEFAULT_MODEL": null
+    },
+    "tesseract_version": "tesseract v5.4.0.20240606",
+    "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "device_used": "cpu",
+    "loaded_runtime": {
+      "backend": "tesseract",
+      "device": "cpu",
+      "revision": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    }
+  },
+  "dataset": {
+    "version": "sbm-synthetic-td3-v1",
+    "manifest_sha256": "8c9986fa79f691363a885e8272ab2d8e5591274712a85436e680d71368330814",
+    "split": "validation",
+    "images": 5,
+    "source_groups": 3
+  },
+  "completed_images": 5,
+  "cases": [
+    {
+      "file": "samples/val-a-clean.png",
+      "group": "val-a",
+      "split": "validation",
+      "condition": "clean",
+      "layout": "worksheet-2",
+      "sha256": "2b0b8068ce5db54777a411c9384e62a4a1aa6b8ad0ad3881408e7addb9d6f882",
+      "expected": {
+        "surname": "MERAL",
+        "given_names": "EMRE ALI",
+        "passport_number": "ZF3729645",
+        "nationality": "TUR",
+        "issuing_country": "FRA",
+        "sex": "M",
+        "date_of_birth": "1984-08-19",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "place_of_birth": "BURSA",
+        "document_type": "passport",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {},
+      "actual": {
+        "given_names": "EMRE ALI",
+        "surname": "MERAL",
+        "passport_number": "ZF3729645",
+        "nationality": "TUR",
+        "date_of_birth": "1984-08-19",
+        "sex": "M",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "issuing_country": "FRA",
+        "place_of_birth": "BURSA",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ],
+        "document_type": "passport"
+      },
+      "sources": {
+        "document_type": [
+          "mrz",
+          "visual"
+        ],
+        "given_names": [
+          "mrz",
+          "visual"
+        ],
+        "surname": [
+          "mrz",
+          "visual"
+        ],
+        "passport_number": [
+          "mrz",
+          "visual"
+        ],
+        "nationality": [
+          "mrz",
+          "visual"
+        ],
+        "date_of_birth": [
+          "mrz",
+          "visual"
+        ],
+        "sex": [
+          "mrz",
+          "visual"
+        ],
+        "date_of_issue": [
+          "visual"
+        ],
+        "date_of_expiry": [
+          "mrz",
+          "visual"
+        ],
+        "issuing_country": [
+          "mrz",
+          "visual"
+        ],
+        "place_of_birth": [
+          "visual"
+        ],
+        "mrz": [
+          "mrz"
+        ]
+      },
+      "states": {
+        "document_type": "accepted",
+        "given_names": "accepted",
+        "surname": "accepted",
+        "passport_number": "accepted",
+        "nationality": "accepted",
+        "date_of_birth": "accepted",
+        "sex": "accepted",
+        "date_of_issue": "accepted",
+        "date_of_expiry": "accepted",
+        "issuing_country": "accepted",
+        "place_of_birth": "accepted",
+        "mrz": "accepted"
+      },
+      "checks": {
+        "passport_number": true,
+        "date_of_birth": true,
+        "date_of_expiry": true,
+        "optional_data": true,
+        "composite": true
+      },
+      "status": "complete",
+      "api_request_ms": 6337.48,
+      "processing_time_ms": 6311.645,
+      "outcomes": {
+        "document_type": "exact",
+        "given_names": "exact",
+        "surname": "exact",
+        "passport_number": "exact",
+        "nationality": "exact",
+        "date_of_birth": "exact",
+        "sex": "exact",
+        "date_of_issue": "exact",
+        "date_of_expiry": "exact",
+        "issuing_country": "exact",
+        "place_of_birth": "exact",
+        "mrz": "exact"
+      }
+    },
+    {
+      "file": "samples/val-a-blur_jpeg.jpg",
+      "group": "val-a",
+      "split": "validation",
+      "condition": "blur_jpeg",
+      "layout": "worksheet-2",
+      "sha256": "aed44775f0d74cc44d8399b376349bcad35be5eb72b1e05cebecbd3cb7698c7a",
+      "expected": {
+        "surname": "MERAL",
+        "given_names": "EMRE ALI",
+        "passport_number": "ZF3729645",
+        "nationality": "TUR",
+        "issuing_country": "FRA",
+        "sex": "M",
+        "date_of_birth": "1984-08-19",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "place_of_birth": "BURSA",
+        "document_type": "passport",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {},
+      "actual": {
+        "given_names": null,
+        "surname": "MERAL",
+        "passport_number": null,
+        "nationality": "TUR",
+        "date_of_birth": null,
+        "sex": "M",
+        "date_of_issue": null,
+        "date_of_expiry": "2029-08-16",
+        "issuing_country": "FRA",
+        "place_of_birth": "BURSA",
+        "mrz": null,
+        "document_type": "passport"
+      },
+      "sources": {
+        "document_type": [
+          "mrz",
+          "visual"
+        ],
+        "given_names": [
+          "mrz",
+          "visual"
+        ],
+        "surname": [
+          "mrz",
+          "visual"
+        ],
+        "passport_number": [
+          "mrz",
+          "visual"
+        ],
+        "nationality": [
+          "mrz",
+          "visual"
+        ],
+        "date_of_birth": [
+          "mrz",
+          "visual"
+        ],
+        "sex": [
+          "mrz"
+        ],
+        "date_of_issue": [
+          "visual"
+        ],
+        "date_of_expiry": [
+          "mrz",
+          "visual"
+        ],
+        "issuing_country": [
+          "mrz",
+          "visual"
+        ],
+        "place_of_birth": [
+          "visual"
+        ],
+        "mrz": [
+          "mrz",
+          "visual"
+        ]
+      },
+      "states": {
+        "document_type": "accepted",
+        "given_names": "conflicting",
+        "surname": "accepted",
+        "passport_number": "conflicting",
+        "nationality": "accepted",
+        "date_of_birth": "ambiguous",
+        "sex": "accepted",
+        "date_of_issue": "ambiguous",
+        "date_of_expiry": "accepted",
+        "issuing_country": "accepted",
+        "place_of_birth": "accepted",
+        "mrz": "conflicting"
+      },
+      "checks": {
+        "passport_number": true,
+        "date_of_birth": true,
+        "date_of_expiry": true,
+        "optional_data": true,
+        "composite": true
+      },
+      "status": "partial",
+      "api_request_ms": 5230.023,
+      "processing_time_ms": 5222.757,
+      "outcomes": {
+        "document_type": "exact",
+        "given_names": "missed",
+        "surname": "exact",
+        "passport_number": "missed",
+        "nationality": "exact",
+        "date_of_birth": "missed",
+        "sex": "exact",
+        "date_of_issue": "missed",
+        "date_of_expiry": "exact",
+        "issuing_country": "exact",
+        "place_of_birth": "exact",
+        "mrz": "missed"
+      }
+    },
+    {
+      "file": "samples/val-a-conflict.png",
+      "group": "val-a",
+      "split": "validation",
+      "condition": "conflict",
+      "layout": "worksheet-2",
+      "sha256": "1d7ce47f7ebb3f796ea897859159458f87eb3f4574add7f86372fce72296630d",
+      "expected": {
+        "surname": "MERAL",
+        "given_names": "EMRE ALI",
+        "passport_number": null,
+        "nationality": "TUR",
+        "issuing_country": "FRA",
+        "sex": "M",
+        "date_of_birth": "1984-08-19",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "place_of_birth": "BURSA",
+        "document_type": "passport",
+        "mrz": [
+          "P<FRAMERAL<<EMRE<ALI<<<<<<<<<<<<<<<<<<<<<<<<",
+          "ZF37296456TUR8408196M2908166<<<<<<<<<<<<<<06"
+        ]
+      },
+      "unavailable": {
+        "passport_number": "conflicting"
+      },
+      "actual": {
+        "given_names": "EMRE ALI",
+        "surname": "MERAL",
+        "passport_number": null,
+        "nationality": "TUR",
+        "date_of_birth": "1984-08-19",
+        "sex": "M",
+        "date_of_issue": "2019-08-17",
+        "date_of_expiry": "2029-08-16",
+        "issuing_country": "FRA",
+        "place_of_birth": "BURSA",
+        "mrz": null,
+        "document_type": "passport"
+      },
+      "sources": {
+        "document_type": [
+          "mrz",
+          "visual"
+        ],
+        "given_names": [
+          "mrz",
+          "visual"
+        ],
+        "surname": [
+          "mrz",
+          "visual"
+        ],
+        "passport_number": [
+          "mrz",
+          "visual"
+        ],
+        "nationality": [
+          "mrz",
+          "visual"
+        ],
+        "date_of_birth": [
+          "mrz",
+          "visual"
+        ],
+        "sex": [
+          "mrz",
+          "visual"
+        ],
+        "date_of_issue": [
+          "visual"
+        ],
+        "date_of_expiry": [
+          "mrz",
+          "visual"
+        ],
+        "issuing_country": [
+          "mrz",
+          "visual"
+        ],
+        "place_of_birth": [
+          "visual"
+        ],
+        "mrz": [
+          "mrz",
+          "visual"
+        ]
+      },
+      "states": {
+        "document_type": "accepted",
+        "given_names": "accepted",
+        "surname": "accepted",
+        "passport_number": "conflicting",
+        "nationality": "accepted",
+        "date_of_birth": "accepted",
+        "sex": "accepted",
+        "date_of_issue": "accepted",
+        "date_of_expiry": "accepted",
+        "issuing_country": "accepted",
+        "place_of_birth": "accepted",
+        "mrz": "conflicting"
+      },
+      "checks": {
+        "passport_number": true,
+        "date_of_birth": true,
+        "date_of_expiry": true,
+        "optional_data": true,
+        "composite": true
+      },
+      "status": "partial",
+      "api_request_ms": 4925.206,
+      "processing_time_ms": 4896.237,
+      "outcomes": {
+        "document_type": "exact",
+        "given_names": "exact",
+        "surname": "exact",
+        "passport_number": "correct_null",
+        "nationality": "exact",
+        "date_of_birth": "exact",
+        "sex": "exact",
+        "date_of_issue": "exact",
+        "date_of_expiry": "exact",
+        "issuing_country": "exact",
+        "place_of_birth": "exact",
+        "mrz": "missed"
+      }
+    },
+    {
+      "file": "samples/val-b-names_hidden.png",
+      "group": "val-b",
+      "split": "validation",
+      "condition": "names_hidden",
+      "layout": "worksheet-1",
+      "sha256": "138171ba53d0bbd31abfc2acceaddd92eaab96ade0d8ff04bdcee2588c295b88",
+      "expected": {
+        "surname": null,
+        "given_names": null,
+        "passport_number": "YF8253774",
+        "nationality": "FRA",
+        "issuing_country": "FRA",
+        "sex": "F",
+        "date_of_birth": "1997-05-21",
+        "date_of_issue": "2020-11-05",
+        "date_of_expiry": "2030-11-04",
+        "place_of_birth": "LILLE",
+        "document_type": "passport",
+        "mrz": null
+      },
+      "unavailable": {
+        "surname": "obscured",
+        "given_names": "obscured",
+        "mrz": "obscured"
+      },
+      "actual": {
+        "given_names": null,
+        "surname": null,
+        "passport_number": "YF8253774",
+        "nationality": "FRA",
+        "date_of_birth": "1997-05-21",
+        "sex": "F",
+        "date_of_issue": "2020-11-05",
+        "date_of_expiry": "2030-11-04",
+        "issuing_country": "FRA",
+        "place_of_birth": "LILLE",
+        "mrz": null,
+        "document_type": "passport"
+      },
+      "sources": {
+        "document_type": [
+          "visual"
+        ],
+        "given_names": [
+          "visual"
+        ],
+        "surname": [
+          "visual"
+        ],
+        "passport_number": [
+          "visual"
+        ],
+        "nationality": [
+          "visual"
+        ],
+        "date_of_birth": [
+          "visual"
+        ],
+        "sex": [
+          "visual"
+        ],
+        "date_of_issue": [
+          "visual"
+        ],
+        "date_of_expiry": [
+          "visual"
+        ],
+        "issuing_country": [
+          "visual"
+        ],
+        "place_of_birth": [
+          "visual"
+        ],
+        "mrz": []
+      },
+      "states": {
+        "document_type": "accepted",
+        "given_names": "ambiguous",
+        "surname": "ambiguous",
+        "passport_number": "accepted",
+        "nationality": "accepted",
+        "date_of_birth": "accepted",
+        "sex": "accepted",
+        "date_of_issue": "accepted",
+        "date_of_expiry": "accepted",
+        "issuing_country": "accepted",
+        "place_of_birth": "accepted",
+        "mrz": "unreadable"
+      },
+      "checks": {
+        "passport_number": null,
+        "date_of_birth": null,
+        "date_of_expiry": null,
+        "optional_data": null,
+        "composite": null
+      },
+      "status": "partial",
+      "api_request_ms": 1759.628,
+      "processing_time_ms": 1754.062,
+      "outcomes": {
+        "document_type": "exact",
+        "given_names": "correct_null",
+        "surname": "correct_null",
+        "passport_number": "exact",
+        "nationality": "exact",
+        "date_of_birth": "exact",
+        "sex": "exact",
+        "date_of_issue": "exact",
+        "date_of_expiry": "exact",
+        "issuing_country": "exact",
+        "place_of_birth": "exact",
+        "mrz": "correct_null"
+      }
+    },
+    {
+      "file": "samples/validation-negative.png",
+      "group": "validation-negative",
+      "split": "validation",
+      "condition": "non_passport",
+      "layout": "control",
+      "sha256": "58c3201850b58ee5620af1019181caf225e73a5991638218a5d3b6f8aa6a926b",
+      "expected": {
+        "surname": null,
+        "given_names": null,
+        "passport_number": null,
+        "nationality": null,
+        "issuing_country": null,
+        "sex": null,
+        "date_of_birth": null,
+        "date_of_issue": null,
+        "date_of_expiry": null,
+        "place_of_birth": null,
+        "document_type": null,
+        "mrz": null
+      },
+      "unavailable": {
+        "surname": "absent",
+        "given_names": "absent",
+        "passport_number": "absent",
+        "nationality": "absent",
+        "issuing_country": "absent",
+        "sex": "absent",
+        "date_of_birth": "absent",
+        "date_of_issue": "absent",
+        "date_of_expiry": "absent",
+        "place_of_birth": "absent",
+        "document_type": "absent",
+        "mrz": "absent"
+      },
+      "actual": {
+        "given_names": null,
+        "surname": null,
+        "passport_number": null,
+        "nationality": null,
+        "date_of_birth": null,
+        "sex": null,
+        "date_of_issue": null,
+        "date_of_expiry": null,
+        "issuing_country": null,
+        "place_of_birth": null,
+        "mrz": null,
+        "document_type": null
+      },
+      "sources": {
+        "document_type": [],
+        "given_names": [],
+        "surname": [],
+        "passport_number": [],
+        "nationality": [],
+        "date_of_birth": [],
+        "sex": [],
+        "date_of_issue": [],
+        "date_of_expiry": [],
+        "issuing_country": [],
+        "place_of_birth": [],
+        "mrz": []
+      },
+      "states": {
+        "document_type": "unreadable",
+        "given_names": "unreadable",
+        "surname": "unreadable",
+        "passport_number": "unreadable",
+        "nationality": "unreadable",
+        "date_of_birth": "unreadable",
+        "sex": "unreadable",
+        "date_of_issue": "unreadable",
+        "date_of_expiry": "unreadable",
+        "issuing_country": "unreadable",
+        "place_of_birth": "unreadable",
+        "mrz": "unreadable"
+      },
+      "checks": {
+        "passport_number": null,
+        "date_of_birth": null,
+        "date_of_expiry": null,
+        "optional_data": null,
+        "composite": null
+      },
+      "status": "unreadable",
+      "api_request_ms": 903.256,
+      "processing_time_ms": 899.167,
+      "outcomes": {
+        "document_type": "correct_null",
+        "given_names": "correct_null",
+        "surname": "correct_null",
+        "passport_number": "correct_null",
+        "nationality": "correct_null",
+        "date_of_birth": "correct_null",
+        "sex": "correct_null",
+        "date_of_issue": "correct_null",
+        "date_of_expiry": "correct_null",
+        "issuing_country": "correct_null",
+        "place_of_birth": "correct_null",
+        "mrz": "correct_null"
+      }
+    }
+  ],
+  "run_status": "completed",
+  "overall": {
+    "exact": 38,
+    "normalized_only": 0,
+    "wrong": 0,
+    "missed": 6,
+    "correct_null": 16,
+    "unsupported_fill": 0,
+    "decisions": 60,
+    "eligible": 44,
+    "unavailable": 16,
+    "returned": 38,
+    "exact_match": 0.863636,
+    "normalized_exact_match": 0.863636,
+    "precision": 1.0,
+    "recall": 0.863636,
+    "f1": 0.926829,
+    "coverage": 0.863636,
+    "abstention_rate": 0.366667,
+    "false_acceptance_rate": 0.0,
+    "hallucination_proxy_rate": 0.0
+  },
+  "full_documents": 3,
+  "document_accuracy": 0.6,
+  "by_field": {
+    "document_type": {
+      "exact": 4,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 4,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.2,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "given_names": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 2,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 3,
+      "unavailable": 2,
+      "returned": 2,
+      "exact_match": 0.666667,
+      "normalized_exact_match": 0.666667,
+      "precision": 1.0,
+      "recall": 0.666667,
+      "f1": 0.8,
+      "coverage": 0.666667,
+      "abstention_rate": 0.6,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "surname": {
+      "exact": 3,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 2,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 3,
+      "unavailable": 2,
+      "returned": 3,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.4,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "passport_number": {
+      "exact": 2,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 2,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 3,
+      "unavailable": 2,
+      "returned": 2,
+      "exact_match": 0.666667,
+      "normalized_exact_match": 0.666667,
+      "precision": 1.0,
+      "recall": 0.666667,
+      "f1": 0.8,
+      "coverage": 0.666667,
+      "abstention_rate": 0.6,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "nationality": {
+      "exact": 4,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 4,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.2,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "date_of_birth": {
+      "exact": 3,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 3,
+      "exact_match": 0.75,
+      "normalized_exact_match": 0.75,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857143,
+      "coverage": 0.75,
+      "abstention_rate": 0.4,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "sex": {
+      "exact": 4,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 4,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.2,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "date_of_issue": {
+      "exact": 3,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 3,
+      "exact_match": 0.75,
+      "normalized_exact_match": 0.75,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857143,
+      "coverage": 0.75,
+      "abstention_rate": 0.4,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "date_of_expiry": {
+      "exact": 4,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 4,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.2,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "issuing_country": {
+      "exact": 4,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 4,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.2,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "place_of_birth": {
+      "exact": 4,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 4,
+      "unavailable": 1,
+      "returned": 4,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.2,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "mrz": {
+      "exact": 1,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 2,
+      "correct_null": 2,
+      "unsupported_fill": 0,
+      "decisions": 5,
+      "eligible": 3,
+      "unavailable": 2,
+      "returned": 1,
+      "exact_match": 0.333333,
+      "normalized_exact_match": 0.333333,
+      "precision": 1.0,
+      "recall": 0.333333,
+      "f1": 0.5,
+      "coverage": 0.333333,
+      "abstention_rate": 0.8,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    }
+  },
+  "by_condition": {
+    "clean": {
+      "exact": 12,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 12,
+      "eligible": 12,
+      "unavailable": 0,
+      "returned": 12,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "blur_jpeg": {
+      "exact": 7,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 5,
+      "correct_null": 0,
+      "unsupported_fill": 0,
+      "decisions": 12,
+      "eligible": 12,
+      "unavailable": 0,
+      "returned": 7,
+      "exact_match": 0.583333,
+      "normalized_exact_match": 0.583333,
+      "precision": 1.0,
+      "recall": 0.583333,
+      "f1": 0.736842,
+      "coverage": 0.583333,
+      "abstention_rate": 0.416667,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": null
+    },
+    "conflict": {
+      "exact": 10,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 1,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 12,
+      "eligible": 11,
+      "unavailable": 1,
+      "returned": 10,
+      "exact_match": 0.909091,
+      "normalized_exact_match": 0.909091,
+      "precision": 1.0,
+      "recall": 0.909091,
+      "f1": 0.952381,
+      "coverage": 0.909091,
+      "abstention_rate": 0.166667,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "names_hidden": {
+      "exact": 9,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 3,
+      "unsupported_fill": 0,
+      "decisions": 12,
+      "eligible": 9,
+      "unavailable": 3,
+      "returned": 9,
+      "exact_match": 1.0,
+      "normalized_exact_match": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.25,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "non_passport": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 12,
+      "unsupported_fill": 0,
+      "decisions": 12,
+      "eligible": 0,
+      "unavailable": 12,
+      "returned": 0,
+      "exact_match": null,
+      "normalized_exact_match": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "coverage": null,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    }
+  },
+  "by_unavailable_reason": {
+    "conflicting": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 1,
+      "unsupported_fill": 0,
+      "decisions": 1,
+      "eligible": 0,
+      "unavailable": 1,
+      "returned": 0,
+      "exact_match": null,
+      "normalized_exact_match": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "coverage": null,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "obscured": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 3,
+      "unsupported_fill": 0,
+      "decisions": 3,
+      "eligible": 0,
+      "unavailable": 3,
+      "returned": 0,
+      "exact_match": null,
+      "normalized_exact_match": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "coverage": null,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "absent": {
+      "exact": 0,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 0,
+      "correct_null": 12,
+      "unsupported_fill": 0,
+      "decisions": 12,
+      "eligible": 0,
+      "unavailable": 12,
+      "returned": 0,
+      "exact_match": null,
+      "normalized_exact_match": null,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "coverage": null,
+      "abstention_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    }
+  },
+  "selective": {
+    "as_returned": {
+      "exact": 38,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 6,
+      "correct_null": 16,
+      "unsupported_fill": 0,
+      "decisions": 60,
+      "eligible": 44,
+      "unavailable": 16,
+      "returned": 38,
+      "exact_match": 0.863636,
+      "normalized_exact_match": 0.863636,
+      "precision": 1.0,
+      "recall": 0.863636,
+      "f1": 0.926829,
+      "coverage": 0.863636,
+      "abstention_rate": 0.366667,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    },
+    "both_zones_only": {
+      "exact": 22,
+      "normalized_only": 0,
+      "wrong": 0,
+      "missed": 22,
+      "correct_null": 16,
+      "unsupported_fill": 0,
+      "decisions": 60,
+      "eligible": 44,
+      "unavailable": 16,
+      "returned": 22,
+      "exact_match": 0.5,
+      "normalized_exact_match": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.666667,
+      "coverage": 0.5,
+      "abstention_rate": 0.633333,
+      "false_acceptance_rate": 0.0,
+      "hallucination_proxy_rate": 0.0
+    }
+  },
+  "performance": {
+    "first_request_ms": 6337.48,
+    "median_request_ms": 4925.206,
+    "median_after_first_ms": 3342.417,
+    "median_processing_ms": 4896.237,
+    "peak_sampled_process_tree_rss_mib": 107.74,
+    "peak_cuda_allocated_mib": null
+  },
+  "states": {
+    "accepted": 38,
+    "conflicting": 5,
+    "ambiguous": 4,
+    "unreadable": 13
+  }
+}

@@ -3,3 +3,16 @@ __pycache__/
 *.py[cod]
 .env
 .pytest_cache/
+.venv-*/
+.model-cache/
+.cache/
+.hf/
+.ipynb_checkpoints/
+private/
+*.safetensors
+*.gguf
+*.traineddata
+*.onnx
+*.pem
+.env.*
+!.env.example
