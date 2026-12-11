@@ -2,6 +2,8 @@
 
 Bir TD3 pasaportun kimlik sayfasını JPEG veya PNG olarak gönderin. API, sayfanın altındaki iki satırlı makine-okunur bölgeden (MRZ) ad, soyad, pasaport numarası, uyruk, doğum tarihi, cinsiyet ve son geçerlilik tarihini JSON olarak döndürür. Yeterli kanıt bulamadığı her alan için `null` verir.
 
+[Ölçüm sonuçları](evaluation/README.md#sonuçlar)
+
 ## Windows’ta çalıştırma
 
 Python 3.13, Tesseract 5 ve İngilizce model dosyası (`eng.traineddata`) ile denendi. Windows’ta okuyucu, PATH’e eklenen Tesseract’ı veya standart kurulum klasörünü bulur. Özel bir konum için `$env:TESSERACT_CMD` değişkenine çalıştırılabilir dosyanın yolunu verin. [Tesseract kurulum kılavuzu](https://tesseract-ocr.github.io/tessdoc/Installation.html)
@@ -80,7 +82,7 @@ Geliştirme kümesi iki resmî Alman pasaport örneği, beş sentetik görüntü
 
 Geliştirme kümesinde okunabilir 11 alan boş kaldı. Bunların yedisi, MRZ kapatıldığında üstteki metnin hâlâ görünür olduğu tek örnekten geliyor. Ayrı denenen Finlandiya pasaportu tek belgedir. Daha geniş bir başarı tahmini için daha fazla ülke, belge tasarımı ve çekim koşulu gerekir. [Geliştirme raporu](evaluation/results.json) · [Finlandiya raporu](evaluation/holdout/results.json)
 
-Finlandiya örneğini aynı servis üzerinde tekrar ölçmek için:
+Finlandiya örneğini aynı servis üzerinde bu komutla tekrar ölçebilirsiniz.
 
 ```powershell
 .\.venv\Scripts\python.exe -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --labels evaluation/holdout/labels.json
