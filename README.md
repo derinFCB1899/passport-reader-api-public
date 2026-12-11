@@ -1,5 +1,49 @@
 # Passport Intelligence API
 
+## Teknik görüşme için yedi alanlı demo
+
+Servis, JPEG veya PNG biçimindeki bir TD3 pasaport sayfasını yerel Tesseract 5 LSTM modeliyle okur. `POST /v1/passports/extract` ad, soyadı, pasaport numarası, uyruk, doğum tarihi, cinsiyet ve son geçerlilik tarihini JSON olarak döndürür. Bir alanı doğrulayamazsa o alanı `null` bırakır.
+
+[Görsel kaynakları ve etiketler](evaluation/README.md) · [Yedi alan için model karşılaştırması](results/seven-fields.md) · [Yapay zekâ kullanımı](docs/AI_USAGE.md)
+
+İlk kurulum için aşağıdaki Windows komutlarını kullanın. Servis çalışırken ikinci bir PowerShell penceresinde depo kökünden şu üç isteği gönderin.
+
+```powershell
+$api = "http://127.0.0.1:8000/v1/passports/extract"
+Invoke-RestMethod -Method Post -Uri $api -ContentType "image/png" -InFile "evaluation/holdout/samples/fin.png" | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri $api -ContentType "image/png" -InFile "evaluation/samples/kaya-names-hidden.png" | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri $api -ContentType "image/png" -InFile "datasets/samples/test-b-conflict.png" | ConvertTo-Json
+```
+
+**İlk istek** Finlandiya hükûmetinin yayımladığı örneği kullanır. HTTP yanıtındaki yedi değer referansla eşleşti. Tarihler pasaportun makinece okunabilir bölgesinde (MRZ) yazan `YYMMDD` biçiminde kalır. [İnternetteki kaynak](https://commons.wikimedia.org/wiki/File:FINpassportbiodatapage.png) · [Görsel](evaluation/holdout/samples/fin.png) · [Ölçülen yanıt](evaluation/holdout/results.json)
+
+```json
+{
+  "given_names": "MARIA OLIVIA",
+  "surname": "VIRTANEN",
+  "passport_number": "XP8271602",
+  "nationality": "FIN",
+  "birth_date": "711221",
+  "sex": "F",
+  "expiry_date": "110821"
+}
+```
+
+**İkinci istekte** ad ve soyad kapalıdır. İkisi de `null` döner, diğer beş alan okunur. **Üçüncü istekte** basılı pasaport numarasıyla MRZ’deki numara çelişir. Kontrol basamağı geçerli olsa bile servis numarayı boş bırakır. Ayrıntılı `POST /extract` yanıtında bu kararın gerekçesi `validation.fields.passport_number.reason` altında görülebilir.
+
+| Yedi alanlı HTTP deneyi | Doğru / okunabilir | Doğru / dolu yanıt | Doğru null / boş beklenen |
+| --- | ---: | ---: | ---: |
+| 8 geliştirme görseli | 36/47 (%76,6) | 36/36 | 9/9 |
+| Ayrı Finlandiya örneği | 7/7 | 7/7 | Boş alan yok |
+
+Okunabilir 11 alan boş kaldı. Bunların yedisi, MRZ'nin tamamı kapatılmış tek bir görseldeydi. Tek Finlandiya örneği diğer ülke ve çekim koşulları hakkında genelleme yapmaya yetmez. [Geliştirme raporu](evaluation/results.json)
+
+**Model seçimi.** Ek karşılaştırmada `/extract` üzerindeki beş yapılandırma aynı on sentetik görüntüyle sınandı. Görevdeki yedi alanla sınırlı sayımda Tesseract fast 60 okunabilir değerin 50’sini, best 49’unu doğru çıkardı. Fast dört ad veya soyad değerinde aksan kaybetti. Üç görsel-dil modeli denemesinde doğrulama kurallarını geçen değer çıkmadı. Demoda, işlemci üzerinde çalışan ve bu deneyde daha kısa yanıt süresi veren Tesseract fast kullanıldı. Bu karşılaştırma tam yıllı tarihleri değerlendirir ve ayrı bir veri kümesi kullanır. [Alan bazında sonuçlar](results/seven-fields.md) · [Süreler ve 12 alanlı rapor](results/comparison.md)
+
+**Yapay zekâ katkısı.** Çalışma sırasında karakterleri önceden eğitilmiş Tesseract okur. Codex, model araştırması, uygulama kodu, test verileri, ölçümler, belgeler ve sunumun hazırlanmasında kapsamlı rol aldı. [Katkıların dökümü](docs/AI_USAGE.md)
+
+## API reference
+
 A local FastAPI service reads an upright TD3 passport page from a JPEG or PNG. It returns each supported value together with the evidence used to accept it. An unreadable field, a conflicting reading or a date with an unresolved century returns `null`. The default configuration uses Tesseract’s English LSTM on a CPU. A GPU is optional.
 
 ## Run the interview demo on Windows
@@ -30,7 +74,7 @@ On the clean fictional worksheet, all twelve outputs matched the annotation in a
 | `GET /health` | Process liveness and default model. Model loading happens on first use. |
 | `GET /models` | Configuration IDs, enabled and resident state, base and adapter revisions, device and precision policy. |
 | `POST /extract?model=tesseract-td3` | Single multipart file named `file`. Returns document type, status, eleven data fields (including the two MRZ lines), evidence, model identity and processing time. |
-| `POST /v1/passports/extract` | Original raw-body endpoint. It preserves the seven-field response and six-digit MRZ dates expected by existing clients. |
+| `POST /v1/passports/extract` | Raw image body. Returns seven fields and six-digit MRZ dates. A conflicting labeled visual reading vetoes the corresponding value. |
 
 Default limits are 8 MiB per image and 16 million pixels. Upload errors return 413 (size), 415 (media type) or 422 (invalid file, form or selection). Unavailable inference returns 503. A readable image with insufficient passport evidence returns 200 with null fields. Processing times include waiting for the model lock, initialization when needed, image decoding and inference. The benchmark also records full request duration.
 
@@ -43,6 +87,12 @@ The API keeps uploads in memory, supplies Tesseract through standard input, disc
 .\.venv\Scripts\python -m benchmarks.evaluate --model tesseract-td3 --split test --output results/repeat-test.json
 .\.venv\Scripts\python -m pip install -r requirements-report.txt
 .\.venv\Scripts\python -m benchmarks.reporting results/repeat-test.json --output-dir results/repeat
+```
+
+To regenerate the [seven-field table](results/seven-fields.md) from all five saved runs, use the same reporting environment. This reads existing responses and does not require a GPU.
+
+```powershell
+.\.venv\Scripts\python -m benchmarks.reporting results/tesseract-test.json results/tesseract-best-test.json results/vlm/qwen2b-fp16-test.json results/vlm/docvl2b-fp16-test.json results/vlm/qwen2b-nf4-test.json --output-dir results/repeat-comparison
 ```
 
 The locked default OCR reader returned 92 values on ten test images from four fictional source groups. **88/92 returned values were correct (95.7% precision)** and **88/103 readable fields were recovered (85.4% recall)**. All 17 unavailable fields received null. Eleven readable fields also received null, and four accepted name readings lost diacritics. Four of the ten responses matched the entire annotation. Variants of the same identity make these observations dependent. [Measured report](results/tesseract-test.json) · [Scoring definitions](docs/BENCHMARK_METHODOLOGY.md) · [Dataset, splits and rights](datasets/README.md)
@@ -95,4 +145,3 @@ Run a validation benchmark with the selected settings.
 - [AI-assisted development disclosure](docs/AI_USAGE.md)
 - [Model and hardware comparison](results/comparison.md)
 
-The workspace extends the original [passport-reader-api GitHub repository](https://github.com/derinFCB1899/passport-reader-api-public).

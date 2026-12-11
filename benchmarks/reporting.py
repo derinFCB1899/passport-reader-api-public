@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from .metrics import FIELDS
+from .metrics import FIELDS, IDENTITY_FIELDS, score
 
 
 def percent(value):
@@ -53,6 +53,44 @@ def field_chart(reports, path):
     fig.supxlabel(f"{data['images']} images · {data['source_groups']} source groups · {data['split']} split", fontsize=10)
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+
+def seven_field_report(reports):
+    """Rescore the recorded /extract responses on just the requested identity fields."""
+    dataset = reports[0]["dataset"]
+    if any(r["dataset"] != dataset or len(r["cases"]) != dataset["images"] for r in reports):
+        raise ValueError("Expected complete reports on the same dataset")
+    rows = [(run_name(r), score(r["cases"], keys=IDENTITY_FIELDS)) for r in reports]
+    lines = [
+        "# Seven identity fields from `POST /extract`", "",
+        f"The `{dataset['version']}` {dataset['split']} split has {dataset['images']} images "
+        f"from {dataset['source_groups']} source groups. Related images can share an identity.",
+        "",
+        "Each row counts seven decisions per image. Precision is the share of returned values "
+        "that are correct. Recall is the share of readable values recovered correctly. "
+        "A dash means the denominator is zero. A null on a readable field counts as a miss.",
+        "",
+        "| Configuration | Correct / readable | Returned | Precision | Recall | Wrong values | Misses | Unsupported fills / unavailable |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for name, summary in rows:
+        m = summary["overall"]
+        lines.append(f"| {name} | {m['exact'] + m['normalized_only']}/{m['eligible']} | {m['returned']} "
+                     f"| {percent(m['precision'])} | {percent(m['recall'])} | {m['wrong']} | {m['missed']} "
+                     f"| {m['unsupported_fill']}/{m['unavailable']} |")
+    lines += ["", "## Correct values per readable field", "",
+              "| Field | " + " | ".join(name for name, _ in rows) + " |",
+              "| --- |" + " ---: |" * len(rows)]
+    for key in IDENTITY_FIELDS:
+        cells = []
+        for _, summary in rows:
+            field = summary["by_field"][key]
+            cells.append(f"{field['exact'] + field['normalized_only']}/{field['eligible']}")
+        lines.append(f"| `{key}` | " + " | ".join(cells) + " |")
+    lines += ["", "Names preserve accents during scoring. Reported dates use the full ISO year. "
+              "Results apply to the complete extraction and validation process. "
+              "A model can read characters that the service ultimately withholds.", ""]
+    return "\n".join(lines)
 
 
 def comparison(reports):
@@ -129,6 +167,7 @@ def main():
                        f"Failure type: `{failure['error_type']}`, HTTP status: {failure.get('http_status') or 'unavailable'}.\n")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     if complete:
+        (args.output_dir / "seven-fields.md").write_text(seven_field_report(complete), encoding="utf-8")
         field_chart(complete, args.output_dir / "field-performance.png")
     (args.output_dir / "comparison.md").write_text(report, encoding="utf-8")
 

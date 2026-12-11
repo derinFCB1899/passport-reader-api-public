@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from benchmarks.evaluate import MANIFEST, load_cases
-from benchmarks.metrics import FIELDS, classify, score, summarize
+from benchmarks.metrics import FIELDS, IDENTITY_FIELDS, classify, score, summarize
 from benchmarks.reporting import comparison
 
 
@@ -46,3 +46,14 @@ class BenchmarkTests(unittest.TestCase):
     def test_reports_require_same_split(self):
         with self.assertRaisesRegex(ValueError, "identical manifest"):
             comparison([dict(dataset={"split": "test"}), dict(dataset={"split": "validation"})])
+
+    def test_seven_field_report_excludes_unrequested_decisions(self):
+        expected = dict.fromkeys(FIELDS)
+        expected.update(surname="LARA", document_type="passport", place_of_birth="TOWN")
+        case = dict(expected=expected, actual={**expected, "document_type": None, "place_of_birth": None},
+                    condition="clean", unavailable={})
+        summary = score([case], keys=IDENTITY_FIELDS)
+        self.assertEqual(summary["overall"]["decisions"], 7)
+        self.assertEqual(summary["overall"]["eligible"], 1)
+        self.assertEqual(summary["full_documents"], 1)
+        self.assertEqual(score([case])["overall"]["missed"], 2)

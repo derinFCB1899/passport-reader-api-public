@@ -7,6 +7,8 @@ from collections import Counter, defaultdict
 FIELDS = ("document_type", "given_names", "surname", "passport_number", "nationality",
           "date_of_birth", "sex", "date_of_issue", "date_of_expiry", "issuing_country",
           "place_of_birth", "mrz")
+IDENTITY_FIELDS = ("given_names", "surname", "passport_number", "nationality",
+                   "date_of_birth", "sex", "date_of_expiry")
 OUTCOMES = ("exact", "normalized_only", "wrong", "missed", "correct_null", "unsupported_fill")
 
 
@@ -50,7 +52,7 @@ def summarize(counts):
             "hallucination_proxy_rate": ratio(n["unsupported_fill"], unavailable)}
 
 
-def score(cases, cross_zone=False):
+def score(cases, cross_zone=False, *, keys=FIELDS):
     total = Counter()
     fields = defaultdict(Counter)
     conditions = defaultdict(Counter)
@@ -58,7 +60,7 @@ def score(cases, cross_zone=False):
     full = 0
     for case in cases:
         counts = Counter()
-        for key in FIELDS:
+        for key in keys:
             actual = case["actual"][key]
             if cross_zone and set(case["sources"][key]) != {"visual", "mrz"}:
                 actual = None
@@ -69,7 +71,7 @@ def score(cases, cross_zone=False):
                 unavailable[case["unavailable"][key]][outcome] += 1
         total.update(counts)
         conditions[case["condition"]].update(counts)
-        full += counts["exact"] + counts["normalized_only"] + counts["correct_null"] == len(FIELDS)
+        full += counts["exact"] + counts["normalized_only"] + counts["correct_null"] == len(keys)
     return {"overall": summarize(total), "full_documents": full, "document_accuracy": ratio(full, len(cases)),
             "by_field": {k: summarize(v) for k, v in fields.items()},
             "by_condition": {k: summarize(v) for k, v in conditions.items()},
