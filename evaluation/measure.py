@@ -56,8 +56,8 @@ def predict(path, url):
         return extract(image)
 
 
-def evaluate(url=None):
-    labels = json.loads((HERE / "labels.json").read_text(encoding="utf-8"))
+def evaluate(url=None, labels_path=HERE / "labels.json"):
+    labels = json.loads(labels_path.read_text(encoding="utf-8"))
     totals = Counter()
     fields = defaultdict(Counter)
     groups = defaultdict(Counter)
@@ -67,7 +67,7 @@ def evaluate(url=None):
         expected = dict(labels["profiles"][case["profile"]])
         for key in case["hidden"]:
             expected[key] = None
-        actual = predict(HERE / "samples" / name, url)
+        actual = predict(labels_path.parent / "samples" / name, url)
         if set(expected) != set(FIELDS) or not isinstance(actual, dict) or set(actual) != set(FIELDS):
             raise ValueError(f"{name}: expected all seven keys in labels and predictions")
         by_case = Counter()
@@ -93,9 +93,10 @@ def evaluate(url=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", help="Full POST URL; default runs the local extraction engine")
+    parser.add_argument("--labels", type=Path, default=HERE / "labels.json", help="Dataset label file")
     parser.add_argument("--output", type=Path, help="Write a full UTF-8 JSON report")
     args = parser.parse_args()
-    report = evaluate(args.url)
+    report = evaluate(args.url, args.labels)
     encoded = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
         args.output.write_text(encoded + "\n", encoding="utf-8")

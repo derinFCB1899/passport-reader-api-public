@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "fi": {"given_names":"MARIA OLIVIA","surname":"VIRTANEN","passport_number":"XP8271602","nationality":"FIN","birth_date":"711221","sex":"F","expiry_date":"110821"}
+  },
+  "cases": [
+    {"file":"fin.png","group":"holdout_official_specimen","profile":"fi","hidden":[]}
+  ]
+}

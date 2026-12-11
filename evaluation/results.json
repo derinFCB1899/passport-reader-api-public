@@ -1,0 +1,372 @@
+{
+  "mode": "http",
+  "sample_count": 8,
+  "overall": {
+    "correct": 36,
+    "wrong": 0,
+    "missed_readable": 11,
+    "correct_null": 9,
+    "filled_unreadable": 0,
+    "readable": 47,
+    "unreadable_or_absent": 9,
+    "returned": 36,
+    "precision": 1.0,
+    "readable_recall": 0.766,
+    "readable_coverage": 0.766,
+    "unsafe_fill_rate": 0.0
+  },
+  "by_group": {
+    "official_specimen": {
+      "correct": 12,
+      "wrong": 0,
+      "missed_readable": 2,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 14,
+      "unreadable_or_absent": 0,
+      "returned": 12,
+      "precision": 1.0,
+      "readable_recall": 0.8571,
+      "readable_coverage": 0.8571,
+      "unsafe_fill_rate": null
+    },
+    "synthetic": {
+      "correct": 24,
+      "wrong": 0,
+      "missed_readable": 9,
+      "correct_null": 2,
+      "filled_unreadable": 0,
+      "readable": 33,
+      "unreadable_or_absent": 2,
+      "returned": 24,
+      "precision": 1.0,
+      "readable_recall": 0.7273,
+      "readable_coverage": 0.7273,
+      "unsafe_fill_rate": 0.0
+    },
+    "negative_control": {
+      "correct": 0,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 7,
+      "filled_unreadable": 0,
+      "readable": 0,
+      "unreadable_or_absent": 7,
+      "returned": 0,
+      "precision": null,
+      "readable_recall": null,
+      "readable_coverage": null,
+      "unsafe_fill_rate": 0.0
+    }
+  },
+  "by_field": {
+    "given_names": {
+      "correct": 5,
+      "wrong": 0,
+      "missed_readable": 1,
+      "correct_null": 2,
+      "filled_unreadable": 0,
+      "readable": 6,
+      "unreadable_or_absent": 2,
+      "returned": 5,
+      "precision": 1.0,
+      "readable_recall": 0.8333,
+      "readable_coverage": 0.8333,
+      "unsafe_fill_rate": 0.0
+    },
+    "surname": {
+      "correct": 5,
+      "wrong": 0,
+      "missed_readable": 1,
+      "correct_null": 2,
+      "filled_unreadable": 0,
+      "readable": 6,
+      "unreadable_or_absent": 2,
+      "returned": 5,
+      "precision": 1.0,
+      "readable_recall": 0.8333,
+      "readable_coverage": 0.8333,
+      "unsafe_fill_rate": 0.0
+    },
+    "passport_number": {
+      "correct": 5,
+      "wrong": 0,
+      "missed_readable": 2,
+      "correct_null": 1,
+      "filled_unreadable": 0,
+      "readable": 7,
+      "unreadable_or_absent": 1,
+      "returned": 5,
+      "precision": 1.0,
+      "readable_recall": 0.7143,
+      "readable_coverage": 0.7143,
+      "unsafe_fill_rate": 0.0
+    },
+    "nationality": {
+      "correct": 5,
+      "wrong": 0,
+      "missed_readable": 2,
+      "correct_null": 1,
+      "filled_unreadable": 0,
+      "readable": 7,
+      "unreadable_or_absent": 1,
+      "returned": 5,
+      "precision": 1.0,
+      "readable_recall": 0.7143,
+      "readable_coverage": 0.7143,
+      "unsafe_fill_rate": 0.0
+    },
+    "birth_date": {
+      "correct": 5,
+      "wrong": 0,
+      "missed_readable": 2,
+      "correct_null": 1,
+      "filled_unreadable": 0,
+      "readable": 7,
+      "unreadable_or_absent": 1,
+      "returned": 5,
+      "precision": 1.0,
+      "readable_recall": 0.7143,
+      "readable_coverage": 0.7143,
+      "unsafe_fill_rate": 0.0
+    },
+    "sex": {
+      "correct": 6,
+      "wrong": 0,
+      "missed_readable": 1,
+      "correct_null": 1,
+      "filled_unreadable": 0,
+      "readable": 7,
+      "unreadable_or_absent": 1,
+      "returned": 6,
+      "precision": 1.0,
+      "readable_recall": 0.8571,
+      "readable_coverage": 0.8571,
+      "unsafe_fill_rate": 0.0
+    },
+    "expiry_date": {
+      "correct": 5,
+      "wrong": 0,
+      "missed_readable": 2,
+      "correct_null": 1,
+      "filled_unreadable": 0,
+      "readable": 7,
+      "unreadable_or_absent": 1,
+      "returned": 5,
+      "precision": 1.0,
+      "readable_recall": 0.7143,
+      "readable_coverage": 0.7143,
+      "unsafe_fill_rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "file": "de-2005.jpg",
+      "actual": {
+        "given_names": "ERIKA",
+        "surname": "MUSTERMANN",
+        "passport_number": "122066666",
+        "nationality": null,
+        "birth_date": "640812",
+        "sex": "F",
+        "expiry_date": "151101"
+      },
+      "scores": {
+        "correct": 6,
+        "wrong": 0,
+        "missed_readable": 1,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 6,
+        "precision": 1.0,
+        "readable_recall": 0.8571,
+        "readable_coverage": 0.8571,
+        "unsafe_fill_rate": null
+      }
+    },
+    {
+      "file": "de-2017.jpg",
+      "actual": {
+        "given_names": "ERIKA",
+        "surname": "MUSTERMANN",
+        "passport_number": null,
+        "nationality": "D",
+        "birth_date": "640812",
+        "sex": "F",
+        "expiry_date": "270228"
+      },
+      "scores": {
+        "correct": 6,
+        "wrong": 0,
+        "missed_readable": 1,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 6,
+        "precision": 1.0,
+        "readable_recall": 0.8571,
+        "readable_coverage": 0.8571,
+        "unsafe_fill_rate": null
+      }
+    },
+    {
+      "file": "kaya.png",
+      "actual": {
+        "given_names": "LARA",
+        "surname": "KAYA",
+        "passport_number": "XK4836729",
+        "nationality": "UTO",
+        "birth_date": "930615",
+        "sex": "F",
+        "expiry_date": "320831"
+      },
+      "scores": {
+        "correct": 7,
+        "wrong": 0,
+        "missed_readable": 0,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 7,
+        "precision": 1.0,
+        "readable_recall": 1.0,
+        "readable_coverage": 1.0,
+        "unsafe_fill_rate": null
+      }
+    },
+    {
+      "file": "demir.png",
+      "actual": {
+        "given_names": "CAN EFE",
+        "surname": "DEMIR",
+        "passport_number": "TA7953268",
+        "nationality": "UTO",
+        "birth_date": "880929",
+        "sex": "M",
+        "expiry_date": "300214"
+      },
+      "scores": {
+        "correct": 7,
+        "wrong": 0,
+        "missed_readable": 0,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 7,
+        "precision": 1.0,
+        "readable_recall": 1.0,
+        "readable_coverage": 1.0,
+        "unsafe_fill_rate": null
+      }
+    },
+    {
+      "file": "demir-blur.jpg",
+      "actual": {
+        "given_names": "CAN EFE",
+        "surname": "DEMIR",
+        "passport_number": "TA7953268",
+        "nationality": "UTO",
+        "birth_date": null,
+        "sex": "M",
+        "expiry_date": null
+      },
+      "scores": {
+        "correct": 5,
+        "wrong": 0,
+        "missed_readable": 2,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 5,
+        "precision": 1.0,
+        "readable_recall": 0.7143,
+        "readable_coverage": 0.7143,
+        "unsafe_fill_rate": null
+      }
+    },
+    {
+      "file": "kaya-names-hidden.png",
+      "actual": {
+        "given_names": null,
+        "surname": null,
+        "passport_number": "XK4836729",
+        "nationality": "UTO",
+        "birth_date": "930615",
+        "sex": "F",
+        "expiry_date": "320831"
+      },
+      "scores": {
+        "correct": 5,
+        "wrong": 0,
+        "missed_readable": 0,
+        "correct_null": 2,
+        "filled_unreadable": 0,
+        "readable": 5,
+        "unreadable_or_absent": 2,
+        "returned": 5,
+        "precision": 1.0,
+        "readable_recall": 1.0,
+        "readable_coverage": 1.0,
+        "unsafe_fill_rate": 0.0
+      }
+    },
+    {
+      "file": "kaya-visual-zone.png",
+      "actual": {
+        "given_names": null,
+        "surname": null,
+        "passport_number": null,
+        "nationality": null,
+        "birth_date": null,
+        "sex": null,
+        "expiry_date": null
+      },
+      "scores": {
+        "correct": 0,
+        "wrong": 0,
+        "missed_readable": 7,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 0,
+        "precision": null,
+        "readable_recall": 0.0,
+        "readable_coverage": 0.0,
+        "unsafe_fill_rate": null
+      }
+    },
+    {
+      "file": "blank.png",
+      "actual": {
+        "given_names": null,
+        "surname": null,
+        "passport_number": null,
+        "nationality": null,
+        "birth_date": null,
+        "sex": null,
+        "expiry_date": null
+      },
+      "scores": {
+        "correct": 0,
+        "wrong": 0,
+        "missed_readable": 0,
+        "correct_null": 7,
+        "filled_unreadable": 0,
+        "readable": 0,
+        "unreadable_or_absent": 7,
+        "returned": 0,
+        "precision": null,
+        "readable_recall": null,
+        "readable_coverage": null,
+        "unsafe_fill_rate": 0.0
+      }
+    }
+  ]
+}

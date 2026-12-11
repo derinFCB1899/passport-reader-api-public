@@ -42,3 +42,26 @@ Rapor, her görüntünün JSON çıktısını ve alan, görüntü grubu ve topla
 | Kapalı veya olmayan alanı doldurma oranı (`unsafe_fill_rate`) | Değer dönen kapalı veya olmayan alan / kapalı veya olmayan tüm alanlar. |
 
 Paydası sıfır olan oran `null` olur. Sekiz görüntüde toplam 56 alan vardır. Bunlardan 47'si okunabilir, 9'u kapalı veya boştur. İki resmî görüntü aynı kişinin farklı örnekleridir. Sentetik görüntüler aynı iki kayıttan türetilmiştir. Bu küçük geliştirme kümesindeki sonuçları başka ülkelerin pasaportlarına, telefon fotoğraflarına veya bağımsız bir test kümesine genellemek için ayrı ölçüm gerekir.
+
+## Ayrı tutulan Finlandiya örneği
+
+Finlandiya hükûmetinin PRADO üzerinden yayımladığı, üzerinde “SPECIMEN” yazan sayfa ilk sekiz görüntünün dışında tutuldu. Wikimedia Commons bu dosyayı Finlandiya'da kamu malı olarak işaretler. [Örnek görüntü](holdout/samples/fin.png) · [Kaynak ve kullanım bilgisi](https://commons.wikimedia.org/wiki/File:FINpassportbiodatapage.png)
+
+Yedi alan gözle okunarak [ayrı referans dosyasına](holdout/labels.json) kaydedildi. Motorun geliştirme örneklerindeki ayarları tamamlandıktan sonra bu görüntü ilk kez değerlendirildi. Sonuca göre motor ayarı yapılmadı. Görüntünün SHA-256 özeti `3509fa5c0a09d93a889ac2f3f8173b42857227b95a6414fd04fe322afcbaea20`.
+
+```powershell
+python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --labels evaluation/holdout/labels.json --output evaluation/holdout/results.json
+```
+
+## Sonuçlar
+
+Deney Windows'ta Python 3.13.1, Pillow 12.3.0 ve Tesseract 5.4.0.20240606 ile çalıştırıldı. İngilizce `eng.traineddata` dosyasının SHA-256 özeti `7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2`.
+
+| Küme | Doğru dolu / görünür | Hatalı dolu yanıt | Görünürken boş kalan | Gizli veya yokken dolu |
+| --- | ---: | ---: | ---: | ---: |
+| Geliştirme, 8 görüntü | 36 / 47 (%76,6) | 0 | 11 | 0 / 9 |
+| Ayrı test, 1 Finlandiya örneği | 7 / 7 | 0 | 0 | Ölçülemedi |
+
+Geliştirme kümesinde MRZ kapalıyken üst yazılardan okunabilen yedi alanın tamamı boş kaldı. Bulanık örnekte doğum ve bitiş tarihleri, 2005 Alman örneğinde uyruk, 2017 Alman örneğinde pasaport numarası boş döndü. Finlandiya örneğinde yedi alanın tamamı görünür olduğundan gizli alan davranışı yalnızca geliştirme kümesinde ölçüldü. Bir bağımsız belgeyle ülke düzeyinde başarı tahmini yapılamaz.
+
+[Geliştirme sonuçları](results.json) · [Ayrı test sonuçları](holdout/results.json)

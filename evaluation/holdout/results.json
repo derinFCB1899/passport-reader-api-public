@@ -1,0 +1,162 @@
+{
+  "mode": "http",
+  "sample_count": 1,
+  "overall": {
+    "correct": 7,
+    "wrong": 0,
+    "missed_readable": 0,
+    "correct_null": 0,
+    "filled_unreadable": 0,
+    "readable": 7,
+    "unreadable_or_absent": 0,
+    "returned": 7,
+    "precision": 1.0,
+    "readable_recall": 1.0,
+    "readable_coverage": 1.0,
+    "unsafe_fill_rate": null
+  },
+  "by_group": {
+    "holdout_official_specimen": {
+      "correct": 7,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 7,
+      "unreadable_or_absent": 0,
+      "returned": 7,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    }
+  },
+  "by_field": {
+    "given_names": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    },
+    "surname": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    },
+    "passport_number": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    },
+    "nationality": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    },
+    "birth_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    },
+    "sex": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    },
+    "expiry_date": {
+      "correct": 1,
+      "wrong": 0,
+      "missed_readable": 0,
+      "correct_null": 0,
+      "filled_unreadable": 0,
+      "readable": 1,
+      "unreadable_or_absent": 0,
+      "returned": 1,
+      "precision": 1.0,
+      "readable_recall": 1.0,
+      "readable_coverage": 1.0,
+      "unsafe_fill_rate": null
+    }
+  },
+  "cases": [
+    {
+      "file": "fin.png",
+      "actual": {
+        "given_names": "MARIA OLIVIA",
+        "surname": "VIRTANEN",
+        "passport_number": "XP8271602",
+        "nationality": "FIN",
+        "birth_date": "711221",
+        "sex": "F",
+        "expiry_date": "110821"
+      },
+      "scores": {
+        "correct": 7,
+        "wrong": 0,
+        "missed_readable": 0,
+        "correct_null": 0,
+        "filled_unreadable": 0,
+        "readable": 7,
+        "unreadable_or_absent": 0,
+        "returned": 7,
+        "precision": 1.0,
+        "readable_recall": 1.0,
+        "readable_coverage": 1.0,
+        "unsafe_fill_rate": null
+      }
+    }
+  ]
+}
