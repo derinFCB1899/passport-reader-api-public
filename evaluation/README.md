@@ -1,4 +1,4 @@
-# Historical seven-field benchmark
+# Seven-field HTTP benchmark
 
 This directory reproduces the original API experiment. It covers given names, surname, passport number, nationality, date of birth, sex and expiry. Reference values are the printed MRZ spellings. Dates use YYMMDD. The German issuing code D<< becomes D after removing filler characters. The new evidence-aware service has a different response and its own [benchmark protocol](../docs/BENCHMARK_METHODOLOGY.md).
 
@@ -41,4 +41,4 @@ python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --
 python -m evaluation.measure --url http://127.0.0.1:8000/v1/passports/extract --labels evaluation/holdout/labels.json --output results/repeat-legacy-finland.json
 ```
 
-Omitting `--url` runs the seven-field reader directly in the evaluation process.
+The HTTP run checks the complete service, including the visual conflict check. Omitting `--url` measures the MRZ reader alone. With the visual check enabled, all nine original HTTP predictions still matched the saved responses. An additional conflicting-number control is shown in the [demo](../README.md). It is outside the original denominators.

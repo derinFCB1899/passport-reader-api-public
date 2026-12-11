@@ -133,6 +133,21 @@ def _decision(key, obs, mrz_values, checks):
     return result(None, "unreadable", "insufficient_readable_evidence")
 
 
+def withhold_conflicts(fields: dict[str, str | None], visual, confirmation):
+    """For v1, visual text can veto an MRZ reading but cannot supply missing data."""
+    aliases = {"birth_date": "date_of_birth", "expiry_date": "date_of_expiry"}
+    observed = Observations(visual=visual, visual_confirmed=confirmation)
+    result = fields.copy()
+    for field, value in fields.items():
+        if value is None:
+            continue
+        key = aliases.get(field, field)
+        _, evidence = _decision(key, observed, {key: value}, observed.agreed_mrz_checks)
+        if evidence.state == "conflicting":
+            result[field] = None
+    return result
+
+
 def resolve(obs: Observations, model: ModelInfo, processing_time_ms: float) -> ExtractionResponse:
     parsed = read_td3(*obs.mrz) if obs.mrz else None
     checks = parsed.checks if parsed else obs.agreed_mrz_checks

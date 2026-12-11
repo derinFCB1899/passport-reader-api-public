@@ -13,7 +13,9 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 
 from .config import Settings
 from .engine import OcrUnavailable, extract
+from .ocr import visual_views
 from .registry import AdapterRegistry, ModelUnavailable
+from .reliability import withhold_conflicts
 from .schema import ExtractionResponse
 
 settings = Settings.from_env()
@@ -130,7 +132,11 @@ async def extract_upload(request: Request, response: Response, model: str | None
 def read_passport(data: bytearray, media_type: str):
     with decode_image(data, media_type) as image:
         try:
-            return extract(image)
+            fields = extract(image)
+            if not any(fields.values()):
+                return fields
+            visual, confirmation = visual_views(image.convert("L"))
+            return withhold_conflicts(fields, visual, confirmation)
         except OcrUnavailable as exc:
             raise HTTPException(503, "OCR is unavailable. Check local setup.") from exc
 

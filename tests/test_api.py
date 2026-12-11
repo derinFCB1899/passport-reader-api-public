@@ -34,6 +34,17 @@ class PassportApiTests(unittest.TestCase):
     def test_unsupported_media(self):
         self.assertEqual(self.post(b"abc", "application/pdf").status_code, 415)
 
+    def test_conflict_removes_only_the_disputed_mrz_value(self):
+        fields = dict(given_names=None, surname="KAYA", passport_number="XK4836729",
+                      nationality="UTO", birth_date="930615", sex="F", expiry_date="320831")
+        visual = dict(given_names="LARA", passport_number="XK4836728",
+                      date_of_birth="1993-06-15", date_of_expiry="320901")
+        with patch.object(api, "extract", return_value=fields), \
+                patch.object(api, "visual_views", return_value=(visual, visual)):
+            response = self.post(image_bytes())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {**fields, "passport_number": None, "expiry_date": None})
+
     def test_incorrect_mime(self):
         self.assertEqual(self.post(image_bytes("JPEG")).status_code, 415)
 

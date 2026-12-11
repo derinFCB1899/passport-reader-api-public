@@ -155,6 +155,19 @@ def read_visual(image: Image.Image, *, binary=None, tessdata_dir=None):
     return _labeled_values(lines)
 
 
+def visual_views(page: Image.Image, *, binary=None, tessdata_dir=None):
+    """Read the same labels twice, varying resolution and contrast."""
+    first = read_visual(page, binary=binary, tessdata_dir=tessdata_dir)
+    second_page = page.copy()
+    second_page.thumbnail((1300, 1300), Image.Resampling.LANCZOS)
+    if second_page.size == page.size and min(page.size) >= 20:
+        size = tuple(max(1, round(0.88 * n)) for n in page.size)
+        second_page = page.resize(size, Image.Resampling.LANCZOS)
+    second = read_visual(ImageEnhance.Contrast(second_page).enhance(1.4),
+                         binary=binary, tessdata_dir=tessdata_dir)
+    return first, second
+
+
 class TesseractAdapter:
     def __init__(self, tessdata_dir=None, model_id="tesseract"):
         self.binary = engine._binary()
@@ -189,12 +202,5 @@ class TesseractAdapter:
                 obs.agreed_mrz_checks = parsed.checks
                 if all("?" not in row for row in agreed):
                     obs.mrz = agreed
-        obs.visual = read_visual(page, binary=self.binary, tessdata_dir=self.tessdata)
-        # Scale as well as adjust contrast so that binary images also provide a
-        # distinct second pixel view.
-        page.thumbnail((1300, 1300), Image.Resampling.LANCZOS)
-        if page.size == image.size and min(page.size) >= 20:
-            page = page.resize(tuple(max(1, round(0.88 * n)) for n in page.size), Image.Resampling.LANCZOS)
-        obs.visual_confirmed = read_visual(ImageEnhance.Contrast(page).enhance(1.4),
-                                           binary=self.binary, tessdata_dir=self.tessdata)
+        obs.visual, obs.visual_confirmed = visual_views(page, binary=self.binary, tessdata_dir=self.tessdata)
         return obs

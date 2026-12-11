@@ -29,6 +29,8 @@ The evidence-aware OCR path uses character counts, agreement, grammar and checks
 
 ## Limits that matter in a demonstration
 
+The seven-field HTTP route starts with two MRZ readings, then compares any accepted values with labeled visual text from two views. Contradictory readings suppress only the affected field. The comparison accepts matching transliterations and the matching final six digits of a full ISO date. This route preserves MRZ spelling and short dates and never uses visual text to fill an empty MRZ field. If an unfamiliar label, language or layout prevents a visual reading, a conflict may go undetected.
+
 An unknown single-row MRZ, extended number, unknown century, unsupported language or severe skew can reduce coverage. A document marked P can also be another travel document using the passport coding convention. The output document type is a reader classification. Country values preserve readable printed codes, including specimen codes such as UTO. The implementation checks their shape and does not verify assignment against a current issuing-authority register. [ICAO Doc 9303 Part 4, §4.2.2 notes](https://www.icao.int/sites/default/files/publications/DocSeries/9303_p4_cons_en.pdf#page=29)
 
 Run `python -m unittest discover -s tests -p test_reliability.py -v` for examples covering the ICAO worked specimen, corrupted digits, the empty optional field, incomplete cells, transliteration, date conflicts, unconfirmed classifications and cross-zone contradictions. On the repository's fictional Kaya image, local Tesseract returned both printed MRZ rows with five passing checks. Its visual birth and expiry also use two year digits, so both ISO date fields remained null. The blank image returned an unreadable result.
