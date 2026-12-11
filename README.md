@@ -47,6 +47,12 @@ The API keeps uploads in memory, supplies Tesseract through standard input, disc
 
 The locked default OCR reader returned 92 values on ten test images from four fictional source groups. **88/92 returned values were correct (95.7% precision)** and **88/103 readable fields were recovered (85.4% recall)**. All 17 unavailable fields received null. Eleven readable fields also received null, and four accepted name readings lost diacritics. Four of the ten responses matched the entire annotation. Variants of the same identity make these observations dependent. [Measured report](results/tesseract-test.json) · [Scoring definitions](docs/BENCHMARK_METHODOLOGY.md) · [Dataset, splits and rights](datasets/README.md)
 
+The three GPU endpoints completed the same held-out split on the RTX 4060. None accepted a field under the frozen policy. For the base model, NF4 reduced peak PyTorch allocation from 4,523 to 2,051 MiB. Median latency was 233 seconds at FP16 and 252 seconds at NF4. The document adapter took 252 seconds at FP16. These are single-machine, one-request-per-image measurements. The Qwen 8B size comparison and hosted Colab execution remain untested. The notebook includes a reproducible size comparison for a larger GPU. [Five-configuration comparison](results/comparison.md) · [Model comparison notebook](notebooks/02_model_comparison.ipynb)
+
+A development image explains one VLM abstention. The 2B base transcribed all ten printed identity fields exactly on its first pass. On the second pass it wrapped the MRZ in Markdown and returned a 42-character first line. TD3 requires 44 characters per line. The endpoint therefore withheld the response. This single diagnostic motivates testing field-level corroboration before deploying a VLM. [Recorded development diagnostic](results/vlm/dev-a-qwen2b-diagnostic.json)
+
+On the two original official German specimen layouts, Tesseract fast returned 12 of 24 readable fields, all correct. Both pages depict the same fictional person. This result qualifies the much higher coverage on synthetic worksheets. [Official-specimen regression](results/tesseract-specimens.json)
+
 The earlier repository includes a seven-field experiment with German and Finnish public specimens and synthetic documents. Its different schema, images and short dates make its accuracy figures unsuitable for pooling with these results. [Historical benchmark and source attribution](evaluation/README.md)
 
 ## Model experiments

@@ -28,3 +28,5 @@ TD3 pages share the two-line MRZ structure across issuers. Current VIZ label rec
 The VLM gate intentionally suppresses standalone visual-only outputs. It can discard a correct name because a different MRZ character changes between views. The benchmark therefore evaluates the deployed readers, including their abstention policies. To study training effects, hold the base, prompt, rendering, precision, hardware and split fixed. The size comparison also changes architecture capacity, so report it as a configuration comparison.
 
 The original git history preserves the seven-field service, test expectations and previously published numbers. A raw-body client can continue calling the same route. New clients should use multipart extraction.
+
+For the tuned model, initialization reads back the active LoRA state and compares its parameter names, shapes and values against the pinned adapter file. A missing or partly applied adapter causes initialization to fail. The base comparison and the tuned comparison share the upstream image processor and tokenizer, which avoids confounding the change in learned parameters with a different input format.

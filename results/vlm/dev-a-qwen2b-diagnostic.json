@@ -1,0 +1,70 @@
+{
+  "fixture": "samples/dev-a-clean.png",
+  "fixture_sha256": "69d18180cda259306eed512ee4fbfafbd7f6fb039ee62fef3875a251af652564",
+  "split": "development",
+  "model": {
+    "id": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203"
+  },
+  "runtime": {
+    "backend": "transformers",
+    "device": "cuda",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "checkpoint_layout": "verified local shards",
+    "gpu_names": {
+      "cuda:0": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "torch_version": "2.9.1+cu128",
+    "torch_cuda_runtime": "12.8",
+    "precision": "torch.float16",
+    "parameter_tensors_by_dtype": {
+      "torch.float16": 625
+    },
+    "loaded_in_4bit": false,
+    "compute_dtype": "torch.float16",
+    "attention_implementation": "sdpa"
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "reply_characters": 428,
+      "markdown_fenced": false,
+      "json_object_after_removing_outer_fence": true,
+      "key_set_matches": true,
+      "mrz_line_lengths": [
+        44,
+        44
+      ],
+      "verbatim_matches_to_ground_truth_before_policy": [
+        "given_names",
+        "surname",
+        "passport_number",
+        "nationality",
+        "date_of_birth",
+        "sex",
+        "date_of_issue",
+        "date_of_expiry",
+        "issuing_country",
+        "place_of_birth"
+      ],
+      "production_parser_accepted": true
+    },
+    {
+      "pass": 2,
+      "reply_characters": 131,
+      "markdown_fenced": true,
+      "json_object_after_removing_outer_fence": true,
+      "key_set_matches": true,
+      "mrz_line_lengths": [
+        42,
+        44
+      ],
+      "verbatim_matches_to_ground_truth_before_policy": [],
+      "production_parser_accepted": false
+    }
+  ],
+  "agreed_mrz": false,
+  "confirmed_visual_fields": []
+}

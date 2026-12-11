@@ -27,3 +27,13 @@ The older published metrics describe the seven-field task. Current interview mat
 The final CPU replay used the isolated Python 3.13 environment. Project tests caught a semantic edge case: a string of filler characters can have a valid check digit for an empty mandatory identifier. A regression test now requires the mandatory raw-zone content before returning the whole MRZ. After that change the same test and validation splits were run again with both weight sets. The field outcomes were unchanged. Each final JSON records the source digests of its run.
 
 The same visual/MRZ observations were also replayed on the five validation images with one evidence source enabled at a time. Both single-source policies returned a number on the constructed conflict. The combined policy withheld it. That example supports cross-checking disagreements but is too small to estimate their population frequency. [Validation ablation](../results/validation-ablation.json)
+
+## Local VLM execution
+
+A CUDA tensor calculation verified PyTorch 2.9.1+cu128 on the RTX 4060 Laptop GPU. Windows error 1455 interrupted the original single-file load. The project sharding utility checked the 4,255,140,312-byte base checkpoint against its Hub SHA-256, preserved all 625 tensor payloads and rewrote only their storage layout into 30 files. The local adapter loaded these shards with SDPA and recorded all base-model parameters on cuda:0. Neither the driver settings nor the pagefile configuration were changed. [Sharding utility](../scripts/shard_checkpoint.py) · [Base GPU run](../results/vlm/qwen2b-fp16-test.json)
+
+A clean archive of local commit `19ab296` passed all 45 tests and the two-image development evaluation using the isolated CPU environment. It reproduced 23 correct values on 23 readable fields and one correct null. The earlier untracked selection images and local weight caches are excluded from the commit.
+
+All three VLM runs completed on the ten-image test split with the same manifest. The adapter's restored parameters were checked before the tuned run. The Qwen checkpoint loader then reported 625 FP16 parameter tensors for the unquantized base and 300 packed uint8 tensors plus 325 FP16 tensors for the NF4 base. The CPU reports predate the Windows sharding option in the optional VLM loader. Their file fingerprints for the actual OCR, resolver and API implementations match the measured versions. The three GPU reports fingerprint the sharding-aware loader. [Completed model comparison](../results/comparison.md)
+
+The GitHub connector identified the original repository as private. The delivery branch was prepared locally. Publishing that branch and granting interviewers access are separate repository-owner actions.

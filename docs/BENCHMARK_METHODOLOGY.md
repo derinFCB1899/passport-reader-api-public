@@ -69,3 +69,32 @@ Report median request and API processing milliseconds, first-request latency and
 Compare the small and large base models at the same precision for size, the tuned model and its documented parent for tuning, and one pinned model on the same GPU under each precision for quantization. Compare OCR and VLM endpoints on exactly the same images and field contract. The report generator checks split and manifest compatibility across supplied runs and labels the machine used by each configuration. Unknown, incomplete or failed runs supply no numerical baseline.
 
 The legacy seven-field HTTP measurements use YYMMDD and a different reference set. Keep their scores separate from the twelve-field study. Group-level differences in this small synthetic corpus can arise from text content or shared source identity as well as the perturbation. Generalization to identity documents from real capture devices requires a larger independently annotated set. [Dataset and rights review](../datasets/README.md) · [Historical results](../evaluation/results.json)
+
+## Repeat the laptop VLM comparison
+
+Use the isolated Windows GPU environment and sharded 2B setup in the README. Run each configuration in a fresh process. The first pair changes only the document adapter. The second pair changes only the base model precision and its quantization implementation. Use a different result directory when repeating a published run.
+
+```powershell
+$env:HF_HOME = Join-Path $PWD.Path '.model-cache'
+.\.venv-vlm\Scripts\python -m scripts.fetch_model docvl-qwen3-2b
+$env:HF_HUB_OFFLINE = '1'
+$env:PASSPORT_SHARD_DIR = Join-Path $PWD.Path '.model-cache/qwen2b-sharded'
+$env:PASSPORT_MODELS = 'tesseract-td3,qwen3-vl-2b,docvl-qwen3-2b'
+$env:PASSPORT_DEVICE = 'cuda'
+$env:PASSPORT_PRECISION = 'fp16'
+.\.venv-vlm\Scripts\python -m benchmarks.evaluate --model qwen3-vl-2b --split test --output results/repeat/qwen2b-fp16.json
+.\.venv-vlm\Scripts\python -m benchmarks.evaluate --model docvl-qwen3-2b --split test --output results/repeat/docvl2b-fp16.json
+$env:PASSPORT_PRECISION = 'nf4'
+.\.venv-vlm\Scripts\python -m benchmarks.evaluate --model qwen3-vl-2b --split test --output results/repeat/qwen2b-nf4.json
+```
+
+The VLM endpoint requires matching complete MRZ transcriptions before considering visual values. Its output metrics measure this policy together with the selected model. An all-null response alone cannot establish what the raw model transcribed. The diagnostic script uses a fixed fictional development image to inspect JSON structure, MRZ line lengths and verbatim field matches before acceptance. Use it separately from the held-out test. [VLM adapter](../passport_reader/vlm.py) · [Development diagnostic](../scripts/inspect_vlm.py)
+
+The FP16 base diagnostic on the clean development worksheet found ten verbatim identity-field matches in the full-page reply. The second, MRZ-only reply used Markdown fencing and contained lines of 42 and 44 characters. Even after inspecting the text inside the fence, the zone length failed the contract. The endpoint had no two-view MRZ agreement and withheld all fields. This identifies one failure mechanism on development data. The held-out run did not save raw generations.
+
+```powershell
+$env:PASSPORT_PRECISION = 'fp16'
+.\.venv-vlm\Scripts\python -m scripts.inspect_vlm --model qwen3-vl-2b --output results/repeat/development-diagnostic.json
+```
+
+[Recorded diagnostic](../results/vlm/dev-a-qwen2b-diagnostic.json)
