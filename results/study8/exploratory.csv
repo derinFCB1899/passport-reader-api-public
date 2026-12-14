@@ -1,0 +1,5 @@
+view,policy,correct,wrong,empty,invalid,pct,lo,hi,all7,all_empty
+template,agree,138,0,2,0,98.57,95.71,100.0,19,0
+template,review,140,0,0,0,100.0,100.0,100.0,20,0
+photo,agree,112,0,28,0,80.0,63.57,93.57,14,3
+photo,review,128,0,12,0,91.43,79.29,100.0,18,1

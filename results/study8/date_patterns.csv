@@ -1,0 +1,11 @@
+model,view,wrong_dates,dmy,ymd,other
+Nuqta,template,32,0,25,7
+Nuqta,photo,28,1,6,21
+Xiaomi,template,29,16,0,13
+Xiaomi,photo,23,5,0,18
+GLM,template,34,28,0,6
+GLM,photo,27,18,0,9
+Nuqta-0.8B,template,0,0,0,0
+Nuqta-0.8B,photo,0,0,0,0
+Qianfan-OCR,template,18,10,7,1
+Qianfan-OCR,photo,39,25,2,12
