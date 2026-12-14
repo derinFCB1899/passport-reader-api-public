@@ -130,9 +130,10 @@ for r in read("contrasts"):
 table(542,["Karşılaştırma","Fark (puan)","%95 aralık","Daha iyi","Eşit","Daha kötü"],
       rows,[134,82,108,67,51,73])
 para(646,"Her pasaportta birleşik yöntemin doğru sayısından karşılaştırılan okuyucunun doğru sayısını çıkardık. Son üç sütun belge sayısıdır. Aralık sıfırı içeriyorsa farkın yönü belirsizdir.",684,sz=9.7)
-panel(696,84,"FastMRZ tek başına aynı sonucu verdi",
+panel(696,84,"Telefon fotoğraflarında birleşik karar",
       f'Birleşik yöntem telefonda {merged["correct"]} doğru alan döndürdü (%95 aralık {interval(merged)}). '
-      'Medium’un bulduğu 508 doğru alanın hepsini FastMRZ de buldu. İki okuyucu hiç çelişmediği için inceleme kuralının yanlışları yakalama gücü bu örneklemde ölçülemedi.')
+      f'İki okuyucunun aynı doğru değeri verdiği alan sayısı {audit["agreement"]["correct"]}. '
+      f'Çelişki nedeniyle incelemeye ayrılan belge sayısı {merged["review"]}.')
 pdf.showPage()
 
 page(2,"Ek bilgi nereden geliyor?",
@@ -143,7 +144,11 @@ src={"agreement":"İki okuyucu aynı değeri verdi","fast_only":"Yalnız FastMRZ
      "review":"Belge incelemeye ayrıldı"}
 rows=[[title]+[audit[k][f] for f in ("correct","wrong","empty")] for k,title in src.items()]
 table(179,["Kaynak","Doğru","Yanlış","Boş"],rows,[247,93,86,89],2,24)
-para(345,"Parlama grubundaki 8 belgede 56 alandan 23’ü boş kaldı. Bu sayı, telefon grubundaki 37 boş alanın %62,16’sına karşılık geliyor. Çekim koşulları farklı belgelerde gözlendiği için sonuç nedensel bir etki göstermiyor.",381,sz=9.8)
+glare = next(r for r in read("conditions") if r["view"] == "photo"
+             and r["model"] == COMBINED and r["condition"] == "glare")
+para(345, f'Parlama grubundaki {glare["n"]} belgede {7*int(glare["n"])} alandan {glare["empty"]} tanesi boş kaldı. '
+     f'Tüm telefon fotoğraflarında toplam {merged["empty"]} alan boş kaldı. '
+     'Çekim koşulları farklı belgelerde gözlendiği için sonuç nedensel bir etki göstermiyor.',381,sz=9.8)
 heading(398,"05    /    Alan başına doğru sayısı (80 telefon fotoğrafı)")
 fields={(r["model"],r["field"]):r for r in read("fields") if r["view"]=="photo"}
 names={"given_names":"Ad","surname":"Soyadı","passport_number":"Pasaport numarası",

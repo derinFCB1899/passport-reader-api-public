@@ -9,7 +9,8 @@ from statistics import median
 import numpy as np
 
 from benchmarks.fullpage import field_scores, INSTRUCTION, LIMIT, read_json
-from benchmarks.midv_scoring import MRZ_FIELDS
+from benchmarks.midv_scoring import MRZ_FIELDS, parse_observation
+from benchmarks.page_gguf import WEIGHTS
 from benchmarks.study8 import DATA, JOBS, PAGE
 
 RESULTS = Path("results/study8")
@@ -24,6 +25,13 @@ def normalize(path, name, task):
     rows = run["rows"]
     if task == "page":
         config = run["config"]
+        if name in PAGE:
+            repo, sha, files = JOBS[name]
+            weights = [repo, sha, *files]
+        else:
+            weights = list(WEIGHTS[name])
+        if config.get("version") != [*weights, "llama.cpp b13267", "Vulkan1"]:
+            raise ValueError("Unexpected page model, revision, runtime or device for the frozen pilot")
         if (config["name"], config["prompt"], config["limit"]) != (name, INSTRUCTION, LIMIT):
             raise ValueError("Page protocol mismatch")
         rows = [dict(case, seconds=r["seconds"], scores=field_scores(r["raw"], case["expected"]))
@@ -32,6 +40,9 @@ def normalize(path, name, task):
         if (run["model"], run["split"]) != (name, "pilot"):
             raise ValueError("MRZ protocol mismatch")
         for r in rows:
+            actual, valid = parse_observation(r["raw"])
+            if r["actual"] != actual or r["valid"] != valid:
+                raise ValueError("Recorded MRZ differs from current parser")
             r["scores"] = {k: "empty" if r["actual"][k] is None else
                             "correct" if r["actual"][k] == r["expected"][k] else "wrong"
                             for k in MRZ_FIELDS}
@@ -94,6 +105,10 @@ def counts(rows, fields=MRZ_FIELDS):
     return {k: tally[k] for k in ("correct", "wrong", "empty", "invalid")}
 
 
+def disputed(a, b):
+    return any(v and b[k] and v != b[k] for k, v in a.items())
+
+
 def fusion(a, b, policy):
     """Exploratory rules see the two observations only, never the label."""
     if policy == "agree":
@@ -101,7 +116,7 @@ def fusion(a, b, policy):
     if policy != "review":
         raise ValueError(policy)
     # One disagreement between nonempty values sends the entire document to review.
-    if any(v and b[k] and v != b[k] for k, v in a.items()):
+    if disputed(a, b):
         return dict.fromkeys(a)
     return {k: v or b[k] for k, v in a.items()}
 
@@ -120,7 +135,9 @@ def exploratory(runs, keys, index):
                 records.append(dict(scores=scores))
             vec = doc_counts(records)
             table.append(dict(view=v, policy=policy, **counts(records), **estimate(vec, index),
-                              all7=int((vec == 7).sum()), all_empty=int((vec == 0).sum())))
+                              all7=int((vec == 7).sum()),
+                              all_empty=sum(all(v == "empty" for v in r["scores"].values())
+                                            for r in records)))
     return table
 
 

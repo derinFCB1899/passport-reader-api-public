@@ -1,0 +1,7 @@
+# Python 3.11, CPU. Only the FastMRZ ONNX file is used.
+-r requirements-dev.txt
+fastmrz==3.1.1
+opencv-python-headless==4.13.0.92
+onnxruntime==1.22.1
+PyYAML==6.0.4
+reportlab==5.1.3

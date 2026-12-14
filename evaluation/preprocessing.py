@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 from benchmarks.evaluate import MANIFEST, load_cases
+from benchmarks.midv_scoring import edit_distance
 from passport_reader.api import app
 from passport_reader.engine import _binary
 
@@ -71,16 +72,6 @@ def render(path, transform):
         buffer = BytesIO()
         transform(page).save(buffer, format="PNG")
         return buffer.getvalue()
-
-
-def edit_distance(ref, text):
-    costs = list(range(len(text) + 1))
-    for row, a in enumerate(ref, 1):
-        new = [row]
-        for col, b in enumerate(text, 1):
-            new.append(min(costs[col] + 1, new[-1] + 1, costs[col - 1] + (a != b)))
-        costs = new
-    return costs[-1]
 
 
 def score_lines(reference, observed):

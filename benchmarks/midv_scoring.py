@@ -8,7 +8,7 @@ from statistics import median
 MRZ_FIELDS = ("given_names", "surname", "passport_number", "nationality", "birth_date", "sex", "expiry_date")
 
 
-def _mrz_distance(left, right):
+def edit_distance(left, right):
     previous = list(range(len(left) + 1))
     for i, char in enumerate(right, 1):
         current = [i]
@@ -76,6 +76,13 @@ def _mrz_lines(lines):
     return tuple("".join(line.split()) if isinstance(line, str) else "" for line in (lines or ()))
 
 
+def parse_observation(observed):
+    raw = _mrz_lines(observed)
+    if len(raw) > 2:
+        return dict.fromkeys(MRZ_FIELDS), False
+    return _mrz_fields(*(raw + ("", ""))[:2])
+
+
 def score_mrz(reference, observed):
     """Score all characters, including filler and case errors. Never pad or repair OCR text."""
     ref = _mrz_lines(reference)
@@ -86,8 +93,8 @@ def score_mrz(reference, observed):
         raise ValueError("Invalid TD3 reference")
     raw = _mrz_lines(observed)
     pair = (raw + ("", ""))[:2]
-    edits = sum(_mrz_distance(a, b) for a, b in zip(ref, pair)) + sum(map(len, raw[2:]))
-    actual, valid = _mrz_fields(*pair) if len(raw) <= 2 else (dict.fromkeys(MRZ_FIELDS), False)
+    edits = sum(edit_distance(a, b) for a, b in zip(ref, pair)) + sum(map(len, raw[2:]))
+    actual, valid = parse_observation(raw)
     return {"edits": edits, "exact": ref == raw, "valid": valid, "expected": expected, "actual": actual}
 
 

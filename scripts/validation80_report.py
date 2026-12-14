@@ -7,9 +7,10 @@ import tarfile
 import numpy as np
 
 from benchmarks.validation80 import OUT, ROOT, FAST, MEDIUM
+from benchmarks.hf_mrz import MODELS as HF_MODELS
 from benchmarks.midv_data import midv_annotations, midv_reference, midv_split, photo_condition
 from benchmarks.midv_scoring import MRZ_FIELDS, score_mrz
-from scripts.study8_report import fusion, estimate
+from scripts.study8_report import disputed, fusion, estimate
 
 RESULTS = Path("results/validation80")
 COMBINED = "Medium + FastMRZ"
@@ -20,6 +21,10 @@ VIEWS = ("template", "photo")
 def load_rows(view, name, keys, meta):
     data = json.loads((OUT / f"{view}-{name}.json").read_bytes())
     rows = data["rows"]
+    expected_workers = 1 if name == FAST else {"template": 5, "photo": 4}[view]
+    revision = "3.1.1" if name == FAST else HF_MODELS[MEDIUM][1]
+    if data["workers"] != expected_workers or data.get("revision", revision) != revision:
+        raise ValueError("Unexpected worker count or model revision for the published protocol")
     if data["model"] != name or data["split"] != "validation" or [r["key"] for r in rows] != keys:
         raise ValueError("Missing, duplicated or reordered samples")
     for row in rows:
@@ -39,7 +44,7 @@ def compare(a, b):
     if any(a[k] != b[k] for k in ("key","view","pixels_sha256","reference_sha256","expected","condition")):
         raise ValueError("Model inputs differ")
     fast, medium = a["actual"], b["actual"]
-    conflict = any(fast[k] and medium[k] and fast[k] != medium[k] for k in MRZ_FIELDS)
+    conflict = disputed(fast, medium)
     merged = fusion(medium, fast, "review")
     return conflict, (fast, medium, merged)
 

@@ -3,13 +3,15 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import io
+from importlib.metadata import version
 import json
+import platform
 from pathlib import Path
 import tarfile
 from time import perf_counter
 
 from PIL import Image, ImageOps
-from .hf_mrz import make_fastmrz, make_reader
+from .hf_mrz import MODELS, make_fastmrz, make_reader
 from .midv_data import (midv_annotations, midv_archive, midv_image, midv_lines, midv_photo_subset,
                         midv_reference, midv_split, photo_condition, rectify_midv)
 from .midv_scoring import score_mrz
@@ -45,7 +47,9 @@ def cases(view):
             yield key, ref, condition, midv_lines(im, record)
 
 
-def run(view, workers=5):
+def run(view, workers=None):
+    if workers is None:
+        workers = 4 if view == "photo" else 5
     OUT.mkdir(parents=True, exist_ok=True)
     inputs = list(cases(view))
     print(view, len(inputs), "complete references", flush=True)
@@ -73,7 +77,13 @@ def run(view, workers=5):
                     print(view, model, i, flush=True)
         path = OUT / f"{view}-{model}.json"
         tmp = path.with_suffix(".part")
-        tmp.write_text(json.dumps(dict(model=model, split="validation", workers=threads, rows=rows),
+        packages = {pkg: version(pkg) for pkg in ("Pillow", "numpy", "opencv-python-headless",
+                                                  "onnxruntime", "PyYAML")}
+        environment = dict(python=platform.python_version(), os=platform.system(),
+                           cpu=platform.processor(), packages=packages)
+        revision = MODELS[MEDIUM][1] if model == MEDIUM else "3.1.1"
+        tmp.write_text(json.dumps(dict(model=model, split="validation", workers=threads, rows=rows,
+                                       environment=environment, revision=revision),
                                   ensure_ascii=False), encoding="utf8")
         tmp.replace(path)
 
@@ -81,6 +91,6 @@ def run(view, workers=5):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("view", choices=["template", "photo"])
-    parser.add_argument("--workers", type=int, default=5)
+    parser.add_argument("--workers", type=int)
     args = parser.parse_args()
     run(args.view, args.workers)

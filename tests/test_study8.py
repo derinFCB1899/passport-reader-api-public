@@ -1,10 +1,30 @@
 import unittest
 from copy import deepcopy
+from unittest.mock import Mock
+import json
 
-from scripts.study8_report import MRZ_FIELDS, VIEWS, bootstrap, estimate, fusion, verify, document_scores
+from scripts.study8_report import (MRZ_FIELDS, VIEWS, bootstrap, estimate, exploratory, fusion,
+                                  verify, document_scores, normalize)
 
 
 class PairedStudyTests(unittest.TestCase):
+    def test_pilot_rejects_stale_page_revision_and_changed_raw_fields(self):
+        path = Mock()
+        path.read_bytes.return_value = json.dumps({"config": {"version": ["unknown"]}, "rows": []})
+        with self.assertRaisesRegex(ValueError, "revision"):
+            normalize(path, "GLM", "page")
+        path.read_bytes.return_value = json.dumps({"model": "Tesseract", "split": "pilot",
+            "rows": [{"raw": ["", ""], "actual": {"surname": "SAMPLE"}, "valid": False}]})
+        with self.assertRaisesRegex(ValueError, "parser"):
+            normalize(path, "Tesseract", "mrz")
+
+    def test_all_wrong_is_not_all_empty(self):
+        sample = dict(expected=dict.fromkeys(MRZ_FIELDS, "A"), actual=dict.fromkeys(MRZ_FIELDS, "B"))
+        runs = {("mrz", model): {(i, v): sample for i in range(20) for v in VIEWS}
+                for model in ("PP-OCRv6-medium", "FastMRZ-3.1.1")}
+        for row in exploratory(runs, range(20), bootstrap()):
+            self.assertEqual((row["wrong"], row["empty"], row["all_empty"]), (140, 0, 0))
+
     def test_resampling_uses_five_whole_documents_per_country(self):
         index = bootstrap()
         self.assertEqual(index.shape, (10000, 20))
