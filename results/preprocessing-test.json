@@ -1,0 +1,528 @@
+{
+  "ocr": "tesseract v5.4.0.20240606",
+  "ocr_args": [
+    "-l",
+    "eng",
+    "--oem",
+    "1",
+    "--psm",
+    "6"
+  ],
+  "pillow": "12.3.0",
+  "raw_specimens": {},
+  "route": "/v1/passports/extract",
+  "files": {
+    "test-a-clean.png": "test",
+    "test-a-names_hidden.png": "test",
+    "test-a-perspective.png": "test",
+    "test-b-blur_jpeg.jpg": "test",
+    "test-b-mrz_hidden.png": "test",
+    "test-b-conflict.png": "test",
+    "test-c-clean.png": "test",
+    "test-c-glare.png": "test",
+    "test-c-rotated.png": "test",
+    "test-negative.png": "test"
+  },
+  "api": {
+    "original": {
+      "scores": {
+        "all": {
+          "correct": 40,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 40,
+          "precision": 1.0,
+          "readable_recall": 0.6667,
+          "readable_coverage": 0.6667,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 0.0
+        },
+        "test": {
+          "correct": 40,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 40,
+          "precision": 1.0,
+          "readable_recall": 0.6667,
+          "readable_coverage": 0.6667,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "test-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-perspective.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-mrz_hidden.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-b-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-clean.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-glare.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-rotated.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "lanczos_2x": {
+      "scores": {
+        "all": {
+          "correct": 40,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 40,
+          "precision": 1.0,
+          "readable_recall": 0.6667,
+          "readable_coverage": 0.6667,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 0.0
+        },
+        "test": {
+          "correct": 40,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 40,
+          "precision": 1.0,
+          "readable_recall": 0.6667,
+          "readable_coverage": 0.6667,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "test-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-perspective.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-mrz_hidden.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-b-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-clean.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-glare.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-rotated.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "contrast_1.5": {
+      "scores": {
+        "all": {
+          "correct": 39,
+          "wrong": 0,
+          "missed_readable": 21,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 39,
+          "precision": 1.0,
+          "readable_recall": 0.65,
+          "readable_coverage": 0.65,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": -1.67
+        },
+        "test": {
+          "correct": 39,
+          "wrong": 0,
+          "missed_readable": 21,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 39,
+          "precision": 1.0,
+          "readable_recall": 0.65,
+          "readable_coverage": 0.65,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "test-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-perspective.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "missed_readable",
+          "expiry_date": "correct"
+        },
+        "test-b-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-mrz_hidden.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-b-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-clean.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-glare.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-rotated.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "gray_then_2x": {
+      "scores": {
+        "all": {
+          "correct": 40,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 40,
+          "precision": 1.0,
+          "readable_recall": 0.6667,
+          "readable_coverage": 0.6667,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 0.0
+        },
+        "test": {
+          "correct": 40,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 60,
+          "unreadable_or_absent": 10,
+          "returned": 40,
+          "precision": 1.0,
+          "readable_recall": 0.6667,
+          "readable_coverage": 0.6667,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "test-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-a-perspective.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-b-mrz_hidden.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-b-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-clean.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-glare.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "test-c-rotated.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "test-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    }
+  }
+}

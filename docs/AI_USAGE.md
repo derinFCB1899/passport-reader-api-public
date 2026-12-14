@@ -1,5 +1,17 @@
 # AI-assisted development disclosure
 
+## MIDV-2020 pilot
+
+The user proposed the model comparison in Colab and chose to start with MRZ reading. Codex researched dataset access, inspected the four passport annotation files and flagged two incomplete references. It chose the 20 paired pilot documents and the shared evaluation rules, implemented the [notebook](../notebooks/04_midv2020_colab.ipynb), and ran the readers locally. Codex detected an EXIF orientation problem by inspecting sample crops and discarded the affected trial. Only corrected, paired runs contribute to the pilot report. Models received image crops without reference text. The dataset authors supplied the reference transcriptions and document coordinates.
+
+Codex reviewed the [Hugging Face model cards](HF_MRZ_MODELS.md), wrote the ONNX adapters and added the new readers to the standalone Colab notebook. It ran the comparisons locally and evaluated an exploratory three-resize agreement rule after observing two FastMRZ field errors. The rule retained both errors. Only pilot data informed this exploration. The validation and test splits remain separate.
+
+## Full-page comparison
+
+The user chose Nuqta, Xiaomi and GLM-OCR for a Colab comparison. Codex wrote [notebook 05](../notebooks/05_pasaport_tam_sayfa.ipynb), the common prompt, the evaluation code and the tests. The browser connection failed before opening Colab. Codex ran the local comparison with GGUF weights using llama.cpp on an RTX 4060 Laptop GPU. It added a separate post-hoc inspection of visible-zone labels after seeing dates returned in printed form. The strict primary score retains the original rules. Local GGUF scores do not predict Colab scores with the original weights.
+
+## Earlier API work
+
 OpenAI Codex, including parallel coding and research agents, implemented and evaluated this revision in the shared repository. The user supplied the case-study brief, initial model list, hardware context and the earlier repository. The earlier README credited Codex with the initial seven-field reader, tests, specimen selection and presentation.
 
 | Area | Contribution by Codex | Evidence available to a reviewer |

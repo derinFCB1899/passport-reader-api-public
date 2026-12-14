@@ -1,0 +1,5 @@
+view,rule,n,correct,wrong,missed,all_seven
+template,area,20,140,0,0,20
+template,agreement,20,140,0,0,20
+photo,area,20,124,2,14,16
+photo,agreement,20,124,2,14,16

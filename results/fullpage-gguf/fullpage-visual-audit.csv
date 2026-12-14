@@ -1,0 +1,7 @@
+model,view,strict,correct_in_rejected,viz_only,matched,total,matched_pct
+Xiaomi,template,67,0,38,105,140,75.0
+Xiaomi,photo,41,17,15,73,140,52.14
+GLM,template,39,6,53,98,140,70.0
+GLM,photo,29,7,23,59,140,42.14
+Nuqta,template,71,0,9,80,140,57.14
+Nuqta,photo,77,0,4,81,140,57.86

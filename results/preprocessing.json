@@ -1,0 +1,1674 @@
+{
+  "ocr": "tesseract v5.4.0.20240606",
+  "ocr_args": [
+    "-l",
+    "eng",
+    "--oem",
+    "1",
+    "--psm",
+    "6"
+  ],
+  "pillow": "12.3.0",
+  "raw_specimens": {
+    "fin.png": {
+      "reference": [
+        "P<FINVIRTANEN<<MARIA<OLIVIA<<<<<<<<<<<<<<<<<",
+        "XP82716024FIN7112214F1108213211271<426U<<<04"
+      ],
+      "variants": {
+        "original": {
+          "lines": [
+            "P<FINVIRTANENS<MARIA<OLIVIAKK<<<<<KK666<<56<6",
+            "XP82716024FIN7112214F1108213211271<426U<<<04"
+          ],
+          "edits_by_line": [
+            11,
+            0
+          ],
+          "edits": 11,
+          "cer_pct": 12.5,
+          "last_two_edits": 11,
+          "delta_pp": 0.0
+        },
+        "gray": {
+          "lines": [
+            "P<PINVIRTANENS<MARIACOLIVIASK<KKKKKKKKKKKK",
+            "XP82716024F1N7112214F1108213211271<426UK<<<04"
+          ],
+          "edits_by_line": [
+            19,
+            2
+          ],
+          "edits": 21,
+          "cer_pct": 23.86,
+          "last_two_edits": 21,
+          "delta_pp": 11.36
+        },
+        "lanczos_2x": {
+          "lines": [
+            "P<FINVIRTANEN<<MARIA<OLIVIAK<<<<££6660KKKKK",
+            "XP82716024F1N7112214F1108213211271<426U<<<04"
+          ],
+          "edits_by_line": [
+            13,
+            1
+          ],
+          "edits": 14,
+          "cer_pct": 15.91,
+          "last_two_edits": 82,
+          "delta_pp": 3.41
+        },
+        "otsu": {
+          "lines": [
+            "PKPINVIRTANENS<MARIACOLIVIAKK<<KKKKKKKKKEKE",
+            "XP82716024F1N7112214F1108213211271<426UK<<<04"
+          ],
+          "edits_by_line": [
+            19,
+            2
+          ],
+          "edits": 21,
+          "cer_pct": 23.86,
+          "last_two_edits": 21,
+          "delta_pp": 11.36
+        },
+        "median_3x3": {
+          "lines": [
+            "POPINVIRTANENSSMARIASOLTVIASSSKKCKKEEEEKKEK",
+            "KPBZ7IGOZGEINT112214F1108213211271<626U<<<04"
+          ],
+          "edits_by_line": [
+            23,
+            11
+          ],
+          "edits": 34,
+          "cer_pct": 38.64,
+          "last_two_edits": 34,
+          "delta_pp": 26.14
+        },
+        "contrast_1.5": {
+          "lines": [
+            "P<PINVIRTANENS<MARIA<OLIVIASK<KKKKKKKKKKKKKK",
+            "XPB2716024F1N7112214F1108213211271<426UK<<<04"
+          ],
+          "edits_by_line": [
+            18,
+            3
+          ],
+          "edits": 21,
+          "cer_pct": 23.86,
+          "last_two_edits": 21,
+          "delta_pp": 11.36
+        },
+        "gray_then_2x": {
+          "lines": [
+            "P<FINVIRTANEN<<MARIA<KOLIVIA<<<<<<<<<K€<<<E¢<¢",
+            "XP82716024F1N7112214F1108213211271<426U<<<04"
+          ],
+          "edits_by_line": [
+            6,
+            1
+          ],
+          "edits": 7,
+          "cer_pct": 7.95,
+          "last_two_edits": 7,
+          "delta_pp": -4.55
+        }
+      }
+    },
+    "de-2005.jpg": {
+      "reference": [
+        "P<D<<MUSTERMANN<<ERIKA<<<<<<<<<<<<<<<<<<<<<<",
+        "1220666665D<<6408125F1511011<<<<<<<<<<<<<<<0"
+      ],
+      "variants": {
+        "original": {
+          "lines": [
+            "_PSD<<MUSTERMANN<<ERIKAK<<<<deeeeeeeeeeeee\"",
+            "12206666650<<6408125F1511011<<<<<<<<ccccee<Q"
+          ],
+          "edits_by_line": [
+            20,
+            8
+          ],
+          "edits": 28,
+          "cer_pct": 31.82,
+          "last_two_edits": 28,
+          "delta_pp": 0.0
+        },
+        "gray": {
+          "lines": [
+            "_P<D<<MUSTERMANNC<ERIKAS<<<eeeKeccecdcccccece",
+            "12206666650<<6408125F1511011<<<<<<<ccceeceed"
+          ],
+          "edits_by_line": [
+            21,
+            10
+          ],
+          "edits": 31,
+          "cer_pct": 35.23,
+          "last_two_edits": 31,
+          "delta_pp": 3.41
+        },
+        "lanczos_2x": {
+          "lines": [
+            "_PSD<<MUSTERMANN<<ERIKAKKC4<<<KeeeeeKKKKKKKKK",
+            "12206666650<<6408125F1511011<<<<<<<cceccce<d"
+          ],
+          "edits_by_line": [
+            21,
+            9
+          ],
+          "edits": 30,
+          "cer_pct": 34.09,
+          "last_two_edits": 30,
+          "delta_pp": 2.27
+        },
+        "otsu": {
+          "lines": [
+            "_PCD<CMUSTERMANNSCERTRACKSKehoeeeKKEKEEE",
+            "322066666506<6408125F1511011<eccccncecceceey"
+          ],
+          "edits_by_line": [
+            29,
+            18
+          ],
+          "edits": 47,
+          "cer_pct": 53.41,
+          "last_two_edits": 47,
+          "delta_pp": 21.59
+        },
+        "median_3x3": {
+          "lines": [
+            "__PKD<<MUSTERMANNS<<ERIKAS<<<6<<KKKKKKKKKKKKKK",
+            "1220666665D<<6408125F1511011<<<<<<ccecccec<O_"
+          ],
+          "edits_by_line": [
+            21,
+            10
+          ],
+          "edits": 31,
+          "cer_pct": 35.23,
+          "last_two_edits": 31,
+          "delta_pp": 3.41
+        },
+        "contrast_1.5": {
+          "lines": [
+            "_PSDK<MUSTERMANN<<ERIKAK<44<<deeeeeee000e006",
+            "12206666650<<6408125F1511011<<<<<<<cccccee<d"
+          ],
+          "edits_by_line": [
+            22,
+            9
+          ],
+          "edits": 31,
+          "cer_pct": 35.23,
+          "last_two_edits": 31,
+          "delta_pp": 3.41
+        },
+        "gray_then_2x": {
+          "lines": [
+            "PSD<MUSTERMANN<<ERIKACS<<<e<eeeeeedcceccecce|",
+            "12206666650<<6408125F1511011<<<<<cceeeeecec"
+          ],
+          "edits_by_line": [
+            22,
+            12
+          ],
+          "edits": 34,
+          "cer_pct": 38.64,
+          "last_two_edits": 34,
+          "delta_pp": 6.82
+        }
+      }
+    },
+    "de-2017.jpg": {
+      "reference": [
+        "P<D<<MUSTERMANN<<ERIKA<<<<<<<<<<<<<<<<<<<<<<",
+        "C01X00T478D<<6408125F2702283<<<<<<<<<<<<<<<4"
+      ],
+      "variants": {
+        "original": {
+          "lines": [
+            "P<D<<MUSTERMANNS<ERIKAS£<K<KKKKKKKKKKKKKKKKKK",
+            "CO1XOOT478D<<6408125F2702283<<<<<<K<cc<<cccg"
+          ],
+          "edits_by_line": [
+            22,
+            10
+          ],
+          "edits": 32,
+          "cer_pct": 36.36,
+          "last_two_edits": 32,
+          "delta_pp": 0.0
+        },
+        "gray": {
+          "lines": [
+            "P<D<<MUSTERMANNS<ERIKASK<<<KKK<<KKKKKKKKKKKK",
+            "CO1XO0T478D<<6408125F2702283<<<<<<KK<cc<<cceg"
+          ],
+          "edits_by_line": [
+            18,
+            10
+          ],
+          "edits": 28,
+          "cer_pct": 31.82,
+          "last_two_edits": 28,
+          "delta_pp": -4.55
+        },
+        "lanczos_2x": {
+          "lines": [
+            "P<D<<MUSTERMANN<K<ERIKA<<<<<<<6SSSRSSESS",
+            "CO1XO00T478D<<6408125F2702283<<<<<<<h<<KKKKKKG"
+          ],
+          "edits_by_line": [
+            16,
+            10
+          ],
+          "edits": 26,
+          "cer_pct": 29.55,
+          "last_two_edits": 26,
+          "delta_pp": -6.82
+        },
+        "otsu": {
+          "lines": [
+            "PKOS<MUSTERMANNS<ERKASSKKECCKEKKKKKEREKEEK",
+            "COIXODTS78D<<6403125F27OZZBSKKKKKKKKKKKKKKG"
+          ],
+          "edits_by_line": [
+            27,
+            27
+          ],
+          "edits": 54,
+          "cer_pct": 61.36,
+          "last_two_edits": 54,
+          "delta_pp": 25.0
+        },
+        "median_3x3": {
+          "lines": [
+            "P<O<<MUSTERMANNSKERIKASKKKKKEKEKEKKKKKKKKKK",
+            "COMKOOTS7BD<<6408125F2702283<<<<KKKKKKKKKKEG"
+          ],
+          "edits_by_line": [
+            25,
+            19
+          ],
+          "edits": 44,
+          "cer_pct": 50.0,
+          "last_two_edits": 44,
+          "delta_pp": 13.64
+        },
+        "contrast_1.5": {
+          "lines": [
+            "P<D<<MUSTERMANNS<ERIKASKKKKKKKKKKKKKKKKKKKKK",
+            "CO1XO0TS78D<<6408125F2702283<<<<<<K<KKKKKKKKKdGy"
+          ],
+          "edits_by_line": [
+            23,
+            16
+          ],
+          "edits": 39,
+          "cer_pct": 44.32,
+          "last_two_edits": 39,
+          "delta_pp": 7.95
+        },
+        "gray_then_2x": {
+          "lines": [
+            "P<D<<MUSTERMANN<K<KERIKA<<<<<<<<6SSSESESSE",
+            "CO1XO00T478D<<6408125F2702283<<<<<<<<<<<<<KG"
+          ],
+          "edits_by_line": [
+            16,
+            5
+          ],
+          "edits": 21,
+          "cer_pct": 23.86,
+          "last_two_edits": 21,
+          "delta_pp": -12.5
+        }
+      }
+    }
+  },
+  "route": "/v1/passports/extract",
+  "files": {
+    "fin.png": "finland",
+    "de-2005.jpg": "development",
+    "de-2017.jpg": "development",
+    "kaya.png": "development",
+    "demir.png": "development",
+    "demir-blur.jpg": "development",
+    "kaya-names-hidden.png": "development",
+    "kaya-visual-zone.png": "development",
+    "blank.png": "development",
+    "val-a-clean.png": "validation",
+    "val-a-blur_jpeg.jpg": "validation",
+    "val-a-conflict.png": "validation",
+    "val-b-names_hidden.png": "validation",
+    "validation-negative.png": "validation"
+  },
+  "api": {
+    "original": {
+      "scores": {
+        "all": {
+          "correct": 66,
+          "wrong": 0,
+          "missed_readable": 13,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 66,
+          "precision": 1.0,
+          "readable_recall": 0.8354,
+          "readable_coverage": 0.8354,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 0.0
+        },
+        "finland": {
+          "correct": 7,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 7,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 36,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 36,
+          "precision": 1.0,
+          "readable_recall": 0.766,
+          "readable_coverage": 0.766,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 23,
+          "wrong": 0,
+          "missed_readable": 2,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 23,
+          "precision": 1.0,
+          "readable_recall": 0.92,
+          "readable_coverage": 0.92,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2005.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "gray": {
+      "scores": {
+        "all": {
+          "correct": 66,
+          "wrong": 0,
+          "missed_readable": 13,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 66,
+          "precision": 1.0,
+          "readable_recall": 0.8354,
+          "readable_coverage": 0.8354,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 0.0
+        },
+        "finland": {
+          "correct": 7,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 7,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 36,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 36,
+          "precision": 1.0,
+          "readable_recall": 0.766,
+          "readable_coverage": 0.766,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 23,
+          "wrong": 0,
+          "missed_readable": 2,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 23,
+          "precision": 1.0,
+          "readable_recall": 0.92,
+          "readable_coverage": 0.92,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2005.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "lanczos_2x": {
+      "scores": {
+        "all": {
+          "correct": 68,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 68,
+          "precision": 1.0,
+          "readable_recall": 0.8608,
+          "readable_coverage": 0.8608,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 2.53
+        },
+        "finland": {
+          "correct": 7,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 7,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 36,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 36,
+          "precision": 1.0,
+          "readable_recall": 0.766,
+          "readable_coverage": 0.766,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 25,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 25,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2005.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "otsu": {
+      "scores": {
+        "all": {
+          "correct": 59,
+          "wrong": 0,
+          "missed_readable": 20,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 59,
+          "precision": 1.0,
+          "readable_recall": 0.7468,
+          "readable_coverage": 0.7468,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": -8.86
+        },
+        "finland": {
+          "correct": 6,
+          "wrong": 0,
+          "missed_readable": 1,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 6,
+          "precision": 1.0,
+          "readable_recall": 0.8571,
+          "readable_coverage": 0.8571,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 30,
+          "wrong": 0,
+          "missed_readable": 17,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 30,
+          "precision": 1.0,
+          "readable_recall": 0.6383,
+          "readable_coverage": 0.6383,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 23,
+          "wrong": 0,
+          "missed_readable": 2,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 23,
+          "precision": 1.0,
+          "readable_recall": 0.92,
+          "readable_coverage": 0.92,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2005.jpg": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "median_3x3": {
+      "scores": {
+        "all": {
+          "correct": 61,
+          "wrong": 0,
+          "missed_readable": 18,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 61,
+          "precision": 1.0,
+          "readable_recall": 0.7722,
+          "readable_coverage": 0.7722,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": -6.33
+        },
+        "finland": {
+          "correct": 0,
+          "wrong": 0,
+          "missed_readable": 7,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 0,
+          "precision": null,
+          "readable_recall": 0.0,
+          "readable_coverage": 0.0,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 37,
+          "wrong": 0,
+          "missed_readable": 10,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 37,
+          "precision": 1.0,
+          "readable_recall": 0.7872,
+          "readable_coverage": 0.7872,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 24,
+          "wrong": 0,
+          "missed_readable": 1,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 24,
+          "precision": 1.0,
+          "readable_recall": 0.96,
+          "readable_coverage": 0.96,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "de-2005.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "missed_readable",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "contrast_1.5": {
+      "scores": {
+        "all": {
+          "correct": 68,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 68,
+          "precision": 1.0,
+          "readable_recall": 0.8608,
+          "readable_coverage": 0.8608,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 2.53
+        },
+        "finland": {
+          "correct": 7,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 7,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 37,
+          "wrong": 0,
+          "missed_readable": 10,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 37,
+          "precision": 1.0,
+          "readable_recall": 0.7872,
+          "readable_coverage": 0.7872,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 24,
+          "wrong": 0,
+          "missed_readable": 1,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 24,
+          "precision": 1.0,
+          "readable_recall": 0.96,
+          "readable_coverage": 0.96,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2005.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    },
+    "gray_then_2x": {
+      "scores": {
+        "all": {
+          "correct": 68,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 19,
+          "filled_unreadable": 0,
+          "readable": 79,
+          "unreadable_or_absent": 19,
+          "returned": 68,
+          "precision": 1.0,
+          "readable_recall": 0.8608,
+          "readable_coverage": 0.8608,
+          "unsafe_fill_rate": 0.0,
+          "recall_delta_pp": 2.53
+        },
+        "finland": {
+          "correct": 7,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 0,
+          "filled_unreadable": 0,
+          "readable": 7,
+          "unreadable_or_absent": 0,
+          "returned": 7,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": null
+        },
+        "development": {
+          "correct": 36,
+          "wrong": 0,
+          "missed_readable": 11,
+          "correct_null": 9,
+          "filled_unreadable": 0,
+          "readable": 47,
+          "unreadable_or_absent": 9,
+          "returned": 36,
+          "precision": 1.0,
+          "readable_recall": 0.766,
+          "readable_coverage": 0.766,
+          "unsafe_fill_rate": 0.0
+        },
+        "validation": {
+          "correct": 25,
+          "wrong": 0,
+          "missed_readable": 0,
+          "correct_null": 10,
+          "filled_unreadable": 0,
+          "readable": 25,
+          "unreadable_or_absent": 10,
+          "returned": 25,
+          "precision": 1.0,
+          "readable_recall": 1.0,
+          "readable_coverage": 1.0,
+          "unsafe_fill_rate": 0.0
+        }
+      },
+      "outcomes": {
+        "fin.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2005.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "de-2017.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "missed_readable",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "demir-blur.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "missed_readable",
+          "sex": "correct",
+          "expiry_date": "missed_readable"
+        },
+        "kaya-names-hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "kaya-visual-zone.png": {
+          "given_names": "missed_readable",
+          "surname": "missed_readable",
+          "passport_number": "missed_readable",
+          "nationality": "missed_readable",
+          "birth_date": "missed_readable",
+          "sex": "missed_readable",
+          "expiry_date": "missed_readable"
+        },
+        "blank.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        },
+        "val-a-clean.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-blur_jpeg.jpg": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-a-conflict.png": {
+          "given_names": "correct",
+          "surname": "correct",
+          "passport_number": "correct_null",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "val-b-names_hidden.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct",
+          "nationality": "correct",
+          "birth_date": "correct",
+          "sex": "correct",
+          "expiry_date": "correct"
+        },
+        "validation-negative.png": {
+          "given_names": "correct_null",
+          "surname": "correct_null",
+          "passport_number": "correct_null",
+          "nationality": "correct_null",
+          "birth_date": "correct_null",
+          "sex": "correct_null",
+          "expiry_date": "correct_null"
+        }
+      }
+    }
+  }
+}

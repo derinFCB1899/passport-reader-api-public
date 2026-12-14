@@ -1,5 +1,25 @@
 # Run the experiments in Google Colab
 
+## 05 · Full-page passport extraction
+
+Open [05 · Full pages](../notebooks/05_pasaport_tam_sayfa.ipynb) in a fresh GPU runtime. Use **Runtime → Run all**. The notebook fetches the public mock documents and three pinned model revisions directly. The reference annotations and full photos stay separate throughout inference. No repository upload, Drive access or custom model code is needed.
+
+The paired pilot comprises 20 mock passports, with a template and an original EXIF-oriented camera photograph for each. Both are resized proportionally to a maximum edge of 1,440 px. The unmodified camera framing includes background and perspective. The labels never supply page corners or line positions to the readers. All three processors receive the same pixels before their internal resizing. Each model uses its own chat template with the same English instruction and JSON schema. No repair or fallback is applied.
+
+Each completed image is checkpointed to the runtime disk under `midv2020/fullpage/`. If the runtime remains active, rerun section 3 to resume. Download the ZIP from section 6 before disconnecting. It contains aggregate scores, per-field counts and run settings, without pages or names. The checkpoint files include transcriptions and are excluded from the ZIP.
+
+The Colab run uses the original weights with BF16 on supported GPUs or FP16 otherwise. Any local GGUF runs use distinct checkpoints and should be reported separately. Rebuild the standalone notebook with `python -m scripts.build_fullpage_notebook`.
+
+## MIDV-2020 passport pilot
+
+Open [04 · MIDV-2020](../notebooks/04_midv2020_colab.ipynb) in a fresh Colab runtime. This standalone notebook downloads the [public mock document data](https://zenodo.org/records/18786808) directly and needs no project ZIP. Sections 1–3 show one sample and its reference values. In section 4 set `KISA_TUR = True` to compare PP-OCRv4, PP-OCRv6 Medium and FastMRZ on CPU. The full run also includes EasyOCR, Tesseract, OcrDoc Run 6 and, on CUDA, Qwen3-VL-2B. See [model research and local results](HF_MRZ_MODELS.md).
+
+The default pilot uses 20 paired clean pages and phone captures. The download is about 863 MB for the templates and 79 MB for the selected camera images, plus dependencies and weights. If the runtime cannot retrieve HTTP byte ranges, set `TELEFON = False` for the clean trial or place the full Zenodo `photo.tar` in `midv2020/`. Keep the two input types separate when comparing results.
+
+All models receive the same two prelocalized MRZ rows. This measures character recognition and field recovery with a shared parser. End-to-end page localization, independent visual-zone reading and abstentions on deliberately hidden fields need separate evaluation. See [dataset selection](PASSPORT_DATASETS.md). Regenerate the notebook with `python -m scripts.build_midv_notebook` after changing the MIDV modules.
+
+## Earlier API experiments
+
 The notebooks use the current working copy of this project, including unpushed edits. Each one is self-contained. A CPU runtime can run the Tesseract experiments. A CUDA GPU is required for the VLM comparisons as configured here. [Google Colab](https://colab.research.google.com/)
 
 | Notebook | What it measures |
