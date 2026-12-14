@@ -1,8 +1,14 @@
 # Passport Intelligence API
 
+**15 Aralık 2026 · Korumalı demo paketi**
+
+FastMRZ tabanlı yedi alanlı API, 80 tam sayfa fotoğrafta **459/560 doğru (%81,96), 100 boş ve bir yanlış soyad** döndürdü. 64 belgede yedi alan da doğruydu. Hazır MRZ kırpımlarıyla alınan 523/560 sonucu ayrı bir deneydir. Render servisi henüz oluşturulmadı. Yalnızca örnek belgeler kullanın.
+
+[Tam sayfa sonuçları](results/validation80/fastmrz-release.md) · [Yerelde korumalı FastMRZ testi](docs/RELEASE_PLAN.md#rehearse-on-windows) · [Render Free kurulumu](docs/RENDER.md) · [Önceki Tesseract ölçümü](results/validation80/fullpage-api-baseline.json)
+
 ## Teknik görüşme için yedi alanlı demo
 
-Servis, JPEG veya PNG biçimindeki bir TD3 pasaport sayfasını yerel Tesseract 5 LSTM modeliyle okur. `POST /v1/passports/extract` ad, soyadı, pasaport numarası, uyruk, doğum tarihi, cinsiyet ve son geçerlilik tarihini JSON olarak döndürür. Bir alanı doğrulayamazsa o alanı `null` bırakır.
+Servis, JPEG veya PNG biçimindeki bir TD3 pasaport sayfasını okur. Aşağıdaki temel yerel kurulum Tesseract 5 kullanır. Docker paketi MRZ için FastMRZ, görsel kontrol için Tesseract kullanır. `POST /v1/passports/extract` ad, soyadı, pasaport numarası, uyruk, doğum tarihi, cinsiyet ve son geçerlilik tarihini JSON olarak döndürür. Kanıt yetersizse alanı `null` bırakır.
 
 [Görsel kaynakları ve etiketler](evaluation/README.md) · [Yedi alan için model karşılaştırması](results/seven-fields.md) · [Yapay zekâ kullanımı](docs/AI_USAGE.md)
 

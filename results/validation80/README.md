@@ -1,5 +1,7 @@
 # MIDV-2020 doğrulama çalışması
 
+Bu sayfadaki deney, konumları etiketlenmiş MRZ satırlarını kullanır. Aynı fotoğrafların tamamından JSON üretme başarısı için [FastMRZ API ölçümüne](fastmrz-release.md) bakın.
+
 [İki sayfalık rapor](Pasaport-Dogrulama-80.pdf) · [Colab analiz defteri](../../notebooks/07_mrz_dogrulama_80.ipynb) · [Önceki pilotun yöntem ve kaynakları](../../docs/STUDY8.md)
 
 **Araştırma sorusu** — PP-OCRv6 Medium, FastMRZ'nin kaçırdığı alanları 80 yeni belgede tamamlayabildi mi? Telefon fotoğraflarında FastMRZ 523/560, PP-OCRv6 Medium 508/560, birleşik yöntem 523/560 doğru alan verdi. Medium'un doğru çıkardığı her değeri FastMRZ de doğru çıkardı. Çalışma, ikinci okuyucunun ek faydasını bu örneklemde göstermedi. Bu durum farklı örneklerde hata yakalayamayacağı anlamına gelmez. Örneğin 20 belgeli keşif pilotunda bir çelişki vardı. İki kümenin sonuçları birleştirilmedi.

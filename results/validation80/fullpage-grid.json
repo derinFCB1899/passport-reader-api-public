@@ -1,0 +1,24 @@
+{
+  "dataset": "MIDV-2020 Zenodo 18786808 validation photos",
+  "n": 80,
+  "jpeg_digest": "d9646c38d76313163f14635c5dac00d74b99b6bef0e4e78187d36de7f85b7997",
+  "model": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "python": "3.13.2",
+  "os": "Windows",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "packages": {
+    "fastapi": "0.168.1",
+    "pillow": "13.0.0",
+    "httpx": "0.28.1",
+    "starlette": "1.10.0"
+  },
+  "limits": {
+    "bytes": 8388608,
+    "pixels": 16000000
+  },
+  "grid": {
+    "rows_0_0": 78,
+    "over_bytes": 1,
+    "rows_2_1": 1
+  }
+}

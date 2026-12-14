@@ -1,0 +1,130 @@
+{
+  "dataset": "MIDV-2020 Zenodo 18786808 validation photos",
+  "n": 80,
+  "jpeg_digest": "d9646c38d76313163f14635c5dac00d74b99b6bef0e4e78187d36de7f85b7997",
+  "model": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "python": "3.13.1",
+  "os": "Windows",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "packages": {
+    "fastapi": "0.124.0",
+    "pillow": "12.3.0",
+    "httpx": "0.28.1",
+    "starlette": "0.50.0"
+  },
+  "limits": {
+    "bytes": 8388608,
+    "pixels": 16000000
+  },
+  "/v1/passports/extract": {
+    "http": {
+      "200": 79,
+      "413": 1
+    },
+    "documents": {
+      "complete": 0,
+      "all_empty": 79,
+      "any_wrong": 0
+    },
+    "totals": {
+      "correct": 0,
+      "wrong": 0,
+      "empty": 553
+    },
+    "fields": {
+      "given_names": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      },
+      "surname": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      },
+      "passport_number": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      },
+      "nationality": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      },
+      "birth_date": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      },
+      "sex": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      },
+      "expiry_date": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 79
+      }
+    },
+    "median_ms": 422.82,
+    "p95_ms": 976.96
+  },
+  "/extract": {
+    "http": {
+      "200": 77,
+      "413": 1,
+      "503": 2
+    },
+    "documents": {
+      "complete": 0,
+      "all_empty": 77,
+      "any_wrong": 0
+    },
+    "totals": {
+      "correct": 0,
+      "wrong": 0,
+      "empty": 539
+    },
+    "fields": {
+      "given_names": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      },
+      "surname": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      },
+      "passport_number": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      },
+      "nationality": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      },
+      "birth_date": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      },
+      "sex": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      },
+      "expiry_date": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 77
+      }
+    },
+    "median_ms": 3279.94,
+    "p95_ms": 12149.15
+  }
+}
