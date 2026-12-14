@@ -1,0 +1,7 @@
+view,model,n,correct,wrong,empty,complete,docs_wrong,all_empty,precision,coverage,pct,lo,hi,review
+template,FastMRZ-3.1.1,80,560,0,0,80,0,0,100.0,100.0,100.0,100.0,100.0,
+template,PP-OCRv6-medium,80,560,0,0,80,0,0,100.0,100.0,100.0,100.0,100.0,
+template,Medium + FastMRZ,80,560,0,0,80,0,0,100.0,100.0,100.0,100.0,100.0,0
+photo,FastMRZ-3.1.1,80,523,0,37,73,0,2,100.0,93.39,93.39,88.04,97.86,
+photo,PP-OCRv6-medium,80,508,0,52,67,0,4,100.0,90.71,90.71,85.0,95.71,
+photo,Medium + FastMRZ,80,523,0,37,73,0,2,100.0,93.39,93.39,88.04,97.86,0

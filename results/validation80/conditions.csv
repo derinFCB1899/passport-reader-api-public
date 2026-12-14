@@ -1,0 +1,28 @@
+view,model,condition,n,correct,wrong,empty,complete,docs_wrong,all_empty,precision,coverage,review
+template,FastMRZ-3.1.1,clean,80,560,0,0,80,0,0,100.0,100.0,
+template,PP-OCRv6-medium,clean,80,560,0,0,80,0,0,100.0,100.0,
+template,Medium + FastMRZ,clean,80,560,0,0,80,0,0,100.0,100.0,0
+photo,FastMRZ-3.1.1,cloth,8,56,0,0,8,0,0,100.0,100.0,
+photo,FastMRZ-3.1.1,glare,8,33,0,23,4,0,1,100.0,58.93,
+photo,FastMRZ-3.1.1,keyboard,8,56,0,0,8,0,0,100.0,100.0,
+photo,FastMRZ-3.1.1,low_light,16,107,0,5,15,0,0,100.0,95.54,
+photo,FastMRZ-3.1.1,outdoors,8,47,0,9,6,0,1,100.0,83.93,
+photo,FastMRZ-3.1.1,perspective,16,112,0,0,16,0,0,100.0,100.0,
+photo,FastMRZ-3.1.1,table,8,56,0,0,8,0,0,100.0,100.0,
+photo,FastMRZ-3.1.1,text,8,56,0,0,8,0,0,100.0,100.0,
+photo,PP-OCRv6-medium,cloth,8,56,0,0,8,0,0,100.0,100.0,
+photo,PP-OCRv6-medium,glare,8,30,0,26,4,0,3,100.0,53.57,
+photo,PP-OCRv6-medium,keyboard,8,56,0,0,8,0,0,100.0,100.0,
+photo,PP-OCRv6-medium,low_light,16,103,0,9,13,0,0,100.0,91.96,
+photo,PP-OCRv6-medium,outdoors,8,47,0,9,6,0,1,100.0,83.93,
+photo,PP-OCRv6-medium,perspective,16,104,0,8,12,0,0,100.0,92.86,
+photo,PP-OCRv6-medium,table,8,56,0,0,8,0,0,100.0,100.0,
+photo,PP-OCRv6-medium,text,8,56,0,0,8,0,0,100.0,100.0,
+photo,Medium + FastMRZ,cloth,8,56,0,0,8,0,0,100.0,100.0,0
+photo,Medium + FastMRZ,glare,8,33,0,23,4,0,1,100.0,58.93,0
+photo,Medium + FastMRZ,keyboard,8,56,0,0,8,0,0,100.0,100.0,0
+photo,Medium + FastMRZ,low_light,16,107,0,5,15,0,0,100.0,95.54,0
+photo,Medium + FastMRZ,outdoors,8,47,0,9,6,0,1,100.0,83.93,0
+photo,Medium + FastMRZ,perspective,16,112,0,0,16,0,0,100.0,100.0,0
+photo,Medium + FastMRZ,table,8,56,0,0,8,0,0,100.0,100.0,0
+photo,Medium + FastMRZ,text,8,56,0,0,8,0,0,100.0,100.0,0

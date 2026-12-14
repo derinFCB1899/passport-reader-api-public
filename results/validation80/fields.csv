@@ -1,0 +1,43 @@
+view,model,field,correct,wrong,empty
+template,FastMRZ-3.1.1,given_names,80,0,0
+template,FastMRZ-3.1.1,surname,80,0,0
+template,FastMRZ-3.1.1,passport_number,80,0,0
+template,FastMRZ-3.1.1,nationality,80,0,0
+template,FastMRZ-3.1.1,birth_date,80,0,0
+template,FastMRZ-3.1.1,sex,80,0,0
+template,FastMRZ-3.1.1,expiry_date,80,0,0
+template,PP-OCRv6-medium,given_names,80,0,0
+template,PP-OCRv6-medium,surname,80,0,0
+template,PP-OCRv6-medium,passport_number,80,0,0
+template,PP-OCRv6-medium,nationality,80,0,0
+template,PP-OCRv6-medium,birth_date,80,0,0
+template,PP-OCRv6-medium,sex,80,0,0
+template,PP-OCRv6-medium,expiry_date,80,0,0
+template,Medium + FastMRZ,given_names,80,0,0
+template,Medium + FastMRZ,surname,80,0,0
+template,Medium + FastMRZ,passport_number,80,0,0
+template,Medium + FastMRZ,nationality,80,0,0
+template,Medium + FastMRZ,birth_date,80,0,0
+template,Medium + FastMRZ,sex,80,0,0
+template,Medium + FastMRZ,expiry_date,80,0,0
+photo,FastMRZ-3.1.1,given_names,73,0,7
+photo,FastMRZ-3.1.1,surname,73,0,7
+photo,FastMRZ-3.1.1,passport_number,77,0,3
+photo,FastMRZ-3.1.1,nationality,74,0,6
+photo,FastMRZ-3.1.1,birth_date,76,0,4
+photo,FastMRZ-3.1.1,sex,74,0,6
+photo,FastMRZ-3.1.1,expiry_date,76,0,4
+photo,PP-OCRv6-medium,given_names,67,0,13
+photo,PP-OCRv6-medium,surname,67,0,13
+photo,PP-OCRv6-medium,passport_number,75,0,5
+photo,PP-OCRv6-medium,nationality,74,0,6
+photo,PP-OCRv6-medium,birth_date,76,0,4
+photo,PP-OCRv6-medium,sex,74,0,6
+photo,PP-OCRv6-medium,expiry_date,75,0,5
+photo,Medium + FastMRZ,given_names,73,0,7
+photo,Medium + FastMRZ,surname,73,0,7
+photo,Medium + FastMRZ,passport_number,77,0,3
+photo,Medium + FastMRZ,nationality,74,0,6
+photo,Medium + FastMRZ,birth_date,76,0,4
+photo,Medium + FastMRZ,sex,74,0,6
+photo,Medium + FastMRZ,expiry_date,76,0,4

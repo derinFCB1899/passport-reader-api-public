@@ -1,0 +1,7 @@
+view,left,right,better,equal,worse,pct,lo,hi
+template,Medium + FastMRZ,FastMRZ-3.1.1,0,80,0,0.0,0.0,0.0
+template,Medium + FastMRZ,PP-OCRv6-medium,0,80,0,0.0,0.0,0.0
+template,PP-OCRv6-medium,FastMRZ-3.1.1,0,80,0,0.0,0.0,0.0
+photo,Medium + FastMRZ,FastMRZ-3.1.1,0,80,0,0.0,0.0,0.0
+photo,Medium + FastMRZ,PP-OCRv6-medium,8,72,0,2.68,1.07,4.64
+photo,PP-OCRv6-medium,FastMRZ-3.1.1,0,72,8,-2.68,-4.64,-1.07

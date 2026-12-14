@@ -1,0 +1,11 @@
+view,source,correct,wrong,empty
+template,agreement,560,0,0
+template,fast_only,0,0,0
+template,medium_only,0,0,0
+template,both_empty,0,0,0
+template,review,0,0,0
+photo,agreement,508,0,0
+photo,fast_only,15,0,0
+photo,medium_only,0,0,0
+photo,both_empty,0,0,37
+photo,review,0,0,0
