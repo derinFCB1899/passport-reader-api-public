@@ -1,9 +1,12 @@
 """In-memory HTTP interface for the TD3 reader and optional offline experiments."""
 
+from contextlib import asynccontextmanager
 from io import BytesIO
+from secrets import compare_digest
+from threading import BoundedSemaphore
 from time import perf_counter
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 from python_multipart.exceptions import MultipartParseError
@@ -11,7 +14,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
-from .config import Settings
+from .config import FAST_ID, OCR_ID, Settings
 from .engine import OcrUnavailable, extract
 from .ocr import visual_views
 from .registry import AdapterRegistry, ModelUnavailable
@@ -37,8 +40,48 @@ class Passport(BaseModel):
     expiry_date: str | None = Field(pattern=r"^[0-9]{6}$")
 
 
-app = FastAPI(title="Passport Intelligence API", version="2.0.0",
-              description="Extract visible passport fields with evidence and TD3 checks.")
+routes = APIRouter()
+
+
+def warm_ocr():
+    with Image.new("RGB", (320, 200), "white") as page:
+        registry.predict(page, settings.default, perf_counter())
+
+
+@asynccontextmanager
+async def lifespan(application):
+    application.state.ready = False
+    if settings.default in (OCR_ID, FAST_ID):
+        try:
+            await run_in_threadpool(warm_ocr)
+            application.state.ready = True
+        except (OcrUnavailable, ModelUnavailable):
+            # Keep liveness available so a failed deployment can be diagnosed.
+            pass
+    try:
+        yield
+    finally:
+        application.state.ready = False
+
+
+async def authorize(request: Request):
+    if settings.api_key:
+        supplied = request.headers.getlist("authorization")
+        expected = b"Bearer " + settings.api_key.encode("ascii")
+        if len(supplied) != 1 or not compare_digest(supplied[0].encode("latin1"), expected):
+            raise HTTPException(401, "Invalid credentials.", headers={"WWW-Authenticate": "Bearer"})
+
+
+async def reserve(request: Request, _=Depends(authorize)):
+    state = request.app.state
+    if settings.production and not state.ready:
+        raise HTTPException(503, "OCR is unavailable.")
+    if not state.slots.acquire(blocking=False):
+        raise HTTPException(503, "Service busy.", headers={"Retry-After": "2"})
+    try:
+        yield
+    finally:
+        state.slots.release()
 
 
 def decode_image(data: bytes | bytearray, media_type: str) -> Image.Image:
@@ -94,12 +137,19 @@ async def uploaded_image(request: Request):
         await form.close()
 
 
-@app.get("/health")
+@routes.get("/health")
 def health():
     return {"status": "ok", "default_model": settings.default}
 
 
-@app.get("/models")
+@routes.get("/ready")
+async def ready(request: Request):
+    if not request.app.state.ready:
+        raise HTTPException(503, "OCR is unavailable.")
+    return {"status": "ready"}
+
+
+@routes.get("/models", dependencies=[Depends(authorize)])
 def models():
     return {"default": settings.default, "models": registry.catalog()}
 
@@ -113,43 +163,65 @@ def run_extraction(data: bytes, media_type: str, model_id: str):
             raise HTTPException(503, "Selected model is unavailable. Check local setup.") from exc
 
 
-@app.post("/extract", response_model=ExtractionResponse, summary="Extract passport fields",
+@routes.post("/extract", dependencies=[Depends(reserve)], response_model=ExtractionResponse,
+          summary="Extract passport fields",
           openapi_extra={"requestBody": {"required": True, "content": {"multipart/form-data": {
               "schema": {"type": "object", "required": ["file"],
                          "properties": {"file": {"type": "string", "format": "binary"}}}}}}},
           responses={413: {"description": "Byte or pixel limit exceeded"},
                      415: {"description": "Unsupported media"}, 422: {"description": "Invalid input"},
                      503: {"description": "Model unavailable"}})
-async def extract_upload(request: Request, response: Response, model: str | None = None):
+async def extract_upload(request: Request, model: str | None = None):
     model_id = settings.default if model is None else model
     if model_id not in settings.enabled:
         raise HTTPException(422, "Unknown or disabled model configuration.")
     data, media_type = await uploaded_image(request)
-    response.headers["Cache-Control"] = "no-store"
     return await run_in_threadpool(run_extraction, data, media_type, model_id)
 
 
 def read_passport(data: bytearray, media_type: str):
     with decode_image(data, media_type) as image:
         try:
+            if settings.default == FAST_ID:
+                return registry.predict(image, FAST_ID, perf_counter(), seven_fields=True)
             fields = extract(image)
             if not any(fields.values()):
                 return fields
             visual, confirmation = visual_views(image.convert("L"))
             return withhold_conflicts(fields, visual, confirmation)
-        except OcrUnavailable as exc:
+        except (OcrUnavailable, ModelUnavailable) as exc:
             raise HTTPException(503, "OCR is unavailable. Check local setup.") from exc
 
 
-@app.post("/v1/passports/extract", response_model=Passport, summary="Original raw-image contract",
+@routes.post("/v1/passports/extract", dependencies=[Depends(reserve)], response_model=Passport,
+          summary="Original raw-image contract",
           openapi_extra={"requestBody": {"required": True, "content": {
               mime: {"schema": {"type": "string", "format": "binary"}} for mime in IMAGE_TYPES}}})
-async def extract_passport(request: Request, response: Response):
+async def extract_passport(request: Request):
     media_type = mime(request.headers.get("content-type"))
     if media_type not in IMAGE_TYPES:
         raise HTTPException(415, "Use image/jpeg or image/png.")
     data = bytearray()
     async for chunk in bounded_chunks(request, MAX_BYTES):
         data.extend(chunk)
-    response.headers["Cache-Control"] = "no-store"
     return await run_in_threadpool(read_passport, data, media_type)
+
+
+def create_app():
+    application = FastAPI(title="Passport Intelligence API", version="2.0.0", lifespan=lifespan,
+                          openapi_url=None if settings.production else "/openapi.json",
+                          description="Extract visible passport fields with evidence and TD3 checks.")
+    application.state.ready = False
+    application.state.slots = BoundedSemaphore(settings.max_inflight)
+
+    @application.middleware("http")
+    async def prevent_caching(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    application.include_router(routes)
+    return application
+
+
+app = create_app()

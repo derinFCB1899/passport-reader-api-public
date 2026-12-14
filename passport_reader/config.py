@@ -1,9 +1,10 @@
 """Small, explicit deployment configuration. The HTTP client can select only enabled IDs."""
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 OCR_ID = "tesseract-td3"
+FAST_ID = "fastmrz-td3"
 
 
 @dataclass(frozen=True)
@@ -30,12 +31,15 @@ class Settings:
     precision: str
     max_bytes: int
     max_pixels: int
+    production: bool = False
+    api_key: str = field(default="", repr=False)
+    max_inflight: int = 1
 
     @classmethod
     def from_env(cls):
         default = os.getenv("PASSPORT_DEFAULT_MODEL", OCR_ID)
         enabled = tuple(dict.fromkeys(x.strip() for x in os.getenv("PASSPORT_MODELS", default).split(",")))
-        if default not in enabled or set(enabled).difference([OCR_ID, *EXPERIMENTS]):
+        if default not in enabled or set(enabled).difference([OCR_ID, FAST_ID, *EXPERIMENTS]):
             raise ValueError("PASSPORT_MODELS must list known model IDs and include the default")
         device = os.getenv("PASSPORT_DEVICE", "auto")
         precision = os.getenv("PASSPORT_PRECISION", "auto")
@@ -45,4 +49,14 @@ class Settings:
         pixels = int(os.getenv("PASSPORT_MAX_PIXELS", 16_000_000))
         if size < 1 or pixels < 1:
             raise ValueError("Upload limits must be positive")
-        return cls(default, enabled, device, precision, size, pixels)
+        env = os.getenv("PASSPORT_ENV", "local")
+        key = os.getenv("PASSPORT_API_KEY", "")
+        inflight = int(os.getenv("PASSPORT_MAX_INFLIGHT", "1"))
+        if env not in {"local", "production"} or inflight < 1:
+            raise ValueError("Invalid PASSPORT_ENV or PASSPORT_MAX_INFLIGHT")
+        if env == "production" and enabled not in ((OCR_ID,), (FAST_ID,)):
+            raise ValueError("Experimental models are local only")
+        if (env == "production" or key) and (
+                len(key) < 32 or not key.isascii() or not key.isprintable() or " " in key):
+            raise ValueError("Set PASSPORT_API_KEY to at least 32 printable ASCII characters without spaces")
+        return cls(default, enabled, device, precision, size, pixels, env == "production", key, inflight)

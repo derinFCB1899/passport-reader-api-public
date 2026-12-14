@@ -71,15 +71,15 @@ def _grid(binary, view, mask, tessdata):
     return tuple("".join(row) for row in chars)
 
 
-def _mrz_views(binary, image, tessdata):
+def _mrz_views(binary, image, tessdata, *, grid=_grid):
     band = image.crop((0, image.height // 2, image.width, image.height))
     width = min(1200, round(1500 * band.width / band.height))
     if width < 150 or band.height < 8:
         return None, None
     band = band.resize((width, max(1, round(band.height * width / band.width))), Image.Resampling.LANCZOS)
     contrast = ImageChops.subtract(band.filter(ImageFilter.BoxBlur(max(4, width // 100))), band)
-    return (_grid(binary, band, contrast.point(lambda v: 255 if v > 40 else 0), tessdata),
-            _grid(binary, ImageEnhance.Contrast(band).enhance(1.3),
+    return (grid(binary, band, contrast.point(lambda v: 255 if v > 40 else 0), tessdata),
+            grid(binary, ImageEnhance.Contrast(band).enhance(1.3),
                   contrast.point(lambda v: 255 if v > 42 else 0), tessdata))
 
 

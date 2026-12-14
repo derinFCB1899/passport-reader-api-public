@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-fastmrz.txt
+!passport_reader/
+passport_reader/*
+!passport_reader/*.py
+!scripts/
+scripts/*
+!scripts/serve.py
+**/__pycache__
+**/*.pyc

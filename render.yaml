@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: passport-reader-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    healthCheckPath: /ready
+    envVars:
+      - key: PASSPORT_API_KEY
+        generateValue: true

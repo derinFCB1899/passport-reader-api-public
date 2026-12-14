@@ -9,6 +9,7 @@ __pycache__/
 .hf/
 .ipynb_checkpoints/
 private/
+evaluation/selection_test/
 *.safetensors
 *.gguf
 *.traineddata
