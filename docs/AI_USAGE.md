@@ -36,3 +36,23 @@ Codex and two AI review agents compared the latest three commits with the case b
 ## FastMRZ demo package
 
 The project owner supplied a working tree with the FastMRZ integration, selected a free demo and authorized a branch push. Codex extended the benchmark for authenticated loopback HTTP, added regression checks and container startup support, wrote the Docker and Render files, validated the Blueprint schema and prepared the [measurement report](../results/validation80/fastmrz-release.md). These engineering and reporting steps used substantial AI assistance. The measurements compare API responses directly with dataset labels. No language model judged or filled passport fields. The packaged application uses FastMRZ and Tesseract locally in the worker. The Render service has not been created.
+
+## Automatic retries
+
+Codex analyzed empty reads on the 80 validation images, prototyped and integrated alternate crops, scales and page boundaries, added regression tests, ran both API routes and wrote the [before-and-after report](../results/validation80/fastmrz-retry.md). Reference corners were only used in a separate diagnostic. The HTTP run used original images. The validation set informed the implementation, so the results require independent confirmation.
+
+## Held-out evaluation
+
+Codex wrote the split checks, checkpointing, grouped scoring and bootstrap report for the [298 test documents](../results/holdout298/README.md). Codex ran the unchanged reader on original photos through both HTTP routes. After scoring, Codex used annotated crops and pixel comparisons to investigate four mismatches. No reference values or reported scores were revised. The two suspected mismatched references have no independent human confirmation.
+
+## Perspective and glare
+
+Codex prototyped image processing on difficult samples, implemented MRZ geometry fitting, local contrast correction, tests and paired scoring, and wrote the [comparison](../results/geometry/README.md). Both the 80 validation images and errors from the earlier 298-image test informed development. The replay used original JPEGs. No OCR text was filled by a language model. Independent performance of this version remains unmeasured.
+
+## Local reflection experiment
+
+The project owner proposed testing glare detection, enhancement and readability on the 17 remaining empty cases. Codex inspected sample crops, designed the cell masks and field acceptance rules, implemented the fallback and recapture guidance, wrote regression tests, ran the local API comparison and prepared the [results](../results/glare/README.md). These decisions were informed by the same cases used for scoring. FastMRZ transcribed the pixels and the API applied deterministic checks. No generative model reconstructed illegible content.
+
+## External test with new specimens
+
+The project owner requested an independent check against 90% accuracy. Codex researched public datasets, selected MIDV-500, checked reference overlap, fixed the [protocol](../results/external500/protocol.md) before scoring, implemented the measurement and tests, ran the local API and wrote the [report](../results/external500/README.md). The reader stayed unchanged. Reference strings came from publisher annotations. The camera-pair breakdown was exploratory and took place after scoring.

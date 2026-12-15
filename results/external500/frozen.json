@@ -1,0 +1,51 @@
+{
+  "model_id": "fastmrz-td3",
+  "reader_digest": "91541eaf4bdf691cd04708c4949792b717c6ce12cdbbcdfe86d8d03a685126b4",
+  "weights_sha256": "a0eb0460d45d30bce02c79d1492c4528ba1b1f9ebcbbcc1f7ccfc3d6edef7318",
+  "tesseract": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "limits": {
+    "bytes": 10485760,
+    "pixels": 16000000
+  },
+  "packages": {
+    "fastapi": "0.168.1",
+    "pillow": "13.0.0",
+    "httpx": "0.28.1",
+    "starlette": "1.10.0",
+    "fastmrz": "3.1.1",
+    "opencv-python-headless": "4.13.0.92",
+    "numpy": "2.4.6"
+  },
+  "dataset": "MIDV-500, Zenodo 18504926",
+  "groups": [
+    "05_aze",
+    "06_bra",
+    "11_cze",
+    "25_grc",
+    "27_hrv",
+    "28_hun",
+    "32_lva",
+    "34_mda",
+    "41_srb",
+    "45_ukr"
+  ],
+  "scenes": [
+    "TA",
+    "TS",
+    "KA",
+    "KS",
+    "HA",
+    "HS",
+    "CA",
+    "CS",
+    "PA",
+    "PS"
+  ],
+  "frame": 15,
+  "endpoint": "/v1/passports/extract",
+  "seed": 20261215,
+  "bootstrap_samples": 10000,
+  "reference_digest": "c88f700e558156f96dd2825487f91930c3cc01dcd6da751bca9271ba194cbba8",
+  "tiff_digest": "3c2e663062fac5f9e0489752ddfcd29a2f5cb0fd454e12e89937e292142c06d6",
+  "protocol_digest": "b441ed32e83c832daddbb0c2fbfeed5c69dee93b9310d66bf935a7d7d333e4d2"
+}

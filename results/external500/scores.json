@@ -1,0 +1,958 @@
+{
+  "primary": {
+    "http": {
+      "200": 80
+    },
+    "documents": {
+      "complete": 61,
+      "all_empty": 19,
+      "any_wrong": 0
+    },
+    "totals": {
+      "correct": 427,
+      "wrong": 0,
+      "empty": 133
+    },
+    "fields": {
+      "given_names": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      },
+      "surname": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      },
+      "passport_number": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      },
+      "nationality": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      },
+      "birth_date": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      },
+      "sex": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      },
+      "expiry_date": {
+        "correct": 61,
+        "wrong": 0,
+        "empty": 19
+      }
+    },
+    "median_ms": 3546.28,
+    "p95_ms": 11466.2,
+    "n": 80,
+    "mean_ms": 4925.22,
+    "expected": 560,
+    "failed_fields": 0,
+    "accuracy_percent": 76.25,
+    "above_90": false,
+    "cluster_bootstrap_95_percent": [
+      67.5,
+      85.0
+    ],
+    "per_document_correct": {
+      "05_aze": 42,
+      "06_bra": 35,
+      "11_cze": 56,
+      "25_grc": 49,
+      "27_hrv": 28,
+      "28_hun": 42,
+      "32_lva": 49,
+      "34_mda": 49,
+      "41_srb": 35,
+      "45_ukr": 42
+    },
+    "per_condition": {
+      "C": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 15,
+          "all_empty": 5,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 105,
+          "wrong": 0,
+          "empty": 35
+        },
+        "fields": {
+          "given_names": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "surname": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "passport_number": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "nationality": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "birth_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "sex": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "expiry_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          }
+        },
+        "median_ms": 3679.9,
+        "p95_ms": 11251.94,
+        "n": 20,
+        "mean_ms": 4853.27,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 75.0,
+        "above_90": false
+      },
+      "H": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 12,
+          "all_empty": 8,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 84,
+          "wrong": 0,
+          "empty": 56
+        },
+        "fields": {
+          "given_names": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "surname": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "passport_number": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "nationality": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "birth_date": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "sex": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "expiry_date": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          }
+        },
+        "median_ms": 4484.89,
+        "p95_ms": 11510.52,
+        "n": 20,
+        "mean_ms": 6315.91,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 60.0,
+        "above_90": false
+      },
+      "K": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 15,
+          "all_empty": 5,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 105,
+          "wrong": 0,
+          "empty": 35
+        },
+        "fields": {
+          "given_names": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "surname": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "passport_number": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "nationality": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "birth_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "sex": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "expiry_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          }
+        },
+        "median_ms": 3112.49,
+        "p95_ms": 11466.2,
+        "n": 20,
+        "mean_ms": 4855.82,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 75.0,
+        "above_90": false
+      },
+      "T": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 19,
+          "all_empty": 1,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 133,
+          "wrong": 0,
+          "empty": 7
+        },
+        "fields": {
+          "given_names": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "surname": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "passport_number": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "nationality": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "birth_date": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "sex": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "expiry_date": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          }
+        },
+        "median_ms": 3483.12,
+        "p95_ms": 4781.24,
+        "n": 20,
+        "mean_ms": 3675.89,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 95.0,
+        "above_90": true
+      }
+    },
+    "by_country_exposure": {
+      "in_midv2020": {
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 25,
+          "all_empty": 7,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 175,
+          "wrong": 0,
+          "empty": 49
+        },
+        "fields": {
+          "given_names": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          },
+          "surname": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          },
+          "passport_number": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          },
+          "nationality": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          },
+          "birth_date": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          },
+          "sex": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          },
+          "expiry_date": {
+            "correct": 25,
+            "wrong": 0,
+            "empty": 7
+          }
+        },
+        "median_ms": 3099.59,
+        "p95_ms": 11466.2,
+        "n": 32,
+        "mean_ms": 4247.62,
+        "expected": 224,
+        "failed_fields": 0,
+        "accuracy_percent": 78.12,
+        "above_90": false
+      },
+      "outside_midv2020": {
+        "http": {
+          "200": 48
+        },
+        "documents": {
+          "complete": 36,
+          "all_empty": 12,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 252,
+          "wrong": 0,
+          "empty": 84
+        },
+        "fields": {
+          "given_names": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          },
+          "surname": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          },
+          "passport_number": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          },
+          "nationality": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          },
+          "birth_date": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          },
+          "sex": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          },
+          "expiry_date": {
+            "correct": 36,
+            "wrong": 0,
+            "empty": 12
+          }
+        },
+        "median_ms": 3946.92,
+        "p95_ms": 11482.0,
+        "n": 48,
+        "mean_ms": 5376.95,
+        "expected": 336,
+        "failed_fields": 0,
+        "accuracy_percent": 75.0,
+        "above_90": false
+      }
+    }
+  },
+  "partial": {
+    "http": {
+      "200": 20
+    },
+    "documents": {
+      "complete": 3,
+      "all_empty": 16,
+      "any_wrong": 1
+    },
+    "totals": {
+      "correct": 27,
+      "wrong": 1,
+      "empty": 112
+    },
+    "fields": {
+      "given_names": {
+        "correct": 4,
+        "wrong": 0,
+        "empty": 16
+      },
+      "surname": {
+        "correct": 3,
+        "wrong": 1,
+        "empty": 16
+      },
+      "passport_number": {
+        "correct": 4,
+        "wrong": 0,
+        "empty": 16
+      },
+      "nationality": {
+        "correct": 4,
+        "wrong": 0,
+        "empty": 16
+      },
+      "birth_date": {
+        "correct": 4,
+        "wrong": 0,
+        "empty": 16
+      },
+      "sex": {
+        "correct": 4,
+        "wrong": 0,
+        "empty": 16
+      },
+      "expiry_date": {
+        "correct": 4,
+        "wrong": 0,
+        "empty": 16
+      }
+    },
+    "median_ms": 8982.03,
+    "p95_ms": 12815.33,
+    "n": 20,
+    "mean_ms": 8444.99,
+    "expected": 140,
+    "failed_fields": 0,
+    "accuracy_percent": 19.29,
+    "above_90": false,
+    "cluster_bootstrap_95_percent": [
+      5.0,
+      34.29
+    ],
+    "per_document_correct": {
+      "05_aze": 7,
+      "06_bra": 0,
+      "11_cze": 7,
+      "25_grc": 0,
+      "27_hrv": 7,
+      "28_hun": 0,
+      "32_lva": 0,
+      "34_mda": 0,
+      "41_srb": 6,
+      "45_ukr": 0
+    },
+    "per_condition": {
+      "P": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 3,
+          "all_empty": 16,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 27,
+          "wrong": 1,
+          "empty": 112
+        },
+        "fields": {
+          "given_names": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "surname": {
+            "correct": 3,
+            "wrong": 1,
+            "empty": 16
+          },
+          "passport_number": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "nationality": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "birth_date": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "sex": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "expiry_date": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          }
+        },
+        "median_ms": 8982.03,
+        "p95_ms": 12815.33,
+        "n": 20,
+        "mean_ms": 8444.99,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 19.29,
+        "above_90": false
+      }
+    }
+  },
+  "all": {
+    "http": {
+      "200": 100
+    },
+    "documents": {
+      "complete": 64,
+      "all_empty": 35,
+      "any_wrong": 1
+    },
+    "totals": {
+      "correct": 454,
+      "wrong": 1,
+      "empty": 245
+    },
+    "fields": {
+      "given_names": {
+        "correct": 65,
+        "wrong": 0,
+        "empty": 35
+      },
+      "surname": {
+        "correct": 64,
+        "wrong": 1,
+        "empty": 35
+      },
+      "passport_number": {
+        "correct": 65,
+        "wrong": 0,
+        "empty": 35
+      },
+      "nationality": {
+        "correct": 65,
+        "wrong": 0,
+        "empty": 35
+      },
+      "birth_date": {
+        "correct": 65,
+        "wrong": 0,
+        "empty": 35
+      },
+      "sex": {
+        "correct": 65,
+        "wrong": 0,
+        "empty": 35
+      },
+      "expiry_date": {
+        "correct": 65,
+        "wrong": 0,
+        "empty": 35
+      }
+    },
+    "median_ms": 3946.92,
+    "p95_ms": 11680.63,
+    "n": 100,
+    "mean_ms": 5629.18,
+    "expected": 700,
+    "failed_fields": 0,
+    "accuracy_percent": 64.86,
+    "above_90": false,
+    "cluster_bootstrap_95_percent": [
+      58.0,
+      72.0
+    ],
+    "per_document_correct": {
+      "05_aze": 49,
+      "06_bra": 35,
+      "11_cze": 63,
+      "25_grc": 49,
+      "27_hrv": 35,
+      "28_hun": 42,
+      "32_lva": 49,
+      "34_mda": 49,
+      "41_srb": 41,
+      "45_ukr": 42
+    },
+    "per_condition": {
+      "C": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 15,
+          "all_empty": 5,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 105,
+          "wrong": 0,
+          "empty": 35
+        },
+        "fields": {
+          "given_names": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "surname": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "passport_number": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "nationality": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "birth_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "sex": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "expiry_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          }
+        },
+        "median_ms": 3679.9,
+        "p95_ms": 11251.94,
+        "n": 20,
+        "mean_ms": 4853.27,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 75.0,
+        "above_90": false
+      },
+      "H": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 12,
+          "all_empty": 8,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 84,
+          "wrong": 0,
+          "empty": 56
+        },
+        "fields": {
+          "given_names": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "surname": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "passport_number": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "nationality": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "birth_date": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "sex": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          },
+          "expiry_date": {
+            "correct": 12,
+            "wrong": 0,
+            "empty": 8
+          }
+        },
+        "median_ms": 4484.89,
+        "p95_ms": 11510.52,
+        "n": 20,
+        "mean_ms": 6315.91,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 60.0,
+        "above_90": false
+      },
+      "K": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 15,
+          "all_empty": 5,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 105,
+          "wrong": 0,
+          "empty": 35
+        },
+        "fields": {
+          "given_names": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "surname": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "passport_number": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "nationality": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "birth_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "sex": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          },
+          "expiry_date": {
+            "correct": 15,
+            "wrong": 0,
+            "empty": 5
+          }
+        },
+        "median_ms": 3112.49,
+        "p95_ms": 11466.2,
+        "n": 20,
+        "mean_ms": 4855.82,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 75.0,
+        "above_90": false
+      },
+      "P": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 3,
+          "all_empty": 16,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 27,
+          "wrong": 1,
+          "empty": 112
+        },
+        "fields": {
+          "given_names": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "surname": {
+            "correct": 3,
+            "wrong": 1,
+            "empty": 16
+          },
+          "passport_number": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "nationality": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "birth_date": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "sex": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          },
+          "expiry_date": {
+            "correct": 4,
+            "wrong": 0,
+            "empty": 16
+          }
+        },
+        "median_ms": 8982.03,
+        "p95_ms": 12815.33,
+        "n": 20,
+        "mean_ms": 8444.99,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 19.29,
+        "above_90": false
+      },
+      "T": {
+        "http": {
+          "200": 20
+        },
+        "documents": {
+          "complete": 19,
+          "all_empty": 1,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 133,
+          "wrong": 0,
+          "empty": 7
+        },
+        "fields": {
+          "given_names": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "surname": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "passport_number": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "nationality": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "birth_date": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "sex": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          },
+          "expiry_date": {
+            "correct": 19,
+            "wrong": 0,
+            "empty": 1
+          }
+        },
+        "median_ms": 3483.12,
+        "p95_ms": 4781.24,
+        "n": 20,
+        "mean_ms": 3675.89,
+        "expected": 140,
+        "failed_fields": 0,
+        "accuracy_percent": 95.0,
+        "above_90": true
+      }
+    }
+  }
+}

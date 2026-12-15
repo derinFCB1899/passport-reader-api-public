@@ -25,7 +25,17 @@ The Tesseract adapter reads upright images locally. It detects rows of equally s
 
 `validation.fields` reports a state, evidence zones and a reason for each field. `unsupported` with `requires_labeled_visual_value` means the MRZ has no such position and the adapter supplied no usable VIZ reading. Image evidence often cannot distinguish a genuinely absent label from obscured printing. `checks` uses true for a passing check, false for a failing check and null when no check could be decided.
 
-The evidence-aware OCR path uses character counts, agreement, grammar and checksum gates. Its decision rule uses no OCR confidence threshold. The legacy endpoint retains its original OCR-score cutoffs and six-digit date contract. Repeated views of one recognizer can agree on the same error. A successful checksum demonstrates internal consistency, and the present system has no document-authentication or chip-verification capability.
+The Tesseract evidence path uses character counts, agreement, grammar and checksum gates. The Tesseract legacy endpoint retains its original OCR-score cutoffs and six-digit date contract. Repeated views of one recognizer can agree on the same error. A successful checksum demonstrates internal consistency, and the present system has no document-authentication or chip-verification capability.
+
+## Local reflections in the FastMRZ adapter
+
+When ordinary and geometric retries fail, the reader examines up to four plausible MRZ locations. It measures brightness and contrast in the original cells. Adjacent washed-out positions flag possible glare. A uniform white patch can also be caused by occlusion or a bad crop. A successful ordinary read skips this analysis.
+
+The reader masks suspect cells before accepting any text. It compares two crop heights and four contrast-enhanced views. Both original readings must have the expected length. All aligned readings must agree at each accepted position and at least three must score 0.98 or higher for that character. This threshold is a heuristic. The scores have no calibrated probability interpretation. If a whole row cannot be aligned, a visible 28- or 20-character prefix can be checked separately against both original readings. The reader never infers hidden characters from a checksum.
+
+At least two of passport number, birth date and expiry must independently pass their checks and syntax. A known composite failure vetoes the candidate. An unavailable composite check remains null. Names require visible separators. Conflicts between candidates stop recovery. The selected candidate still goes through the visual conflict rules. This path always withholds the raw MRZ, even when all seven requested fields are readable.
+
+In `POST /extract`, `validation.quality` is null if this review was unnecessary. Otherwise `mrz_readability` indicates partial evidence (`partial`), no accepted evidence (`unreadable`) or no plausible location (`unlocated`). `glare_suspected` is true for detected patterns, false if assessed without a match and null when undecided. The response includes `retake_recommended` and a short capture suggestion. The seven-field endpoint keeps its existing JSON schema.
 
 ## Limits that matter in a demonstration
 

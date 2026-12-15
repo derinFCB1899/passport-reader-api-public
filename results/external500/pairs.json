@@ -1,0 +1,51 @@
+{
+  "complete_views_per_primary_pair": {
+    "2": 23,
+    "1": 15,
+    "0": 2
+  },
+  "by_scene": {
+    "TA": {
+      "complete": 9,
+      "empty": 1
+    },
+    "TS": {
+      "complete": 10
+    },
+    "KA": {
+      "complete": 10
+    },
+    "KS": {
+      "empty": 5,
+      "complete": 5
+    },
+    "HA": {
+      "complete": 7,
+      "empty": 3
+    },
+    "HS": {
+      "complete": 5,
+      "empty": 5
+    },
+    "CA": {
+      "empty": 4,
+      "complete": 6
+    },
+    "CS": {
+      "complete": 9,
+      "empty": 1
+    },
+    "PA": {
+      "empty": 8,
+      "complete": 2
+    },
+    "PS": {
+      "complete": 1,
+      "empty": 8,
+      "other": 1
+    }
+  },
+  "mismatches": {
+    "surname": 1
+  }
+}

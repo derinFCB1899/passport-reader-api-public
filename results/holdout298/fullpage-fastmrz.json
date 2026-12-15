@@ -1,0 +1,581 @@
+{
+  "dataset": "MIDV-2020 Zenodo 18786808 test photos",
+  "n": 298,
+  "jpeg_digest": "a4b48e67f0f44e70a0d7155ebf233166b70352543449f3d25fec192c820f8e20",
+  "reader_digest": "53dfce970db9567bf3f8c82770769ba3467bd65b08661c52070525f1c8f5bcb3",
+  "reference_digest": "301f0841e1d5a942416225d5d9a0ac5f3448f2ff365ef3fce0c9ae6e797ac685",
+  "model_id": "fastmrz-td3",
+  "weights_sha256": "a0eb0460d45d30bce02c79d1492c4528ba1b1f9ebcbbcc1f7ccfc3d6edef7318",
+  "tesseract": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "python": "3.13.2",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "os": "Windows",
+  "packages": {
+    "fastapi": "0.168.1",
+    "pillow": "13.0.0",
+    "httpx": "0.28.1",
+    "starlette": "1.10.0",
+    "fastmrz": "3.1.1",
+    "opencv-python-headless": "4.13.0.92",
+    "numpy": "2.4.6"
+  },
+  "limits": {
+    "bytes": 10485760,
+    "pixels": 16000000
+  },
+  "transport": "loopback",
+  "/v1/passports/extract": {
+    "http": {
+      "200": 298
+    },
+    "documents": {
+      "complete": 250,
+      "all_empty": 42,
+      "any_wrong": 4
+    },
+    "totals": {
+      "correct": 1778,
+      "wrong": 12,
+      "empty": 296
+    },
+    "fields": {
+      "given_names": {
+        "correct": 254,
+        "wrong": 2,
+        "empty": 42
+      },
+      "surname": {
+        "correct": 250,
+        "wrong": 4,
+        "empty": 44
+      },
+      "passport_number": {
+        "correct": 254,
+        "wrong": 2,
+        "empty": 42
+      },
+      "nationality": {
+        "correct": 256,
+        "wrong": 0,
+        "empty": 42
+      },
+      "birth_date": {
+        "correct": 254,
+        "wrong": 2,
+        "empty": 42
+      },
+      "sex": {
+        "correct": 256,
+        "wrong": 0,
+        "empty": 42
+      },
+      "expiry_date": {
+        "correct": 254,
+        "wrong": 2,
+        "empty": 42
+      }
+    },
+    "median_ms": 2466.19,
+    "p95_ms": 5550.87,
+    "n": 298,
+    "mean_ms": 2881.04,
+    "total_ms": 858549.48,
+    "country": {
+      "aze": {
+        "n": 74,
+        "http": {
+          "200": 74
+        },
+        "documents": {
+          "complete": 66,
+          "all_empty": 8,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 462,
+          "wrong": 0,
+          "empty": 56
+        },
+        "median_ms": 2492.78,
+        "p95_ms": 5313.34
+      },
+      "grc": {
+        "n": 75,
+        "http": {
+          "200": 75
+        },
+        "documents": {
+          "complete": 61,
+          "all_empty": 11,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 445,
+          "wrong": 1,
+          "empty": 79
+        },
+        "median_ms": 2433.13,
+        "p95_ms": 6705.06
+      },
+      "lva": {
+        "n": 74,
+        "http": {
+          "200": 74
+        },
+        "documents": {
+          "complete": 62,
+          "all_empty": 10,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 438,
+          "wrong": 10,
+          "empty": 70
+        },
+        "median_ms": 2458.35,
+        "p95_ms": 5142.77
+      },
+      "srb": {
+        "n": 75,
+        "http": {
+          "200": 75
+        },
+        "documents": {
+          "complete": 61,
+          "all_empty": 13,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 433,
+          "wrong": 1,
+          "empty": 91
+        },
+        "median_ms": 2549.46,
+        "p95_ms": 5778.87
+      }
+    },
+    "condition": {
+      "perspective": {
+        "n": 60,
+        "http": {
+          "200": 60
+        },
+        "documents": {
+          "complete": 42,
+          "all_empty": 16,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 306,
+          "wrong": 2,
+          "empty": 112
+        },
+        "median_ms": 3005.06,
+        "p95_ms": 6025.8
+      },
+      "text": {
+        "n": 32,
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 29,
+          "all_empty": 3,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 203,
+          "wrong": 0,
+          "empty": 21
+        },
+        "median_ms": 3214.4,
+        "p95_ms": 6605.87
+      },
+      "keyboard": {
+        "n": 32,
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 32,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 224,
+          "wrong": 0,
+          "empty": 0
+        },
+        "median_ms": 2378.82,
+        "p95_ms": 2986.31
+      },
+      "outdoors": {
+        "n": 28,
+        "http": {
+          "200": 28
+        },
+        "documents": {
+          "complete": 24,
+          "all_empty": 3,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 174,
+          "wrong": 0,
+          "empty": 22
+        },
+        "median_ms": 2418.23,
+        "p95_ms": 5750.25
+      },
+      "table": {
+        "n": 27,
+        "http": {
+          "200": 27
+        },
+        "documents": {
+          "complete": 27,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 189,
+          "wrong": 0,
+          "empty": 0
+        },
+        "median_ms": 2332.36,
+        "p95_ms": 2612.06
+      },
+      "glare": {
+        "n": 28,
+        "http": {
+          "200": 28
+        },
+        "documents": {
+          "complete": 9,
+          "all_empty": 19,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 63,
+          "wrong": 0,
+          "empty": 133
+        },
+        "median_ms": 3920.24,
+        "p95_ms": 6047.4
+      },
+      "low_light": {
+        "n": 60,
+        "http": {
+          "200": 60
+        },
+        "documents": {
+          "complete": 58,
+          "all_empty": 0,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 410,
+          "wrong": 10,
+          "empty": 0
+        },
+        "median_ms": 2170.01,
+        "p95_ms": 2595.74
+      },
+      "cloth": {
+        "n": 31,
+        "http": {
+          "200": 31
+        },
+        "documents": {
+          "complete": 29,
+          "all_empty": 1,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 209,
+          "wrong": 0,
+          "empty": 8
+        },
+        "median_ms": 2530.94,
+        "p95_ms": 4349.37
+      }
+    }
+  },
+  "/extract": {
+    "http": {
+      "200": 298
+    },
+    "documents": {
+      "complete": 0,
+      "all_empty": 42,
+      "any_wrong": 4
+    },
+    "totals": {
+      "correct": 1270,
+      "wrong": 8,
+      "empty": 808
+    },
+    "fields": {
+      "given_names": {
+        "correct": 254,
+        "wrong": 2,
+        "empty": 42
+      },
+      "surname": {
+        "correct": 250,
+        "wrong": 4,
+        "empty": 44
+      },
+      "passport_number": {
+        "correct": 254,
+        "wrong": 2,
+        "empty": 42
+      },
+      "nationality": {
+        "correct": 256,
+        "wrong": 0,
+        "empty": 42
+      },
+      "birth_date": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 298
+      },
+      "sex": {
+        "correct": 256,
+        "wrong": 0,
+        "empty": 42
+      },
+      "expiry_date": {
+        "correct": 0,
+        "wrong": 0,
+        "empty": 298
+      }
+    },
+    "median_ms": 2499.11,
+    "p95_ms": 5490.36,
+    "n": 298,
+    "mean_ms": 2909.17,
+    "total_ms": 866933.88,
+    "country": {
+      "aze": {
+        "n": 74,
+        "http": {
+          "200": 74
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 8,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 330,
+          "wrong": 0,
+          "empty": 188
+        },
+        "median_ms": 2624.32,
+        "p95_ms": 5173.75
+      },
+      "grc": {
+        "n": 75,
+        "http": {
+          "200": 75
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 11,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 317,
+          "wrong": 1,
+          "empty": 207
+        },
+        "median_ms": 2419.55,
+        "p95_ms": 5107.73
+      },
+      "lva": {
+        "n": 74,
+        "http": {
+          "200": 74
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 10,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 314,
+          "wrong": 6,
+          "empty": 198
+        },
+        "median_ms": 2499.11,
+        "p95_ms": 5627.38
+      },
+      "srb": {
+        "n": 75,
+        "http": {
+          "200": 75
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 13,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 309,
+          "wrong": 1,
+          "empty": 215
+        },
+        "median_ms": 2498.01,
+        "p95_ms": 5827.35
+      }
+    },
+    "condition": {
+      "perspective": {
+        "n": 60,
+        "http": {
+          "200": 60
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 16,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 218,
+          "wrong": 2,
+          "empty": 200
+        },
+        "median_ms": 3037.29,
+        "p95_ms": 6161.96
+      },
+      "text": {
+        "n": 32,
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 3,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 145,
+          "wrong": 0,
+          "empty": 79
+        },
+        "median_ms": 3329.19,
+        "p95_ms": 6886.72
+      },
+      "keyboard": {
+        "n": 32,
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 160,
+          "wrong": 0,
+          "empty": 64
+        },
+        "median_ms": 2329.51,
+        "p95_ms": 3209.61
+      },
+      "outdoors": {
+        "n": 28,
+        "http": {
+          "200": 28
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 3,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 124,
+          "wrong": 0,
+          "empty": 72
+        },
+        "median_ms": 2542.36,
+        "p95_ms": 4990.36
+      },
+      "table": {
+        "n": 27,
+        "http": {
+          "200": 27
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 135,
+          "wrong": 0,
+          "empty": 54
+        },
+        "median_ms": 2303.8,
+        "p95_ms": 2622.65
+      },
+      "glare": {
+        "n": 28,
+        "http": {
+          "200": 28
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 19,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 45,
+          "wrong": 0,
+          "empty": 151
+        },
+        "median_ms": 4086.04,
+        "p95_ms": 6336.57
+      },
+      "low_light": {
+        "n": 60,
+        "http": {
+          "200": 60
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 0,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 294,
+          "wrong": 6,
+          "empty": 120
+        },
+        "median_ms": 2182.15,
+        "p95_ms": 2702.58
+      },
+      "cloth": {
+        "n": 31,
+        "http": {
+          "200": 31
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 1,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 149,
+          "wrong": 0,
+          "empty": 68
+        },
+        "median_ms": 2553.89,
+        "p95_ms": 4502.12
+      }
+    }
+  }
+}

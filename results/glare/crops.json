@@ -1,0 +1,36 @@
+{
+  "n": 17,
+  "characters": 1496,
+  "reader_digest": "91541eaf4bdf691cd04708c4949792b717c6ce12cdbbcdfe86d8d03a685126b4",
+  "weights_sha256": "a0eb0460d45d30bce02c79d1492c4528ba1b1f9ebcbbcc1f7ccfc3d6edef7318",
+  "annotated_crops": true,
+  "scores": {
+    "grayscale": {
+      "edits": 148,
+      "cer_percent": 9.89,
+      "exact_pairs": 0,
+      "exact_lines": 5,
+      "fewer_edits": 0,
+      "equal_edits": 17,
+      "more_edits": 0
+    },
+    "local_detail": {
+      "edits": 150,
+      "cer_percent": 10.03,
+      "exact_pairs": 0,
+      "exact_lines": 4,
+      "fewer_edits": 5,
+      "equal_edits": 4,
+      "more_edits": 8
+    },
+    "blackhat": {
+      "edits": 164,
+      "cer_percent": 10.96,
+      "exact_pairs": 0,
+      "exact_lines": 2,
+      "fewer_edits": 2,
+      "equal_edits": 7,
+      "more_edits": 8
+    }
+  }
+}

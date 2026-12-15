@@ -1,6 +1,6 @@
 # MIDV-2020 doğrulama çalışması
 
-Bu sayfadaki deney, konumları etiketlenmiş MRZ satırlarını kullanır. Aynı fotoğrafların tamamından JSON üretme başarısı için [FastMRZ API ölçümüne](fastmrz-release.md) bakın.
+Bu sayfadaki deney, konumları etiketlenmiş MRZ satırlarını kullanır. Aynı fotoğrafların tamamından JSON üretme başarısı için [FastMRZ API ölçümüne](fastmrz-retry.md) bakın.
 
 [İki sayfalık rapor](Pasaport-Dogrulama-80.pdf) · [Colab analiz defteri](../../notebooks/07_mrz_dogrulama_80.ipynb) · [Önceki pilotun yöntem ve kaynakları](../../docs/STUDY8.md)
 

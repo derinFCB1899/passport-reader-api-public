@@ -1,0 +1,474 @@
+{
+  "jpeg_digest": "a4b48e67f0f44e70a0d7155ebf233166b70352543449f3d25fec192c820f8e20",
+  "model_id": "fastmrz-td3",
+  "reference_digest": "301f0841e1d5a942416225d5d9a0ac5f3448f2ff365ef3fce0c9ae6e797ac685",
+  "weights_sha256": "a0eb0460d45d30bce02c79d1492c4528ba1b1f9ebcbbcc1f7ccfc3d6edef7318",
+  "tesseract": "tesseract v5.4.0.20240606;eng-sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "limits": {
+    "bytes": 10485760,
+    "pixels": 16000000
+  },
+  "packages": {
+    "fastapi": "0.168.1",
+    "pillow": "13.0.0",
+    "httpx": "0.28.1",
+    "starlette": "1.10.0",
+    "fastmrz": "3.1.1",
+    "opencv-python-headless": "4.13.0.92",
+    "numpy": "2.4.6"
+  },
+  "reader_digest": "91541eaf4bdf691cd04708c4949792b717c6ce12cdbbcdfe86d8d03a685126b4",
+  "baseline_reader_digest": "0348e7ece3160cfc9cdb020d8d7e78ced467918aed8b5cfc33aaed12ad9dd5ab",
+  "n": 298,
+  "focus": {
+    "http": {
+      "200": 17
+    },
+    "documents": {
+      "complete": 2,
+      "all_empty": 11,
+      "any_wrong": 0
+    },
+    "totals": {
+      "correct": 32,
+      "wrong": 0,
+      "empty": 87
+    },
+    "fields": {
+      "given_names": {
+        "correct": 2,
+        "wrong": 0,
+        "empty": 15
+      },
+      "surname": {
+        "correct": 6,
+        "wrong": 0,
+        "empty": 11
+      },
+      "passport_number": {
+        "correct": 6,
+        "wrong": 0,
+        "empty": 11
+      },
+      "nationality": {
+        "correct": 6,
+        "wrong": 0,
+        "empty": 11
+      },
+      "birth_date": {
+        "correct": 6,
+        "wrong": 0,
+        "empty": 11
+      },
+      "sex": {
+        "correct": 3,
+        "wrong": 0,
+        "empty": 14
+      },
+      "expiry_date": {
+        "correct": 3,
+        "wrong": 0,
+        "empty": 14
+      }
+    },
+    "median_ms": 5300.89,
+    "p95_ms": 14972.88,
+    "n": 17,
+    "mean_ms": 6959.69,
+    "total_ms": 118314.8,
+    "country": {
+      "aze": {
+        "n": 4,
+        "http": {
+          "200": 4
+        },
+        "documents": {
+          "complete": 2,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 22,
+          "wrong": 0,
+          "empty": 6
+        },
+        "median_ms": 14563.07,
+        "p95_ms": 14972.88
+      },
+      "grc": {
+        "n": 5,
+        "http": {
+          "200": 5
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 4,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 6,
+          "wrong": 0,
+          "empty": 29
+        },
+        "median_ms": 4538.49,
+        "p95_ms": 7009.55
+      },
+      "lva": {
+        "n": 4,
+        "http": {
+          "200": 4
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 3,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 4,
+          "wrong": 0,
+          "empty": 24
+        },
+        "median_ms": 5545.22,
+        "p95_ms": 6121.49
+      },
+      "srb": {
+        "n": 4,
+        "http": {
+          "200": 4
+        },
+        "documents": {
+          "complete": 0,
+          "all_empty": 4,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 0,
+          "wrong": 0,
+          "empty": 28
+        },
+        "median_ms": 3359.09,
+        "p95_ms": 4523.1
+      }
+    },
+    "condition": {
+      "glare": {
+        "n": 17,
+        "http": {
+          "200": 17
+        },
+        "documents": {
+          "complete": 2,
+          "all_empty": 11,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 32,
+          "wrong": 0,
+          "empty": 87
+        },
+        "median_ms": 5300.89,
+        "p95_ms": 14972.88
+      }
+    }
+  },
+  "paired": {
+    "fields": {
+      "empty_to_empty": 152,
+      "correct_to_correct": 1890,
+      "empty_to_correct": 32,
+      "wrong_to_wrong": 12
+    },
+    "recovered": {
+      "glare": 2
+    },
+    "previous_mean_ms": 2658.8
+  },
+  "quality": {
+    "readability": {
+      "partial": 6,
+      "unreadable": 11
+    },
+    "glare": {
+      "True": 17
+    },
+    "retake": 17,
+    "raw_mrz_exposed": 0
+  },
+  "/v1/passports/extract": {
+    "http": {
+      "200": 298
+    },
+    "documents": {
+      "complete": 268,
+      "all_empty": 20,
+      "any_wrong": 4
+    },
+    "totals": {
+      "correct": 1922,
+      "wrong": 12,
+      "empty": 152
+    },
+    "fields": {
+      "given_names": {
+        "correct": 272,
+        "wrong": 2,
+        "empty": 24
+      },
+      "surname": {
+        "correct": 272,
+        "wrong": 4,
+        "empty": 22
+      },
+      "passport_number": {
+        "correct": 276,
+        "wrong": 2,
+        "empty": 20
+      },
+      "nationality": {
+        "correct": 278,
+        "wrong": 0,
+        "empty": 20
+      },
+      "birth_date": {
+        "correct": 276,
+        "wrong": 2,
+        "empty": 20
+      },
+      "sex": {
+        "correct": 275,
+        "wrong": 0,
+        "empty": 23
+      },
+      "expiry_date": {
+        "correct": 273,
+        "wrong": 2,
+        "empty": 23
+      }
+    },
+    "median_ms": 3053.58,
+    "p95_ms": 7932.71,
+    "n": 298,
+    "mean_ms": 3727.75,
+    "total_ms": 1110870.44,
+    "country": {
+      "aze": {
+        "n": 74,
+        "http": {
+          "200": 74
+        },
+        "documents": {
+          "complete": 71,
+          "all_empty": 1,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 505,
+          "wrong": 0,
+          "empty": 13
+        },
+        "median_ms": 4384.79,
+        "p95_ms": 14254.03
+      },
+      "grc": {
+        "n": 75,
+        "http": {
+          "200": 75
+        },
+        "documents": {
+          "complete": 67,
+          "all_empty": 4,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 493,
+          "wrong": 1,
+          "empty": 31
+        },
+        "median_ms": 4029.48,
+        "p95_ms": 9158.71
+      },
+      "lva": {
+        "n": 74,
+        "http": {
+          "200": 74
+        },
+        "documents": {
+          "complete": 65,
+          "all_empty": 6,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 463,
+          "wrong": 10,
+          "empty": 45
+        },
+        "median_ms": 2135.75,
+        "p95_ms": 6153.13
+      },
+      "srb": {
+        "n": 75,
+        "http": {
+          "200": 75
+        },
+        "documents": {
+          "complete": 65,
+          "all_empty": 9,
+          "any_wrong": 1
+        },
+        "totals": {
+          "correct": 461,
+          "wrong": 1,
+          "empty": 63
+        },
+        "median_ms": 2236.09,
+        "p95_ms": 5631.12
+      }
+    },
+    "condition": {
+      "perspective": {
+        "n": 60,
+        "http": {
+          "200": 60
+        },
+        "documents": {
+          "complete": 51,
+          "all_empty": 7,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 369,
+          "wrong": 2,
+          "empty": 49
+        },
+        "median_ms": 3709.85,
+        "p95_ms": 9158.71
+      },
+      "text": {
+        "n": 32,
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 32,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 224,
+          "wrong": 0,
+          "empty": 0
+        },
+        "median_ms": 4193.96,
+        "p95_ms": 12222.61
+      },
+      "keyboard": {
+        "n": 32,
+        "http": {
+          "200": 32
+        },
+        "documents": {
+          "complete": 32,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 224,
+          "wrong": 0,
+          "empty": 0
+        },
+        "median_ms": 3080.4,
+        "p95_ms": 4956.28
+      },
+      "outdoors": {
+        "n": 28,
+        "http": {
+          "200": 28
+        },
+        "documents": {
+          "complete": 25,
+          "all_empty": 2,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 181,
+          "wrong": 0,
+          "empty": 15
+        },
+        "median_ms": 3514.29,
+        "p95_ms": 6265.82
+      },
+      "table": {
+        "n": 27,
+        "http": {
+          "200": 27
+        },
+        "documents": {
+          "complete": 27,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 189,
+          "wrong": 0,
+          "empty": 0
+        },
+        "median_ms": 2614.25,
+        "p95_ms": 4630.44
+      },
+      "glare": {
+        "n": 28,
+        "http": {
+          "200": 28
+        },
+        "documents": {
+          "complete": 13,
+          "all_empty": 11,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 109,
+          "wrong": 0,
+          "empty": 87
+        },
+        "median_ms": 3945.38,
+        "p95_ms": 14872.1
+      },
+      "low_light": {
+        "n": 60,
+        "http": {
+          "200": 60
+        },
+        "documents": {
+          "complete": 58,
+          "all_empty": 0,
+          "any_wrong": 2
+        },
+        "totals": {
+          "correct": 410,
+          "wrong": 10,
+          "empty": 0
+        },
+        "median_ms": 1957.56,
+        "p95_ms": 4688.44
+      },
+      "cloth": {
+        "n": 31,
+        "http": {
+          "200": 31
+        },
+        "documents": {
+          "complete": 30,
+          "all_empty": 0,
+          "any_wrong": 0
+        },
+        "totals": {
+          "correct": 216,
+          "wrong": 0,
+          "empty": 1
+        },
+        "median_ms": 2591.68,
+        "p95_ms": 5241.17
+      }
+    }
+  }
+}

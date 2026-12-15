@@ -1,7 +1,7 @@
 # Render Free üzerinde korumalı pasaport demosu
 
 **Durum · 15 Aralık 2026**
-Dağıtım paketi hazırlandı. Render'da bir hizmet oluşturulmadı. [Yerel ölçüm](../results/validation80/fastmrz-release.md) Windows'ta yapıldı. Linux imajı ve ücretsiz sunucudaki bellek, hız ve zaman aşımı davranışı henüz doğrulanmadı.
+Dağıtım paketi hazırlandı. Render'da bir hizmet oluşturulmadı. [Güncel yerel ölçüm](../results/glare/README.md) Windows'ta yapıldı. Linux imajı ve ücretsiz sunucudaki bellek, hız ve zaman aşımı davranışı henüz doğrulanmadı.
 
 ## Yayın öncesi
 

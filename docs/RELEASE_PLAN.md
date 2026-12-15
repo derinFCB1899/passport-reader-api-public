@@ -1,6 +1,10 @@
 # Release decision · 15 December 2026
 
-**Keep real documents out of this demo.** The [Render Free package](RENDER.md) runs FastMRZ with automatic localization. See the [full-page evaluation](../results/validation80/fastmrz-release.md) for the latest local HTTP measurements. The earlier review below documents the Tesseract baseline and the research results with annotated crops.
+The [frozen MIDV-500 evaluation](../results/external500/README.md) on 10 new passports reached 76.25% field accuracy across 80 primary captures and 64.86% across all 100 captures. The external test did not meet the 90% goal. Retain the specimen-only demo scope.
+
+The [perspective follow-up](../results/geometry/README.md) reached 90.60% field accuracy on a replay. [Partial reads under glare](../results/glare/README.md) raised this to 92.14%, with 268 of 298 documents fully correct. The previously held-out images now form part of the development data. The release decision remains unchanged.
+
+**Keep real documents out of this demo.** The [Render Free package](RENDER.md) runs FastMRZ with automatic localization. The [held-out test](../results/holdout298/README.md) followed [validation](../results/validation80/fastmrz-retry.md). Field accuracy on the 298 test documents was 85.23%, below the proposed 90% threshold. Use a new independent split for future releases.
 
 ## What changed
 
@@ -45,7 +49,7 @@ The [revised stack diagnostic](../results/validation80/fullpage-grid.json) has t
 ## Spec
 
 1. **Acceptance evidence.** The research parser can retain individual fields when a composite check fails. Six values across three FastMRZ photographs were retained this way. The combined policy can also accept names from one reader. Keep both experimental rules outside the service. Require the [evidence policy](RELIABILITY.md) for the extended endpoint.
-2. **End-to-end comparison.** The FastMRZ candidate now includes automatic localization. A common blind comparison of the finalists remains open. The 298 final identities have not been used for inference.
+2. **End-to-end comparison.** FastMRZ with automatic localization was evaluated on the 298 test identities. A common blind comparison of the finalists remains open.
 3. **Environment records.** Added [validation dependencies](../requirements-validation.txt) and runtime metadata for future runs. Validated dependency resolution for Python 3.11. The older records cannot supply missing runtime details retroactively.
 4. **Report consistency.** The validation PDF generator now reads agreement, review and glare counts from CSVs. The new generator rendered two pages in memory. The original published PDF remains a historical artifact.
 
@@ -60,7 +64,7 @@ The following are proposed acceptance criteria for the team to ratify before fin
 | 1 · ML | On the 20 pilot identities compare automatic page detection plus rectification with direct MRZ localization. Use image pixels only. Reject ambiguous regions. | Score two-row localization against annotations after inference. Record failures by lighting, glare, angle and country. Preserve the old baseline. |
 | 2 · ML and API | Feed the same detected regions separately to FastMRZ and Medium. Apply identical TD3 checks and visual vetoes. Compare the combined configuration only if justified. | On the 80 validation photos, report coverage, accepted precision, complete documents and errors separately. Require zero incorrect number/date accepts, no filled obscured fields and no accepted negative controls. Proposed minimum of 90% correct fields over all 560 including rejected uploads. |
 | 3 · API and operations | Diagnose 503s using aggregate reason codes for process failure and timeout. Decide whether clients must downsize files above 8 MiB. Test sustained uploads, timeouts, cancellation, oversized requests and malformed bodies. | Repeat on target hardware. Require no unexplained 5xx within the agreed load, a documented latency budget and bounded memory. Treat overload 503s separately. Confirm the edge enforces TLS, authentication, limits and no request body retention. |
-| 4 · Evaluation lead | Freeze code, model hashes, input policy, thresholds, supported fields, scoring and hardware. Run both finalists once on the same 298 untouched identities. | Signed results including false accepts, abstentions, uncertainty, per-country outcomes, latency and memory. Do not tune on this split. If it fails, reserve a new blind set for the next release. |
+| 4 · Evaluation lead | Freeze code, model hashes, input policy, thresholds, supported fields, scoring and hardware. Compare both finalists on a fresh test set. | Signed results including false accepts, abstentions, uncertainty, per-country outcomes, latency and memory. Do not tune on the test split. |
 | 5 · Service owner | Review data handling, licensing and access with the responsible team. Use a private gateway and a named deployment target. Rehearse rollback on specimens. | Human approval of the target and release. Enable a limited rollout with manual review and an immediate stop control. |
 
 Stop intake on suspected data retention, unauthorized access, unexpected critical false acceptance or sustained failures. Remove the candidate from routing, rotate exposed credentials and restore only an approved build. If none exists, keep the service closed and route to manual entry. Recheck readiness, negative controls and the conflict specimen before reopening. Collect counts and durations only. Exclude images, OCR text, secrets, filenames and request bodies from logs and traces.

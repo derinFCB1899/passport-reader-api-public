@@ -1,0 +1,48 @@
+{
+  "grc_passport/12": {
+    "grc_passport/12": {
+      "edits": 0
+    }
+  },
+  "lva_passport/70": {
+    "lva_passport/70": {
+      "edits": 39,
+      "correlation": {
+        "number": 0.432,
+        "surname": 0.29,
+        "name": 0.445
+      }
+    },
+    "lva_passport/72": {
+      "edits": 0,
+      "correlation": {
+        "number": 0.835,
+        "surname": 0.812,
+        "name": 0.781
+      }
+    }
+  },
+  "lva_passport/72": {
+    "lva_passport/70": {
+      "edits": 0,
+      "correlation": {
+        "number": 0.872,
+        "surname": 0.838,
+        "name": 0.746
+      }
+    },
+    "lva_passport/72": {
+      "edits": 39,
+      "correlation": {
+        "number": 0.401,
+        "surname": 0.292,
+        "name": 0.442
+      }
+    }
+  },
+  "srb_passport/14": {
+    "srb_passport/14": {
+      "edits": 0
+    }
+  }
+}
