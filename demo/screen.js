@@ -1,9 +1,10 @@
 "use strict";
 const byId = id => document.getElementById(id);
 const options = document.body.dataset;
-const protectedMode = options.auth === "yes";
+
 const maxSize = Number(options.bytes);
 const maxPixels = Number(options.pixels);
+const maxJpegSize = Math.max(maxSize, 32 * 1048576);
 const examples = document.querySelectorAll("[data-example]");
 const fields = {
   given_names: "Ad", surname: "Soyad", passport_number: "Pasaport numarası",
@@ -59,7 +60,7 @@ viewport.onlostpointercapture = () => {
   viewport.classList.remove("grabbing");
 };
 
-byId("limit").textContent = "JPG, PNG · En fazla " + maxSize / 1048576 + " MB";
+byId("limit").textContent = `JPEG ${maxJpegSize / 1048576} MB · PNG ${maxSize / 1048576} MB`;
 function notice(message = "") {
   byId("error").textContent = message;
   byId("error").hidden = !message;
@@ -67,7 +68,7 @@ function notice(message = "") {
 function lock(state) {
   busy = state;
   byId("run").disabled = state || !photo;
-  for (const control of [...examples, byId("file"), byId("empty"), byId("token"), byId("reset")]) {
+  for (const control of [...examples, byId("file"), byId("empty"), byId("reset")]) {
     control.disabled = state;
   }
 }
@@ -86,7 +87,6 @@ function render(data, summary = "", detail = "") {
   clearTimeout(copied);
   const done = Boolean(data);
   byId("report").hidden = byId("copyBtn").hidden = document.querySelector(".tabs").hidden = !done;
-  document.querySelector(".auth").hidden = done;
   byId("workspace").classList.toggle("complete", done);
   byId("run").className = done ? "secondary" : "primary";
   byId("run").querySelector("span").textContent = done ? "Tekrar oku" : "Oku";
@@ -140,6 +140,27 @@ function reset() {
   render(null);
 }
 
+// Some file pickers supply image/jpg, application/octet-stream or no MIME.
+async function imageType(file) {
+  const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  if ([137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) return "image/png";
+  return null;
+}
+
+async function smallerJpeg(image) {
+  const width = image.naturalWidth, height = image.naturalHeight;
+  const scale = Math.min(1, 3000 / Math.max(width, height),
+    Math.sqrt(Math.min(maxPixels, 6000000) / (width * height)));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  const context = canvas.getContext("2d");
+  context.imageSmoothingQuality = "high";
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.93));
+}
+
 async function select(files, example = null) {
   if (busy) return;
   lock(true);
@@ -153,31 +174,38 @@ async function select(files, example = null) {
       if (files.length !== 1) return notice("Tek bir fotoğraf seçin.");
       file = files[0];
     }
-    if (!["image/png", "image/jpeg"].includes(file.type)) {
-      return notice("JPG veya PNG seçin.");
+    const type = await imageType(file);
+    if (!type) return notice("Dosya JPEG veya PNG biçiminde olmalı.");
+    if (file.size > (type === "image/jpeg" ? maxJpegSize : maxSize)) {
+      return notice("Dosya çok büyük. Daha küçük bir fotoğraf seçin.");
     }
-    if (file.size > maxSize) return notice("Dosya boyutu sınırı aşıldı. Daha küçük bir fotoğraf seçin.");
-    const url = URL.createObjectURL(file);
+    let upload = file.slice(0, file.size, type);
+    const url = URL.createObjectURL(upload);
     const image = new Image();
-    image.src = url;
+    let resized = false;
     try {
+      image.src = url;
       await image.decode();
-    } catch (error) {
+      const pixels = image.naturalWidth * image.naturalHeight;
+      if (type === "image/jpeg" && (pixels > maxPixels || file.size > maxSize)) {
+        upload = await smallerJpeg(image);
+        resized = true;
+        if (!upload || upload.size > maxSize) return notice("Daha küçük bir JPEG seçin.");
+      } else if (pixels > maxPixels) {
+        return notice("Görsel " + maxPixels / 1000000 + " megapiksel sınırını aşıyor.");
+      }
+    } finally {
       URL.revokeObjectURL(url);
-      throw error;
-    }
-    if (image.naturalWidth * image.naturalHeight > maxPixels) {
-      URL.revokeObjectURL(url);
-      return notice("Görsel " + maxPixels / 1000000 + " megapiksel sınırını aşıyor.");
     }
     reset();
-    photo = file;
-    previewUrl = url;
-    preview.src = url;
+    photo = upload;
+    previewUrl = URL.createObjectURL(photo);
+    preview.src = previewUrl;
     await preview.decode();
     workspace(true);
     fit(true);
     byId("filename").textContent = example ? example.textContent.trim() : file.name;
+    if (resized) byId("filename").textContent += " (küçültüldü)";
     window.scrollTo(0, 0);
   } catch {
     if (byId("workspace").hidden) reset();
@@ -185,12 +213,13 @@ async function select(files, example = null) {
   } finally {
     lock(false);
   }
-  if (example && !protectedMode) return run();
-  byId(protectedMode ? "token" : "run").focus({preventScroll: true});
+  if (example) return run();
+  byId("run").focus({preventScroll: true});
 }
 
 const errors = {
-  401: "Erişim anahtarı geçersiz. Anahtarı kontrol edin.",
+  403: "Demoyu kendi sayfasında açın.",
+  408: "Yükleme zaman aşımına uğradı. Tekrar deneyin.",
   413: "Fotoğraf sunucu sınırını aşıyor. Daha küçük bir dosya deneyin.",
   415: "Dosya biçimi desteklenmiyor. JPG veya PNG seçin.",
   422: "Görüntü çözülemedi. Tek kareli bir fotoğraf seçin.",
@@ -200,11 +229,6 @@ const errors = {
 async function run() {
   if (busy) return;
   if (!photo) return notice("Fotoğraf seçin.");
-  const key = byId("token").value.trim();
-  if (protectedMode && !key) {
-    byId("token").focus();
-    return notice("Fotoğrafı göndermek için demo erişim anahtarını girin.");
-  }
   lock(true);
   notice();
   render(null);
@@ -219,14 +243,12 @@ async function run() {
   const controller = new AbortController();
   const deadline = setTimeout(() => controller.abort(), 180000);
   try {
-    const headers = {"Content-Type": photo.type};
-    if (protectedMode) headers.Authorization = "Bearer " + key;
-    const response = await fetch("/v1/passports/extract?date_format=tr", {
+    const headers = {"Content-Type": photo.type, "X-Passport-Demo": "1"};
+    const response = await fetch("/demo/read", {
       method: "POST", body: photo, headers, signal: controller.signal, redirect: "error", cache: "no-store"
     });
     if (!response.ok) {
       notice(errors[response.status] || "İstek tamamlanamadı. Biraz sonra tekrar deneyin.");
-      if (response.status === 401) byId("token").value = "";
       return;
     }
     const data = await response.json();
@@ -246,10 +268,7 @@ async function run() {
     clearTimeout(deadline);
     lock(false);
     byId("workspace").removeAttribute("aria-busy");
-    if (!result) {
-      render(null);
-      if (protectedMode && !byId("token").value) byId("token").focus();
-    }
+    if (!result) render(null);
   }
 }
 
@@ -274,14 +293,12 @@ byId("drop").ondrop = event => {
 };
 byId("reset").onclick = () => {
   reset();
-  byId("token").value = "";
   byId("empty").focus({preventScroll:true});
   window.scrollTo(0, 0);
 };
 byId("fieldsBtn").onclick = () => showJSON(false);
 byId("jsonBtn").onclick = () => showJSON(true);
 byId("run").onclick = run;
-byId("token").onkeydown = event => { if (event.key === "Enter") run(); };
 byId("copyBtn").onclick = async () => {
   if (!result) return;
   try {
@@ -295,5 +312,5 @@ byId("copyBtn").onclick = async () => {
     notice("Kopyalama izni yok. JSON metnini seçip elle kopyalayabilirsiniz.");
   }
 };
-window.addEventListener("pagehide", () => { byId("token").value = ""; reset(); });
+window.addEventListener("pagehide", reset);
 reset();

@@ -73,7 +73,7 @@ async def authorize(request: Request):
             raise HTTPException(401, "Invalid credentials.", headers={"WWW-Authenticate": "Bearer"})
 
 
-async def reserve(request: Request, _=Depends(authorize)):
+async def reserve_slot(request: Request):
     state = request.app.state
     if settings.production and not state.ready:
         raise HTTPException(503, "OCR is unavailable.")
@@ -113,7 +113,8 @@ async def bounded_chunks(request: Request, limit: int):
 
 
 def mime(value: str | None):
-    return (value or "").partition(";")[0].strip().lower()
+    declared = (value or "").partition(";")[0].strip().lower()
+    return "image/jpeg" if declared in {"image/jpg", "image/pjpeg"} else declared
 
 
 async def uploaded_image(request: Request):
@@ -164,7 +165,7 @@ def run_extraction(data: bytes, media_type: str, model_id: str):
             raise HTTPException(503, "Selected model is unavailable. Check local setup.") from exc
 
 
-@routes.post("/extract", dependencies=[Depends(reserve)], response_model=ExtractionResponse,
+@routes.post("/extract", dependencies=[Depends(authorize), Depends(reserve_slot)], response_model=ExtractionResponse,
           summary="Extract passport fields",
           openapi_extra={"requestBody": {"required": True, "content": {"multipart/form-data": {
               "schema": {"type": "object", "required": ["file"],
@@ -194,17 +195,22 @@ def read_passport(data: bytearray, media_type: str, *, date_format: DateFormat =
             raise HTTPException(503, "OCR is unavailable. Check local setup.") from exc
 
 
-@routes.post("/v1/passports/extract", dependencies=[Depends(reserve)], response_model=Passport,
-          summary="Original raw-image contract",
-          openapi_extra={"requestBody": {"required": True, "content": {
-              mime: {"schema": {"type": "string", "format": "binary"}} for mime in IMAGE_TYPES}}})
-async def extract_passport(request: Request, date_format: DateFormat = "mrz"):
+async def raw_image(request: Request):
     media_type = mime(request.headers.get("content-type"))
     if media_type not in IMAGE_TYPES:
         raise HTTPException(415, "Use image/jpeg or image/png.")
     data = bytearray()
     async for chunk in bounded_chunks(request, MAX_BYTES):
         data.extend(chunk)
+    return data, media_type
+
+
+@routes.post("/v1/passports/extract", dependencies=[Depends(authorize), Depends(reserve_slot)], response_model=Passport,
+          summary="Original raw-image contract",
+          openapi_extra={"requestBody": {"required": True, "content": {
+              mime: {"schema": {"type": "string", "format": "binary"}} for mime in IMAGE_TYPES}}})
+async def extract_passport(request: Request, date_format: DateFormat = "mrz"):
+    data, media_type = await raw_image(request)
     return await run_in_threadpool(read_passport, data, media_type, date_format=date_format)
 
 

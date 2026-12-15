@@ -8,12 +8,11 @@
   <link rel="stylesheet" href="/demo/screen.css">
   <script src="/demo/screen.js" defer></script>
 </head>
-<body data-auth="{{auth}}" data-bytes="{{bytes}}" data-pixels="{{pixels}}">
+<body data-bytes="{{bytes}}" data-pixels="{{pixels}}">
 <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20"/></symbol>
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></symbol>
-  <symbol id="key" viewBox="0 0 24 24"><circle cx="16" cy="8" r="5"/><path d="m12.5 11.5-9 9M5 19l2 2m1-5 2 2"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
@@ -24,7 +23,7 @@
   <symbol id="again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
 </svg>
 <main class="wrap" aria-label="Pasaport Oku">
-  <input id="file" type="file" accept="image/jpeg,image/png" hidden>
+  <input id="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
   <div id="drop">
     <section id="start" aria-label="Belge seçimi">
       <h1>Pasaport Oku</h1>
@@ -118,7 +117,6 @@
         </div>
         <p id="detail" hidden></p>
         <div class="actions">
-          <label class="auth"><svg><use href="#key"/></svg><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Erişim anahtarı" aria-label="Erişim anahtarı"></label>
           <button id="run" class="primary"><svg><use href="#scan"/></svg><span>Oku</span></button>
           <button id="copyBtn" class="primary" hidden><svg><use href="#copy"/></svg><span>JSON kopyala</span></button>
         </div>
