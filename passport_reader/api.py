@@ -195,13 +195,22 @@ def read_passport(data: bytearray, media_type: str, *, date_format: DateFormat =
             raise HTTPException(503, "OCR is unavailable. Check local setup.") from exc
 
 
-async def raw_image(request: Request):
+async def raw_image(request: Request, *, phone_picker=False):
     media_type = mime(request.headers.get("content-type"))
-    if media_type not in IMAGE_TYPES:
+    # Some pickers transcode HEIF to JPEG while retaining the old or a generic MIME.
+    sniff = phone_picker and media_type in {"", "application/octet-stream", "image/heic", "image/heif"}
+    if not sniff and media_type not in IMAGE_TYPES:
         raise HTTPException(415, "Use image/jpeg or image/png.")
     data = bytearray()
     async for chunk in bounded_chunks(request, MAX_BYTES):
         data.extend(chunk)
+    if sniff:
+        if data.startswith(b"\xff\xd8\xff"):
+            media_type = "image/jpeg"
+        elif data.startswith(b"\x89PNG\r\n\x1a\n"):
+            media_type = "image/png"
+        else:
+            raise HTTPException(415, "Use image/jpeg or image/png.")
     return data, media_type
 
 

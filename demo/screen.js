@@ -4,7 +4,7 @@ const options = document.body.dataset;
 
 const maxSize = Number(options.bytes);
 const maxPixels = Number(options.pixels);
-const maxJpegSize = Math.max(maxSize, 32 * 1048576);
+const maxPhotoSize = Math.max(maxSize, 32 * 1048576);
 const examples = document.querySelectorAll("[data-example]");
 const fields = {
   given_names: "Ad", surname: "Soyad", passport_number: "Pasaport numarası",
@@ -60,7 +60,7 @@ viewport.onlostpointercapture = () => {
   viewport.classList.remove("grabbing");
 };
 
-byId("limit").textContent = `JPEG ${maxJpegSize / 1048576} MB · PNG ${maxSize / 1048576} MB`;
+byId("limit").textContent = `JPEG, PNG veya HEIC · En fazla ${maxPhotoSize / 1048576} MB`;
 function notice(message = "") {
   byId("error").textContent = message;
   byId("error").hidden = !message;
@@ -140,11 +140,14 @@ function reset() {
   render(null);
 }
 
-// Some file pickers supply image/jpg, application/octet-stream or no MIME.
-async function imageType(file) {
-  const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+// Inspect the actual bytes, independent of the extension and the picker MIME.
+function imageType(bytes) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
   if ([137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) return "image/png";
+  if (String.fromCharCode(...bytes.subarray(4, 8)) === "ftyp" &&
+      /^(heic|heix|hevc|hevx|mif1|msf1)$/.test(String.fromCharCode(...bytes.subarray(8, 12)))) {
+    return "image/heic";
+  }
   return null;
 }
 
@@ -153,17 +156,24 @@ async function smallerJpeg(image) {
   const scale = Math.min(1, 3000 / Math.max(width, height),
     Math.sqrt(Math.min(maxPixels, 6000000) / (width * height)));
   const canvas = document.createElement("canvas");
-  canvas.width = Math.floor(width * scale);
-  canvas.height = Math.floor(height * scale);
+  canvas.width = Math.max(1, Math.floor(width * scale));
+  canvas.height = Math.max(1, Math.floor(height * scale));
   const context = canvas.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
   context.imageSmoothingQuality = "high";
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
-  return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.93));
+  try {
+    return await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.94));
+  } finally {
+    canvas.width = canvas.height = 1;
+  }
 }
 
 async function select(files, example = null) {
   if (busy) return;
   lock(true);
+  let type;
   try {
     let file;
     if (example) {
@@ -174,12 +184,14 @@ async function select(files, example = null) {
       if (files.length !== 1) return notice("Tek bir fotoğraf seçin.");
       file = files[0];
     }
-    const type = await imageType(file);
-    if (!type) return notice("Dosya JPEG veya PNG biçiminde olmalı.");
-    if (file.size > (type === "image/jpeg" ? maxJpegSize : maxSize)) {
+    if (file.size > maxPhotoSize) {
       return notice("Dosya çok büyük. Daha küçük bir fotoğraf seçin.");
     }
-    let upload = file.slice(0, file.size, type);
+    // Materialize once, before the OS can discard the temporary picker file.
+    const fileBytes = new Uint8Array(await file.arrayBuffer());
+    type = imageType(fileBytes);
+    if (!type) return notice("JPEG, PNG veya HEIC biçiminde bir fotoğraf seçin.");
+    let upload = new Blob([fileBytes], {type});
     const url = URL.createObjectURL(upload);
     const image = new Image();
     let resized = false;
@@ -187,14 +199,13 @@ async function select(files, example = null) {
       image.src = url;
       await image.decode();
       const pixels = image.naturalWidth * image.naturalHeight;
-      if (type === "image/jpeg" && (pixels > maxPixels || file.size > maxSize)) {
+      if (type === "image/heic" || pixels > maxPixels || upload.size > maxSize) {
         upload = await smallerJpeg(image);
         resized = true;
         if (!upload || upload.size > maxSize) return notice("Daha küçük bir JPEG seçin.");
-      } else if (pixels > maxPixels) {
-        return notice("Görsel " + maxPixels / 1000000 + " megapiksel sınırını aşıyor.");
       }
     } finally {
+      image.removeAttribute("src");
       URL.revokeObjectURL(url);
     }
     reset();
@@ -205,12 +216,14 @@ async function select(files, example = null) {
     workspace(true);
     fit(true);
     byId("filename").textContent = example ? example.textContent.trim() : file.name;
-    if (resized) byId("filename").textContent += " (küçültüldü)";
+    if (resized) byId("filename").textContent += " (JPEG’e dönüştürüldü)";
     window.scrollTo(0, 0);
   } catch {
     if (byId("workspace").hidden) reset();
+    if (type === "image/heic") return notice("Bu tarayıcı HEIC fotoğrafı açamadı. Safari’de açın veya JPEG olarak paylaşın.");
     return notice("Fotoğraf açılamadı. Başka bir dosya deneyin.");
   } finally {
+    if (!example) byId("file").value = "";
     lock(false);
   }
   if (example) return run();
@@ -221,7 +234,7 @@ const errors = {
   403: "Demoyu kendi sayfasında açın.",
   408: "Yükleme zaman aşımına uğradı. Tekrar deneyin.",
   413: "Fotoğraf sunucu sınırını aşıyor. Daha küçük bir dosya deneyin.",
-  415: "Dosya biçimi desteklenmiyor. JPG veya PNG seçin.",
+  415: "Fotoğraf dönüştürülemedi. JPEG olarak kaydedip tekrar seçin.",
   422: "Görüntü çözülemedi. Tek kareli bir fotoğraf seçin.",
   429: "Çok fazla istek gönderildi. Biraz bekleyin.",
   503: "Okuyucu şu an meşgul veya hazır değil. Biraz sonra tekrar deneyin.",
@@ -243,10 +256,20 @@ async function run() {
   const controller = new AbortController();
   const deadline = setTimeout(() => controller.abort(), 180000);
   try {
-    const headers = {"Content-Type": photo.type, "X-Passport-Demo": "1"};
-    const response = await fetch("/demo/read", {
-      method: "POST", body: photo, headers, signal: controller.signal, redirect: "error", cache: "no-store"
-    });
+    async function send(blob) {
+      const body = new Uint8Array(await blob.arrayBuffer());
+      const mime = imageType(body);
+      if (mime !== "image/jpeg" && mime !== "image/png") throw new Error("Invalid upload");
+      const headers = {"Content-Type": mime, "X-Passport-Demo": "1"};
+      return fetch("/demo/read", {
+        method: "POST", body, headers, signal: controller.signal, redirect: "error", cache: "no-store"
+      });
+    }
+    let response = await send(photo);
+    if (response.status === 415) {
+      const converted = await smallerJpeg(preview);
+      if (converted && converted.size <= maxSize) response = await send(converted);
+    }
     if (!response.ok) {
       notice(errors[response.status] || "İstek tamamlanamadı. Biraz sonra tekrar deneyin.");
       return;
@@ -276,7 +299,6 @@ byId("empty").onclick = () => byId("file").click();
 for (const example of examples) example.onclick = () => select([], example);
 byId("file").onchange = event => {
   if (event.target.files.length) select([...event.target.files]);
-  event.target.value = "";
 };
 for (const name of ["dragover", "drop"]) window.addEventListener(name, e => e.preventDefault());
 byId("drop").ondragover = event => {

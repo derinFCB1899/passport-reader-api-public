@@ -56,3 +56,7 @@ The project owner proposed testing glare detection, enhancement and readability 
 ## External test with new specimens
 
 The project owner requested an independent check against 90% accuracy. Codex researched public datasets, selected MIDV-500, checked reference overlap, fixed the [protocol](../results/external500/protocol.md) before scoring, implemented the measurement and tests, ran the local API and wrote the [report](../results/external500/README.md). The reader stayed unchanged. Reference strings came from publisher annotations. The camera-pair breakdown was exploratory and took place after scoring.
+
+## Phone upload fix
+
+The user reported HTTP 415 on iOS. Codex reproduced the rejection locally with JPEG bytes and missing, generic or stale HEIF media types, implemented byte-based uploads and a restricted fallback on the demo endpoint, and added regression tests. The embedded browser returned seven fields on a large local JPEG specimen. This test does not establish which header the original device sent or verify native HEIC decoding on physical iOS hardware.

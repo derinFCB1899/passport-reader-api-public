@@ -65,7 +65,7 @@ async def demo_read(request: Request):
     reads.append(now)
     try:
         async with timeout(30):
-            data, media_type = await raw_image(request)
+            data, media_type = await raw_image(request, phone_picker=True)
     except TimeoutError as exc:
         raise HTTPException(408, "Upload timed out.") from exc
     return await run_in_threadpool(read_passport, data, media_type, date_format="tr")

@@ -11,6 +11,25 @@ from passport_reader.config import Settings
 
 
 class DemoTests(TestCase):
+    def test_phone_picker_generic_or_stale_heic_header_with_real_jpeg(self):
+        buf = BytesIO()
+        Image.new("RGB", (320, 200), "white").save(buf, "JPEG")
+        data = buf.getvalue()
+        with patch.object(api, "warm_ocr"), patch.object(demo.app.state, "demo_reads", demo.deque()), \
+                patch.object(api, "extract", return_value=dict.fromkeys(api.Passport.model_fields)), \
+                TestClient(demo.app) as client:
+            for mime in ("", "application/octet-stream", "image/heic", "image/heif"):
+                headers = {"X-Passport-Demo": "1"}
+                if mime:
+                    headers["Content-Type"] = mime
+                with self.subTest(mime=mime):
+                    response = client.post("/demo/read", headers=headers, content=data)
+                    self.assertEqual(response.status_code, 200)
+                    invalid = client.post("/demo/read", headers=headers, content=b"not a photo")
+                    self.assertEqual(invalid.status_code, 415)
+                    self.assertEqual(client.post("/v1/passports/extract", headers=headers,
+                                                 content=data).status_code, 415)
+
     def test_public_demo_does_not_expose_keys_or_unlock_private_routes(self):
         key = "test-only-" + "x" * 33
         with patch.dict("os.environ", {"PASSPORT_API_KEY": key, "PASSPORT_ENV": "production"}, clear=True):
