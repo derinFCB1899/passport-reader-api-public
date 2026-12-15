@@ -8,5 +8,13 @@ passport_reader/*
 !scripts/
 scripts/*
 !scripts/serve.py
+!demo/__init__.py
+!demo/index.html
+!demo/screen.css
+!demo/screen.js
+!demo/passport.svg
+!evaluation/holdout/samples/fin.png
+!evaluation/samples/kaya-names-hidden.png
+!datasets/samples/test-b-conflict.png
 **/__pycache__
 **/*.pyc

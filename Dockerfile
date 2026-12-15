@@ -15,8 +15,12 @@ COPY requirements.txt requirements-fastmrz.txt ./
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements-fastmrz.txt \
     && python -m pip check
 COPY passport_reader/*.py ./passport_reader/
+COPY demo/ ./demo/
+COPY evaluation/holdout/samples/fin.png ./evaluation/holdout/samples/
+COPY evaluation/samples/kaya-names-hidden.png ./evaluation/samples/
+COPY datasets/samples/test-b-conflict.png ./datasets/samples/
 COPY scripts/serve.py ./scripts/serve.py
 USER reader
-RUN python -c "import os, secrets; os.environ['PASSPORT_API_KEY'] = secrets.token_urlsafe(40); from scripts.serve import app; from passport_reader.api import warm_ocr; warm_ocr()"
+RUN python -c "import os, secrets; os.environ['PASSPORT_API_KEY'] = secrets.token_urlsafe(40); from demo import ASSETS, index; assert index().body and all(p.is_file() for p in ASSETS.values()); from passport_reader.api import warm_ocr; warm_ocr()"
 EXPOSE 10000
 CMD ["python", "-m", "scripts.serve", "--container"]

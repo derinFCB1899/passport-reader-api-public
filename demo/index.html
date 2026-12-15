@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasaport OCR · Belge okuma</title>
+  <link rel="icon" href="/demo/passport.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/demo/screen.css">
+  <script src="/demo/screen.js" defer></script>
+</head>
+<body data-auth="{{auth}}" data-bytes="{{bytes}}" data-pixels="{{pixels}}">
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="16" cy="8" r="5"/><path d="m12.5 11.5-9 9M5 19l2 2m1-5 2 2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="wordmark"><span class="logo"><svg><use href="#globe"/></svg></span>Pasaport <b>OCR</b></div>
+    <span id="health" role="status">Servis kontrol ediliyor</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Pasaporttan <em>JSON’a</em></h1>
+    <p>Örnek bir pasaport fotoğrafı yükleyin, okunan yedi alanı inceleyin.</p>
+  </section>
+  <div class="columns">
+    <section class="panel input">
+      <div class="section-head"><h2><span>01</span> Belge fotoğrafı</h2>
+        <button id="reset" class="text" hidden><svg><use href="#x"/></svg>Temizle</button>
+      </div>
+      <div class="controls">
+        <input id="file" type="file" accept="image/jpeg,image/png" hidden>
+        <button id="drop" aria-label="JPEG veya PNG fotoğraf seç">
+          <span id="empty">
+            <img src="/demo/passport.svg" width="168" height="112" alt="">
+            <strong>Fotoğrafı buraya bırakın</strong>
+            <span id="limit">JPG veya PNG</span>
+            <span class="choose"><svg><use href="#up"/></svg>Dosya seç</span>
+          </span>
+          <img id="preview" alt="Seçilen belge önizlemesi" hidden>
+        </button>
+        <div id="fileinfo" hidden><span id="filename"></span><span id="size"></span></div>
+        <div class="examples">
+          <span>Örnekler</span>
+          <button data-example="clean">Temiz</button>
+          <button data-example="masked">Adlar kapalı</button>
+          <button data-example="conflict">Çelişkili</button>
+        </div>
+        <label class="auth"><svg><use href="#key"/></svg><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Demo erişim anahtarı" aria-label="Demo erişim anahtarı"></label>
+        <button id="run"><svg><use href="#scan"/></svg><span>Pasaportu oku</span></button>
+        <p id="error" role="alert" hidden></p>
+      </div>
+    </section>
+    <section class="panel output">
+      <div class="section-head"><h2><span>02</span> Sonuç</h2>
+        <div class="toggle" aria-label="Sonuç görünümü" role="group">
+          <button id="fieldsBtn" aria-pressed="true">Alanlar</button>
+          <button id="jsonBtn" aria-pressed="false">JSON</button>
+        </div>
+      </div>
+      <div class="body">
+        <dl id="fields"></dl>
+        <pre id="json" tabindex="0" hidden></pre>
+        <div class="bottom">
+          <p id="summary" role="status">Henüz okuma yapılmadı.</p>
+          <button id="copyBtn" class="text" disabled><svg><use href="#copy"/></svg><span>JSON kopyala</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><svg><use href="#shield"/></svg><span>Yalnızca örnek belgeler kullanın. Gerçek pasaport yüklemeyin.</span></footer>
+</main>
+</body>
+</html>

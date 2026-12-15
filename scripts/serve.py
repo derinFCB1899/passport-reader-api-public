@@ -4,7 +4,8 @@ import os
 
 import uvicorn
 
-from passport_reader.api import app, settings
+from demo import app
+from passport_reader.api import settings
 
 
 def main():
