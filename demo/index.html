@@ -3,78 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pasaport OCR · Belge okuma</title>
+  <title>Pasaport Oku</title>
   <link rel="icon" href="/demo/passport.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/demo/screen.css">
   <script src="/demo/screen.js" defer></script>
 </head>
 <body data-auth="{{auth}}" data-bytes="{{bytes}}" data-pixels="{{pixels}}">
 <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></symbol>
   <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20"/></symbol>
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></symbol>
   <symbol id="key" viewBox="0 0 24 24"><circle cx="16" cy="8" r="5"/><path d="m12.5 11.5-9 9M5 19l2 2m1-5 2 2"/></symbol>
-  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><rect x="7" y="8" width="10" height="8" rx=".5"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 4-5 5 6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M9 4Q6 4 6 7v2q0 3-3 3 3 0 3 3v2q0 3 3 3M15 4q3 0 3 3v2q0 3 3 3-3 0-3 3v2q0 3-3 3"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
 </svg>
-<header>
-  <div class="wrap bar">
-    <div class="wordmark"><span class="logo"><svg><use href="#globe"/></svg></span>Pasaport <b>OCR</b></div>
-    <span id="health" role="status">Servis kontrol ediliyor</span>
-  </div>
-</header>
-<main class="wrap">
-  <section class="intro">
-    <h1>Pasaporttan <em>JSON’a</em></h1>
-    <p>Örnek bir pasaport fotoğrafı yükleyin, okunan yedi alanı inceleyin.</p>
-  </section>
-  <div class="columns">
-    <section class="panel input">
-      <div class="section-head"><h2><span>01</span> Belge fotoğrafı</h2>
-        <button id="reset" class="text" hidden><svg><use href="#x"/></svg>Temizle</button>
-      </div>
-      <div class="controls">
-        <input id="file" type="file" accept="image/jpeg,image/png" hidden>
-        <button id="drop" aria-label="JPEG veya PNG fotoğraf seç">
-          <span id="empty">
-            <img src="/demo/passport.svg" width="168" height="112" alt="">
-            <strong>Fotoğrafı buraya bırakın</strong>
-            <span id="limit">JPG veya PNG</span>
-            <span class="choose"><svg><use href="#up"/></svg>Dosya seç</span>
-          </span>
-          <img id="preview" alt="Seçilen belge önizlemesi" hidden>
-        </button>
-        <div id="fileinfo" hidden><span id="filename"></span><span id="size"></span></div>
-        <div class="examples">
-          <span>Örnekler</span>
-          <button data-example="clean">Temiz</button>
-          <button data-example="masked">Adlar kapalı</button>
-          <button data-example="conflict">Çelişkili</button>
-        </div>
-        <label class="auth"><svg><use href="#key"/></svg><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Demo erişim anahtarı" aria-label="Demo erişim anahtarı"></label>
-        <button id="run"><svg><use href="#scan"/></svg><span>Pasaportu oku</span></button>
-        <p id="error" role="alert" hidden></p>
+<main class="wrap" aria-label="Pasaport Oku">
+  <input id="file" type="file" accept="image/jpeg,image/png" hidden>
+  <div id="drop">
+    <section id="start" aria-label="Belge seçimi">
+      <h1>Pasaport Oku</h1>
+      <button id="empty" aria-labelledby="pick" aria-describedby="limit">
+        <svg class="art" viewBox="0 0 360 196" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#284f9f"/><stop offset="1" stop-color="#102754"/>
+            </linearGradient>
+            <linearGradient id="foil" x2="1" y2=".45">
+              <stop stop-color="#e5b660"/><stop offset=".42" stop-color="#fff1b9"/><stop offset="1" stop-color="#f4c676"/>
+            </linearGradient>
+            <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+              <path d="M0 4 4 0" stroke="#fff" stroke-opacity=".065" stroke-width=".85"/>
+            </pattern>
+            <pattern id="bars" width="12" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 0v14m3 0V0m4 0v14m2 0V0" stroke="#425479" stroke-width="1.5"/>
+            </pattern>
+            <filter id="shade" x="-40%" y="-40%" width="185%" height="200%">
+              <feDropShadow dx="1" dy="6" stdDeviation="5" flood-color="#12315f" flood-opacity=".22"/>
+            </filter>
+          </defs>
+          <path d="M9 105q38-50 74-27c36 23-15 46-16 14s38-59 78-38M227 93c49-7 71-26 85-56" stroke="#88acee" stroke-dasharray="4 5" stroke-linecap="round" stroke-width="1.7"/>
+          <path transform="translate(316 25) rotate(31)" d="M-2-9Q0-18 2-9L3-2 15 5v3L3 5l-1 8 4 3v2l-6-1-6 1v-2l4-3-1-8-12 3V5l12-7Z" fill="#5484e9"/>
+          <g transform="translate(270 132) rotate(16)" stroke="#97b3ec" stroke-width="1.5">
+            <circle r="40"/><circle r="36" stroke-dasharray="1 3"/><circle r="29"/>
+            <path d="M-31-10H31m-62 20H31M-27-4h54m-54 4h54m-54 4h54M-8-19h16m-16 38h16"/>
+          </g>
+          <g transform="rotate(14 202 99)" filter="url(#shade)">
+            <rect x="166" y="25" width="83" height="139" rx="7" fill="white" stroke="#cedeef"/>
+            <path d="M166 48V32q0-7 7-7h69q7 0 7 7v16Z" fill="#3a85eb"/>
+            <path d="M177 37h29" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <path d="M177 60h43M177 70h34M177 82h59M177 92h49" stroke="#b6c9e7" stroke-width="4" stroke-linecap="round"/>
+            <path d="M166 110h83" stroke="#acbed5" stroke-dasharray="3 3"/>
+            <rect x="178" y="123" width="60" height="26" fill="url(#bars)"/>
+          </g>
+          <g transform="rotate(-12 156 96)" filter="url(#shade)">
+            <rect x="105" y="25" width="109" height="145" rx="8" fill="#0c2351"/>
+            <rect x="107" y="22" width="104" height="145" rx="7" fill="#fff9e0" stroke="#dccfa4"/>
+            <rect x="101" y="20" width="108" height="145" rx="7" fill="url(#cover)"/>
+            <rect x="101" y="20" width="108" height="145" rx="7" fill="url(#grain)"/>
+            <path d="M108 21v143" stroke="#0a2354" opacity=".6"/><path d="M110 22v141" stroke="white" opacity=".13"/>
+            <text x="158" y="51" fill="url(#foil)" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="1.3" font-family="Georgia,serif">PASAPORT</text>
+            <g stroke="url(#foil)" stroke-width="1.65" transform="translate(157 91)">
+              <circle r="24"/><ellipse rx="11.5" ry="24"/>
+              <path d="M-24 0H24M0-24V24M-20-13Q0-6 20-13M-20 13Q0 6 20 13"/>
+            </g>
+            <rect x="146" y="134" width="22" height="14" rx="2" fill="url(#foil)"/>
+            <path d="M146 141h22" stroke="#213d76" stroke-width="1.6"/><circle cx="157" cy="141" r="4" fill="#f9dc99" stroke="#213d76" stroke-width="1.6"/>
+          </g>
+        </svg>
+        <span id="pick" class="primary"><svg><use href="#up"/></svg>Fotoğraf seç</span>
+        <span id="limit"></span>
+      </button>
+      <div class="examples" role="group" aria-labelledby="examplesTitle">
+        <h2 id="examplesTitle">Örnekler</h2>
+        <button data-example><img src="/demo/clean.png" alt="" draggable="false">Net pasaport</button>
+        <button data-example><img src="/demo/masked.png" alt="" draggable="false">Adlar kapalı</button>
+        <button data-example><img src="/demo/conflict.png" alt="" draggable="false">Çelişkili</button>
       </div>
     </section>
-    <section class="panel output">
-      <div class="section-head"><h2><span>02</span> Sonuç</h2>
-        <div class="toggle" aria-label="Sonuç görünümü" role="group">
-          <button id="fieldsBtn" aria-pressed="true">Alanlar</button>
-          <button id="jsonBtn" aria-pressed="false">JSON</button>
+    <section id="workspace" aria-label="Belge inceleme" hidden>
+      <div class="viewer">
+        <div class="bar">
+          <svg><use href="#image"/></svg><span id="filename"></span>
+          <button id="reset" aria-label="Belgeyi kaldır" title="Belgeyi kaldır"><svg><use href="#x"/></svg></button>
+        </div>
+        <div id="viewport" tabindex="0" aria-label="Fotoğrafı incele">
+          <div id="paper"><img id="preview" alt="Seçilen pasaport" draggable="false"></div>
+        </div>
+        <div class="tools">
+          <div class="zoom" role="group" aria-label="Görüntü boyutu">
+            <button id="less" aria-label="Uzaklaştır" title="Uzaklaştır"><svg><use href="#minus"/></svg></button>
+            <output id="ratio" aria-label="Yakınlaştırma oranı">%100</output>
+            <button id="more" aria-label="Yakınlaştır" title="Yakınlaştır"><svg><use href="#plus"/></svg></button>
+            <button id="fitBtn" aria-label="Görüntüyü sığdır" title="Görüntüyü sığdır"><svg><use href="#fit"/></svg></button>
+          </div>
         </div>
       </div>
-      <div class="body">
-        <dl id="fields"></dl>
-        <pre id="json" tabindex="0" hidden></pre>
-        <div class="bottom">
-          <p id="summary" role="status">Henüz okuma yapılmadı.</p>
-          <button id="copyBtn" class="text" disabled><svg><use href="#copy"/></svg><span>JSON kopyala</span></button>
+      <div class="output">
+        <div class="bar">
+          <span id="summary" role="status"></span>
+          <div class="tabs" role="group" aria-label="Sonuç görünümü" hidden>
+            <button id="fieldsBtn" aria-pressed="true"><svg><use href="#list"/></svg>Alanlar</button>
+            <button id="jsonBtn" aria-pressed="false"><svg><use href="#code"/></svg>JSON</button>
+          </div>
+        </div>
+        <div id="report" hidden>
+          <dl id="fields"></dl>
+          <pre id="json" tabindex="0" hidden></pre>
+        </div>
+        <p id="detail" hidden></p>
+        <div class="actions">
+          <label class="auth"><svg><use href="#key"/></svg><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Erişim anahtarı" aria-label="Erişim anahtarı"></label>
+          <button id="run" class="primary"><svg><use href="#scan"/></svg><span>Oku</span></button>
+          <button id="copyBtn" class="primary" hidden><svg><use href="#copy"/></svg><span>JSON kopyala</span></button>
         </div>
       </div>
     </section>
+    <div class="drag-label"><svg><use href="#up"/></svg>Fotoğrafı buraya bırakın</div>
   </div>
-  <footer><svg><use href="#shield"/></svg><span>Yalnızca örnek belgeler kullanın. Gerçek pasaport yüklemeyin.</span></footer>
+  <p id="error" role="alert" hidden></p>
 </main>
 </body>
 </html>

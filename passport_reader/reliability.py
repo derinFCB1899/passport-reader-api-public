@@ -3,7 +3,7 @@
 from datetime import date, datetime
 import re
 import unicodedata
-from typing import Protocol
+from typing import Literal, Protocol
 
 from PIL import Image
 from pydantic import Field
@@ -35,6 +35,7 @@ class Adapter(Protocol):
 
 
 DATE_FIELDS = ("date_of_birth", "date_of_issue", "date_of_expiry")
+DateFormat = Literal["mrz", "tr"]
 TEXT_FIELDS = ("given_names", "surname", "place_of_birth")
 
 
@@ -134,18 +135,29 @@ def _decision(key, obs, mrz_values, checks):
     return result(None, "unreadable", "insufficient_readable_evidence")
 
 
-def withhold_conflicts(fields: dict[str, str | None], visual, confirmation):
-    """For v1, visual text can veto an MRZ reading but cannot supply missing data."""
+def withhold_conflicts(fields: dict[str, str | None], visual, confirmation, *, date_format: DateFormat = "mrz"):
+    """Require MRZ evidence. Only two matching visual readings can extend the year."""
     aliases = {"birth_date": "date_of_birth", "expiry_date": "date_of_expiry"}
     observed = Observations(visual=visual, visual_confirmed=confirmation)
     result = fields.copy()
+    full_dates = {}
     for field, value in fields.items():
         if value is None:
             continue
         key = aliases.get(field, field)
-        _, evidence = _decision(key, observed, {key: value}, observed.agreed_mrz_checks)
+        confirmed, evidence = _decision(key, observed, {key: value}, observed.agreed_mrz_checks)
         if evidence.state == "conflicting":
             result[field] = None
+        elif date_format == "tr" and field in aliases:
+            if confirmed:
+                full_dates[field] = confirmed
+            year = confirmed[:4] if confirmed else value[:2]
+            result[field] = f"{value[4:6]}.{value[2:4]}.{year}"
+    birth, expiry = full_dates.get("birth_date"), full_dates.get("expiry_date")
+    if birth and expiry and birth > expiry:
+        result["birth_date"] = result["expiry_date"] = None
+    elif birth and birth > date.today().isoformat():
+        result["birth_date"] = None
     return result
 
 

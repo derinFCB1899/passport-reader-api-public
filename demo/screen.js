@@ -4,7 +4,7 @@ const options = document.body.dataset;
 const protectedMode = options.auth === "yes";
 const maxSize = Number(options.bytes);
 const maxPixels = Number(options.pixels);
-const samples = [...document.querySelectorAll("[data-example]")];
+const examples = document.querySelectorAll("[data-example]");
 const fields = {
   given_names: "Ad", surname: "Soyad", passport_number: "Pasaport numarası",
   nationality: "Uyruk", birth_date: "Doğum tarihi", sex: "Cinsiyet",
@@ -15,15 +15,59 @@ let previewUrl = null;
 let result = null;
 let busy = false;
 let copied;
+const viewport = byId("viewport");
+const paper = byId("paper");
+const preview = byId("preview");
+const levels = [0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+let level = 1;
+let move = null;
 
-byId("limit").textContent = "JPG veya PNG · En fazla " + maxSize / 1048576 + " MB";
+function fit(reset = false) {
+  const scale = levels[level];
+  byId("less").disabled = !photo || level === 0;
+  byId("more").disabled = !photo || level === levels.length - 1;
+  byId("fitBtn").disabled = !photo || level === 1;
+  byId("ratio").textContent = "%" + Math.round(scale * 100);
+  if (!photo || !preview.naturalWidth || !viewport.clientWidth) return;
+  const width = viewport.clientWidth;
+  const height = viewport.clientHeight;
+  const centerX = (viewport.scrollLeft + width / 2) / viewport.scrollWidth;
+  const centerY = (viewport.scrollTop + height / 2) / viewport.scrollHeight;
+  const ratio = preview.naturalWidth / preview.naturalHeight;
+  const fitWidth = Math.min(width * .91, width - 40, (height - 40) * ratio);
+  paper.style.width = Math.round(fitWidth * scale) + "px";
+  paper.style.height = Math.round(fitWidth * scale / ratio) + "px";
+  viewport.classList.toggle("zoomed", scale > 1);
+  viewport.scrollTo((reset ? .5 : centerX) * viewport.scrollWidth - width / 2,
+                    (reset ? .5 : centerY) * viewport.scrollHeight - height / 2);
+}
+byId("less").onclick = () => { level--; fit(); };
+byId("more").onclick = () => { level++; fit(); };
+byId("fitBtn").onclick = () => { level = 1; fit(true); };
+new ResizeObserver(() => fit()).observe(viewport);
+viewport.onpointerdown = e => {
+  if (level <= 1 || e.pointerType === "touch" || e.button !== 0) return;
+  viewport.setPointerCapture(e.pointerId);
+  viewport.classList.add("grabbing");
+  move = {x: e.clientX + viewport.scrollLeft, y: e.clientY + viewport.scrollTop};
+};
+viewport.onpointermove = e => {
+  if (move) viewport.scrollTo(move.x - e.clientX, move.y - e.clientY);
+};
+viewport.onlostpointercapture = () => {
+  move = null;
+  viewport.classList.remove("grabbing");
+};
+
+byId("limit").textContent = "JPG, PNG · En fazla " + maxSize / 1048576 + " MB";
 function notice(message = "") {
   byId("error").textContent = message;
   byId("error").hidden = !message;
 }
 function lock(state) {
   busy = state;
-  for (const control of [...samples, byId("file"), byId("drop"), byId("run"), byId("token"), byId("reset")]) {
+  byId("run").disabled = state || !photo;
+  for (const control of [...examples, byId("file"), byId("empty"), byId("token"), byId("reset")]) {
     control.disabled = state;
   }
 }
@@ -33,25 +77,52 @@ function showJSON(show) {
   byId("jsonBtn").setAttribute("aria-pressed", String(show));
   byId("fieldsBtn").setAttribute("aria-pressed", String(!show));
 }
-function render(data, summary) {
+function workspace(active) {
+  byId("start").hidden = active;
+  byId("workspace").hidden = !active;
+}
+function render(data, summary = "", detail = "") {
   result = data;
   clearTimeout(copied);
-  byId("copyBtn").disabled = !data;
+  const done = Boolean(data);
+  byId("report").hidden = byId("copyBtn").hidden = document.querySelector(".tabs").hidden = !done;
+  document.querySelector(".auth").hidden = done;
+  byId("workspace").classList.toggle("complete", done);
+  byId("run").className = done ? "secondary" : "primary";
+  byId("run").querySelector("span").textContent = done ? "Tekrar oku" : "Oku";
+  byId("run").querySelector("use").setAttribute("href", done ? "#again" : "#scan");
   byId("copyBtn").querySelector("span").textContent = "JSON kopyala";
+  byId("detail").hidden = !detail;
+  byId("detail").textContent = detail;
+  showJSON(false);
   byId("fields").replaceChildren();
-  for (const [key, label] of Object.entries(fields)) {
+  for (const [key, label] of Object.entries(done ? fields : {})) {
     const row = document.createElement("div");
     row.className = "row";
     const dt = document.createElement("dt");
     dt.textContent = label;
     const dd = document.createElement("dd");
-    const value = data?.[key];
-    dd.textContent = value ?? (data ? "Okunamadı" : "—");
-    if (value == null) dd.className = data ? "unknown" : "missing";
+    const value = data[key];
+    dd.textContent = value ?? "Kontrol gerekli";
+    if (value === null) dd.className = "unknown";
+    else if (key.endsWith("_date") && value.length === 8) dd.className = "partial";
     row.append(dt, dd);
     byId("fields").append(row);
   }
-  byId("json").textContent = data ? JSON.stringify(data, null, 2) : "{}";
+  const code = byId("json");
+  code.replaceChildren(data ? "{\n" : "{}");
+  if (data) {
+    const entries = Object.entries(data);
+    entries.forEach(([key, value], i) => {
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = JSON.stringify(key);
+      const content = document.createElement("span");
+      content.className = value === null ? "absent" : "value";
+      content.textContent = JSON.stringify(value);
+      code.append("  ", name, ": ", content, i === entries.length - 1 ? "\n}" : ",\n");
+    });
+  }
   byId("summary").textContent = summary;
 }
 function reset() {
@@ -59,23 +130,23 @@ function reset() {
   previewUrl = null;
   photo = null;
   byId("preview").removeAttribute("src");
-  byId("preview").hidden = byId("reset").hidden = byId("fileinfo").hidden = true;
+  workspace(false);
+  byId("run").disabled = true;
+  level = 1;
+  fit();
   byId("filename").textContent = "";
-  byId("empty").hidden = false;
   byId("file").value = "";
-  samples.forEach(button => button.setAttribute("aria-pressed", "false"));
   notice();
-  render(null, "Henüz okuma yapılmadı.");
+  render(null);
 }
 
 async function select(files, example = null) {
   if (busy) return;
-  reset();
   lock(true);
   try {
     let file;
     if (example) {
-      const response = await fetch("/demo/" + example.dataset.example + ".png", {redirect: "error"});
+      const response = await fetch(example.querySelector("img").src, {redirect: "error"});
       if (!response.ok) throw new Error();
       file = await response.blob();
     } else {
@@ -83,30 +154,39 @@ async function select(files, example = null) {
       file = files[0];
     }
     if (!["image/png", "image/jpeg"].includes(file.type)) {
-      return notice("Yalnızca JPG ve PNG fotoğrafları destekleniyor. Videodan net bir kare seçebilirsiniz.");
+      return notice("JPG veya PNG seçin.");
     }
     if (file.size > maxSize) return notice("Dosya boyutu sınırı aşıldı. Daha küçük bir fotoğraf seçin.");
-    const preview = byId("preview");
-    previewUrl = URL.createObjectURL(file);
-    preview.src = previewUrl;
-    await preview.decode();
-    if (preview.naturalWidth * preview.naturalHeight > maxPixels) {
-      reset();
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = url;
+    try {
+      await image.decode();
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+    if (image.naturalWidth * image.naturalHeight > maxPixels) {
+      URL.revokeObjectURL(url);
       return notice("Görsel " + maxPixels / 1000000 + " megapiksel sınırını aşıyor.");
     }
-    photo = file;
-    byId("empty").hidden = true;
-    preview.hidden = byId("reset").hidden = byId("fileinfo").hidden = false;
-    byId("filename").textContent = example ? "Örnek · " + example.textContent : file.name;
-    byId("size").textContent = preview.naturalWidth + " × " + preview.naturalHeight;
-    if (example) example.setAttribute("aria-pressed", "true");
-    byId("summary").textContent = "Fotoğraf hazır.";
-  } catch {
     reset();
-    notice("Fotoğraf açılamadı. Başka bir dosya deneyin.");
+    photo = file;
+    previewUrl = url;
+    preview.src = url;
+    await preview.decode();
+    workspace(true);
+    fit(true);
+    byId("filename").textContent = example ? example.textContent.trim() : file.name;
+    window.scrollTo(0, 0);
+  } catch {
+    if (byId("workspace").hidden) reset();
+    return notice("Fotoğraf açılamadı. Başka bir dosya deneyin.");
   } finally {
     lock(false);
   }
+  if (example && !protectedMode) return run();
+  byId(protectedMode ? "token" : "run").focus({preventScroll: true});
 }
 
 const errors = {
@@ -119,7 +199,7 @@ const errors = {
 };
 async function run() {
   if (busy) return;
-  if (!photo) return notice("Önce bir fotoğraf veya örnek seçin.");
+  if (!photo) return notice("Fotoğraf seçin.");
   const key = byId("token").value.trim();
   if (protectedMode && !key) {
     byId("token").focus();
@@ -127,7 +207,9 @@ async function run() {
   }
   lock(true);
   notice();
-  render(null, "Okuma sürüyor…");
+  render(null);
+  byId("workspace").setAttribute("aria-busy", "true");
+  paper.classList.add("scanning");
   const label = byId("run").querySelector("span");
   const started = performance.now();
   const seconds = () => ((performance.now() - started) / 1000).toFixed(1).replace(".", ",");
@@ -139,48 +221,63 @@ async function run() {
   try {
     const headers = {"Content-Type": photo.type};
     if (protectedMode) headers.Authorization = "Bearer " + key;
-    const response = await fetch("/v1/passports/extract", {
+    const response = await fetch("/v1/passports/extract?date_format=tr", {
       method: "POST", body: photo, headers, signal: controller.signal, redirect: "error", cache: "no-store"
     });
     if (!response.ok) {
       notice(errors[response.status] || "İstek tamamlanamadı. Biraz sonra tekrar deneyin.");
-      byId("summary").textContent = "Yanıt alınamadı.";
       if (response.status === 401) byId("token").value = "";
       return;
     }
     const data = await response.json();
     if (!Object.keys(fields).every(k => data[k] === null || typeof data[k] === "string")) throw new Error();
     const count = Object.keys(fields).filter(k => data[k] !== null).length;
-    let summary = count + "/7 alan okundu · " + seconds() + " sn";
-    summary += count === 0 ? " · Alt iki satırı net ve yansımasız çekin." : " · Tarihler YYMMDD";
-    render(data, summary);
+    const summary = count + "/" + Object.keys(fields).length + " · " + seconds() + " sn";
+    const shortYear = [data.birth_date, data.expiry_date].some(value => value?.length === 8);
+    const detail = !count ? "Alt iki satırı net çekin." : shortYear ? "Yüzyıl doğrulanamadı (GG.AA.YY)." : "";
+    render(data, summary, detail);
+    byId("fieldsBtn").focus({preventScroll: true});
     if (matchMedia("(max-width:850px)").matches) document.querySelector(".output").scrollIntoView({block:"start"});
   } catch {
-    byId("summary").textContent = "Yanıt alınamadı.";
     notice(controller.signal.aborted ? "Zaman aşımı. Tekrar deneyin." : "Servis yanıt vermedi. Bağlantınızı kontrol edin.");
   } finally {
+    paper.classList.remove("scanning");
     clearInterval(clock);
     clearTimeout(deadline);
     lock(false);
-    label.textContent = "Pasaportu oku";
+    byId("workspace").removeAttribute("aria-busy");
+    if (!result) {
+      render(null);
+      if (protectedMode && !byId("token").value) byId("token").focus();
+    }
   }
 }
 
-byId("drop").onclick = () => byId("file").click();
-byId("file").onchange = event => select(event.target.files.length ? [...event.target.files] : []);
+byId("empty").onclick = () => byId("file").click();
+for (const example of examples) example.onclick = () => select([], example);
+byId("file").onchange = event => {
+  if (event.target.files.length) select([...event.target.files]);
+  event.target.value = "";
+};
 for (const name of ["dragover", "drop"]) window.addEventListener(name, e => e.preventDefault());
 byId("drop").ondragover = event => {
   event.preventDefault();
   if (!busy) byId("drop").classList.add("over");
 };
-byId("drop").ondragleave = () => byId("drop").classList.remove("over");
+byId("drop").ondragleave = event => {
+  if (!byId("drop").contains(event.relatedTarget)) byId("drop").classList.remove("over");
+};
 byId("drop").ondrop = event => {
   event.preventDefault();
   byId("drop").classList.remove("over");
   select([...event.dataTransfer.files]);
 };
-samples.forEach(button => { button.onclick = () => select([], button); });
-byId("reset").onclick = () => { reset(); byId("token").value = ""; };
+byId("reset").onclick = () => {
+  reset();
+  byId("token").value = "";
+  byId("empty").focus({preventScroll:true});
+  window.scrollTo(0, 0);
+};
 byId("fieldsBtn").onclick = () => showJSON(false);
 byId("jsonBtn").onclick = () => showJSON(true);
 byId("run").onclick = run;
@@ -198,18 +295,5 @@ byId("copyBtn").onclick = async () => {
     notice("Kopyalama izni yok. JSON metnini seçip elle kopyalayabilirsiniz.");
   }
 };
-async function ready() {
-  const health = byId("health");
-  try {
-    const r = await fetch("/ready", {cache:"no-store", redirect:"error"});
-    if (!r.ok || (await r.json()).status !== "ready") throw new Error();
-    health.textContent = "Servis hazır";
-    health.className = "online";
-  } catch {
-    health.textContent = "Servis hazır değil";
-    health.className = "";
-  }
-}
 window.addEventListener("pagehide", () => { byId("token").value = ""; reset(); });
 reset();
-ready();

@@ -18,7 +18,7 @@ from .config import FAST_ID, OCR_ID, Settings
 from .engine import OcrUnavailable, extract
 from .ocr import visual_views
 from .registry import AdapterRegistry, ModelUnavailable
-from .reliability import withhold_conflicts
+from .reliability import DateFormat, withhold_conflicts
 from .schema import ExtractionResponse
 
 settings = Settings.from_env()
@@ -27,17 +27,18 @@ MAX_BYTES = settings.max_bytes
 MAX_PIXELS = settings.max_pixels
 IMAGE_TYPES = {"image/png": "PNG", "image/jpeg": "JPEG"}
 FORM_OVERHEAD = 65536
+DATE_PATTERN = r"^(?:[0-9]{6}|[0-9]{2}\.[0-9]{2}\.(?:[0-9]{2}|[0-9]{4}))$"
 
 
 class Passport(BaseModel):
-    """Original seven-field contract. Dates retain the six printed digits."""
+    """Dates default to YYMMDD. With date_format=tr use DD.MM.YYYY or DD.MM.YY if the century is unknown."""
     given_names: str | None
     surname: str | None
     passport_number: str | None
     nationality: str | None
-    birth_date: str | None = Field(pattern=r"^[0-9]{6}$")
+    birth_date: str | None = Field(pattern=DATE_PATTERN)
     sex: str | None
-    expiry_date: str | None = Field(pattern=r"^[0-9]{6}$")
+    expiry_date: str | None = Field(pattern=DATE_PATTERN)
 
 
 routes = APIRouter()
@@ -179,16 +180,16 @@ async def extract_upload(request: Request, model: str | None = None):
     return await run_in_threadpool(run_extraction, data, media_type, model_id)
 
 
-def read_passport(data: bytearray, media_type: str):
+def read_passport(data: bytearray, media_type: str, *, date_format: DateFormat = "mrz"):
     with decode_image(data, media_type) as image:
         try:
             if settings.default == FAST_ID:
-                return registry.predict(image, FAST_ID, perf_counter(), seven_fields=True)
+                return registry.predict(image, FAST_ID, perf_counter(), seven_fields=True, date_format=date_format)
             fields = extract(image)
             if not any(fields.values()):
                 return fields
             visual, confirmation = visual_views(image.convert("L"))
-            return withhold_conflicts(fields, visual, confirmation)
+            return withhold_conflicts(fields, visual, confirmation, date_format=date_format)
         except (OcrUnavailable, ModelUnavailable) as exc:
             raise HTTPException(503, "OCR is unavailable. Check local setup.") from exc
 
@@ -197,14 +198,14 @@ def read_passport(data: bytearray, media_type: str):
           summary="Original raw-image contract",
           openapi_extra={"requestBody": {"required": True, "content": {
               mime: {"schema": {"type": "string", "format": "binary"}} for mime in IMAGE_TYPES}}})
-async def extract_passport(request: Request):
+async def extract_passport(request: Request, date_format: DateFormat = "mrz"):
     media_type = mime(request.headers.get("content-type"))
     if media_type not in IMAGE_TYPES:
         raise HTTPException(415, "Use image/jpeg or image/png.")
     data = bytearray()
     async for chunk in bounded_chunks(request, MAX_BYTES):
         data.extend(chunk)
-    return await run_in_threadpool(read_passport, data, media_type)
+    return await run_in_threadpool(read_passport, data, media_type, date_format=date_format)
 
 
 def create_app():

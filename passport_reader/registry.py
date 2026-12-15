@@ -6,7 +6,7 @@ from time import perf_counter
 
 from .config import EXPERIMENTS, FAST_ID, OCR_ID, Settings
 from .ocr import TesseractAdapter
-from .reliability import Adapter, resolve, withhold_conflicts
+from .reliability import Adapter, DateFormat, resolve, withhold_conflicts
 from .engine import FIELDS
 
 
@@ -33,7 +33,7 @@ class AdapterRegistry:
                          "precision": None if base is None else self.settings.precision})
         return rows
 
-    def predict(self, image, key, start, *, seven_fields=False):
+    def predict(self, image, key, start, *, seven_fields=False, date_format: DateFormat = "mrz"):
         if key not in self.settings.enabled:
             raise ValueError("Model is disabled")
         with self._lock:
@@ -56,7 +56,8 @@ class AdapterRegistry:
             if seven_fields:
                 aliases = {"birth_date": "date_of_birth", "expiry_date": "date_of_expiry"}
                 fields = {k: evidence.agreed_mrz_fields.get(aliases.get(k, k)) for k in FIELDS}
-                return withhold_conflicts(fields, evidence.visual, evidence.visual_confirmed)
+                return withhold_conflicts(fields, evidence.visual, evidence.visual_confirmed,
+                                          date_format=date_format)
             return resolve(evidence, self._adapter.info, round(1000 * (perf_counter() - start), 3))
 
     def runtime(self):

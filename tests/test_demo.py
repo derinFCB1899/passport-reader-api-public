@@ -44,5 +44,5 @@ class DemoTests(TestCase):
             reader.return_value = dict.fromkeys(api.Passport.model_fields)
             image = client.get("/demo/masked.png").content
             response = client.post(route, content=image, headers={"Content-Type": "image/png"})
-            reader.assert_called_once_with(image, "image/png")
+            reader.assert_called_once_with(image, "image/png", date_format="mrz")
             self.assertEqual(response.json(), reader.return_value)
