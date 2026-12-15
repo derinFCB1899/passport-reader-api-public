@@ -33,34 +33,50 @@ def common_fields(payload):
     return result
 
 
-def measure(client, route, files, references):
-    fields = {k: Counter(correct=0, wrong=0, empty=0) for k in MRZ_FIELDS}
-    docs = Counter(complete=0, all_empty=0, any_wrong=0)
-    statuses, durations = Counter(), []
-    for i, (key, expected) in enumerate(references.items(), 1):
-        args = (dict(files={"file": ("page.jpg", files[key], "image/jpeg")})
-                if route == "/extract" else
-                dict(content=files[key], headers={"Content-Type": "image/jpeg"}))
-        start = perf_counter()
-        response = client.post(route, **args)
-        durations.append((perf_counter() - start) * 1000)
-        statuses[str(response.status_code)] += 1
-        if response.status_code != 200:
-            continue
+def measure_one(client, route, jpeg, expected):
+    """Keep only status, client-side elapsed time and exact-match outcomes."""
+    args = (dict(files={"file": ("page.jpg", jpeg, "image/jpeg")})
+            if route == "/extract" else
+            dict(content=jpeg, headers={"Content-Type": "image/jpeg"}))
+    start = perf_counter()
+    response = client.post(route, **args)
+    elapsed = (perf_counter() - start) * 1000
+    codes = {}
+    if response.status_code == 200:
         actual = common_fields(response.json()) if route == "/extract" else response.json()
         codes = {k: "empty" if actual[k] is None else "correct" if actual[k] == expected[k]
                  else "wrong" for k in MRZ_FIELDS}
+    return dict(status=response.status_code, elapsed_ms=elapsed, codes=codes)
+
+
+def summarize(rows):
+    fields = {k: Counter(correct=0, wrong=0, empty=0) for k in MRZ_FIELDS}
+    docs = Counter(complete=0, all_empty=0, any_wrong=0)
+    statuses, durations = Counter(), []
+    for row in rows:
+        durations.append(row["elapsed_ms"])
+        statuses[str(row["status"])] += 1
+        if row["status"] != 200:
+            continue
+        codes = row["codes"]
         for k, code in codes.items():
             fields[k][code] += 1
         docs["complete"] += set(codes.values()) == {"correct"}
         docs["all_empty"] += set(codes.values()) == {"empty"}
         docs["any_wrong"] += "wrong" in codes.values()
-        if i % 20 == 0:
-            print(route, i, flush=True)
     totals = {s: sum(row[s] for row in fields.values()) for s in ("correct", "wrong", "empty")}
     return dict(http=statuses, documents=docs, totals=totals, fields=fields,
                 median_ms=round(median(durations), 2),
                 p95_ms=round(sorted(durations)[(95 * len(durations) - 1) // 100], 2))
+
+
+def measure(client, route, files, references):
+    rows = []
+    for i, (key, expected) in enumerate(references.items(), 1):
+        rows.append(measure_one(client, route, files[key], expected))
+        if i % 20 == 0:
+            print(route, i, flush=True)
+    return summarize(rows)
 
 
 def grid_diagnostic(files):
