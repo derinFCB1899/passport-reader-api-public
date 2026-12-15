@@ -42,11 +42,19 @@ class Checks(StrictModel):
     composite: bool | None = None
 
 
+class CaptureQuality(StrictModel):
+    glare_suspected: bool | None
+    mrz_readability: Literal["partial", "unreadable", "unlocated"]
+    retake_recommended: bool = True
+    recommendation: str
+
+
 class Validation(StrictModel):
     mrz_detected: bool
     checks: Checks
     uncertain_fields: list[str]
     fields: dict[str, FieldEvidence]
+    quality: CaptureQuality | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ExtractionResponse(StrictModel):

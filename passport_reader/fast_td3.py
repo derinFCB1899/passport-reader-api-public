@@ -8,7 +8,9 @@ from fastmrz.recognizer import Recognizer
 from PIL import Image
 
 from .engine import OcrUnavailable
-from .localization import regions, strips, visual_page
+from .glare import GlareReview
+from .localization import regions, retry_regions, sample_pair, strips, visual_page
+from .mrz_geometry import geometry_views
 from .ocr import TesseractAdapter, visual_views
 from .reliability import Observations
 from .schema import ModelInfo
@@ -38,9 +40,52 @@ def agree(texts):
                         agreed_mrz_checks=parsed.checks)
 
 
-def locate(gray, reader):
+def _retry_pairs(page, candidates):
+    for candidate in candidates:
+        if len(candidate["quads"]) != 2:
+            continue
+        for views, lines, flip in strips(page, candidate):
+            yield page, lines, flip, views
+            yield page, lines, flip, sample_pair(page, lines, flip, (.78, .69))
+
+
+def _retry_batches(gray, pending):
+    yield "tight", ((page, lines, flip, sample_pair(page, lines, flip, (.78, .69)))
+                    for page, lines, flip in pending)
+    for page, stage, candidates in retry_regions(gray):
+        yield stage, _retry_pairs(page, candidates)
+    yield "geometry", geometry_views(gray)
+
+
+def _retry(gray, reader, pending, review=None):
+    if min(gray.shape) < 80 or max(gray.shape) > 12 * min(gray.shape):
+        return None
+    for stage, batch in _retry_batches(gray, pending):
+        best = None
+        seen = {}
+        for page, lines, flip, views in batch:
+            texts = [item[0] for item in reader(views)]
+            obs = agree(texts)
+            if not obs or (stage == "geometry" and obs.mrz is None):
+                if review is not None and stage == "geometry":
+                    review.consider(page, lines, flip, texts)
+                continue
+            fields = obs.agreed_mrz_fields
+            if any(k in seen and seen[k] != v for k, v in fields.items()):
+                return None
+            seen.update(fields)
+            if best is None or len(fields) > len(best[0].agreed_mrz_fields):
+                best = obs, page, lines, flip
+        if best:
+            obs, page, lines, flip = best
+            return obs, stage, visual_page(page, lines, flip)
+    return review.recover(reader) if review is not None else None
+
+
+def locate(gray, reader, review=None):
     """Prefer a complete, unambiguous read. Do not pool fields from different regions."""
     best = None
+    pending = []
     for page, stage, candidates in regions(gray):
         for candidate in candidates:
             if len(candidate["quads"]) != 2:
@@ -49,6 +94,12 @@ def locate(gray, reader):
                 texts = [item[0] for item in reader(views)]
                 obs = agree(texts)
                 if not obs:
+                    if review is not None:
+                        review.consider(page, lines, flip, texts)
+                    # Only retain plausible TD3 geometries. Never reuse decoded characters.
+                    if any((t.startswith("P") and 38 <= len(t) <= 48)
+                           or (42 <= len(t) <= 46 and t.count("<") > 6) for t in texts[::2]):
+                        pending.append((page, lines, flip))
                     continue
                 if best:
                     prior = best[0].agreed_mrz_fields
@@ -59,7 +110,7 @@ def locate(gray, reader):
                 break
         if best and best[0].mrz:
             break
-    return best
+    return best if best is not None else _retry(gray, reader, pending, review)
 
 
 class FastAdapter:
@@ -78,11 +129,12 @@ class FastAdapter:
 
     def observe(self, image):
         try:
-            found = locate(np.asarray(image.convert("L")), self.reader)
+            review = GlareReview()
+            found = locate(np.asarray(image.convert("L")), self.reader, review)
         except (cv2.error, np.linalg.LinAlgError) as error:
             raise OcrUnavailable("FastMRZ inference failed") from error
         if not found:
-            return Observations()
+            return Observations(quality=review.quality())
         obs, _, page = found
         with Image.fromarray(page) as aligned:
             obs.visual, obs.visual_confirmed = visual_views(

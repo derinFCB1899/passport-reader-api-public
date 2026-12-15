@@ -8,7 +8,7 @@ from typing import Protocol
 from PIL import Image
 from pydantic import Field
 
-from .schema import (Checks, ExtractionResponse, FieldEvidence, ModelInfo,
+from .schema import (CaptureQuality, Checks, ExtractionResponse, FieldEvidence, ModelInfo,
                      PassportData, StrictModel, Validation)
 from .td3 import read_td3
 
@@ -23,6 +23,7 @@ class Observations(StrictModel):
     mrz: tuple[str, str] | None = None
     agreed_mrz_fields: dict[str, str] = Field(default_factory=dict)
     agreed_mrz_checks: Checks = Field(default_factory=Checks)
+    quality: CaptureQuality | None = None
     visual: dict[str, str] = Field(default_factory=dict)
     visual_confirmed: dict[str, str] = Field(default_factory=dict)
 
@@ -196,5 +197,5 @@ def resolve(obs: Observations, model: ModelInfo, processing_time_ms: float) -> E
     document_type = data.pop("document_type")
     return ExtractionResponse(document_type=document_type, status=status, data=PassportData(**data),
                               validation=Validation(mrz_detected=has_mrz, checks=checks,
-                                                    uncertain_fields=missing, fields=evidence),
+                                                    uncertain_fields=missing, fields=evidence, quality=obs.quality),
                               model=model, processing_time_ms=processing_time_ms)
