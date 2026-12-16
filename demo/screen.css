@@ -89,8 +89,7 @@ h1 { margin: 0 0 20px; text-align: center; font-size: 29px; letter-spacing: -.9p
 .row { justify-content: space-between; gap: 14px; padding: 9px 0; min-height: clamp(42px,5.7vh,63px); border-bottom: 1px solid #e8edf4 }
 dt { color: var(--sub); flex: none; font-size: 14px }
 dd { font-size: 15px; font-weight: 600; text-align: right; overflow-wrap: anywhere }
-.unknown,.partial { color: #905407 }
-.unknown { font-weight: 500; font-size: 14px }
+.unknown { color: #905407; font-weight: 500; font-size: 14px }
 pre { padding: 20px 0; font: 14px/2 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
 pre .name { color: #3048b2 }
 pre .value { color: #036949 }

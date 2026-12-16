@@ -105,7 +105,6 @@ function render(data, summary = "", detail = "") {
     const value = data[key];
     dd.textContent = value ?? "Kontrol gerekli";
     if (value === null) dd.className = "unknown";
-    else if (key.endsWith("_date") && value.length === 8) dd.className = "partial";
     row.append(dt, dd);
     byId("fields").append(row);
   }
@@ -278,9 +277,7 @@ async function run() {
     if (!Object.keys(fields).every(k => data[k] === null || typeof data[k] === "string")) throw new Error();
     const count = Object.keys(fields).filter(k => data[k] !== null).length;
     const summary = count + "/" + Object.keys(fields).length + " · " + seconds() + " sn";
-    const shortYear = [data.birth_date, data.expiry_date].some(value => value?.length === 8);
-    const detail = !count ? "Alt iki satırı net çekin." : shortYear ? "Yüzyıl doğrulanamadı (GG.AA.YY)." : "";
-    render(data, summary, detail);
+    render(data, summary, count ? "" : "Alt iki satırı net çekin.");
     byId("fieldsBtn").focus({preventScroll: true});
     if (matchMedia("(max-width:850px)").matches) document.querySelector(".output").scrollIntoView({block:"start"});
   } catch {
