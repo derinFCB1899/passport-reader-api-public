@@ -12,7 +12,7 @@ The user chose Nuqta, Xiaomi and GLM-OCR for a Colab comparison. Codex wrote [no
 
 ## Earlier API work
 
-OpenAI Codex, including parallel coding and research agents, implemented and evaluated this revision in the shared repository. The user supplied the case-study brief, initial model list, hardware context and the earlier repository. The earlier README credited Codex with the initial seven-field reader, tests, specimen selection and presentation.
+OpenAI Codex, including parallel coding and research agents, implemented and evaluated this revision in the shared repository. The user supplied the case-study brief, initial model list, hardware context and the earlier repository. The earlier README credited Codex with the initial seven-field reader, tests and specimen selection.
 
 | Area | Contribution by Codex | Evidence available to a reviewer |
 | --- | --- | --- |
@@ -21,11 +21,11 @@ OpenAI Codex, including parallel coding and research agents, implemented and eva
 | Debugging and tests | Exercised the old suite, tested request parsing, model reuse, malformed model responses, date ambiguity, check digits, conflict behavior, negative controls and benchmark denominators. Compared output with fixture ground truth. | Runnable unittest suite and recorded example from a real loopback HTTP request. [Tests](../tests) · [Demo response](../results/demo-response.json) |
 | Ground truth and benchmark design | Invented records, rendered synthetic pages with known masks, assigned correlated variants to identity groups, defined scoring, and implemented the measurement/reporting code. Transcribed the two existing official German examples for a separate check. | Hashes, labels, generator, per-field decisions, run metadata and source digests. [Synthetic manifest](../datasets/manifest.json) · [Official-specimen report](../results/tesseract-specimens.json) |
 | Executed experiments | Ran the local API, default/best English OCR comparisons, evidence ablation, and GPU comparisons of Qwen 2B FP16, its document adapter, and Qwen 2B NF4. Measurements count abstentions and incorrect accepted values separately. | [Machine-readable results](../results) · [Benchmark comparison](../results/comparison.md) |
-| Writing | Drafted the English documentation and Turkish demo from the implementation and recorded outputs. | [Development log](DEVELOPMENT_LOG.md) |
+| Documentation and demo | Prepared the documentation and Turkish demo based on the implementation and recorded outputs. | [Demo](../demo/) · [Development log](DEVELOPMENT_LOG.md) |
 
 During the delivery check, Codex reproduced a conflicting passport number on the seven-field endpoint, added the visual veto, and reran the nine HTTP examples and the conflict control. Codex also rescored the recorded multi-model API responses on the seven requested fields and repeated the default CPU test. The comparison uses the saved GPU runs. [Seven-field results](../results/seven-fields.md)
 
-The synthetic labels come from source records fixed before inference. The same AI-assisted engineering process designed the fixtures and the service. The official labels have no independent human annotation review. Measured values were computed by executing code against those labels. Model-card assertions and architectural expectations have a different evidentiary basis. Human reproduction, manual code authorship and interview rehearsal have not been claimed.
+The synthetic labels come from source records fixed before inference. The same AI-assisted engineering process designed the fixtures and the service. The official labels have no independent human annotation review. Measured values were computed by executing code against those labels. Model-card assertions and architectural expectations have a different evidentiary basis. Human reproduction, manual code authorship and independent human review have not been claimed.
 
 The Windows GPU experiments used the same pinned 2B weights as the Colab configuration, repackaged into smaller safetensors shards because Windows could not map the single file. Codex generated the sharding utility, verified the original digest and each copied tensor payload, installed the local GPU stack and ran inference on synthetic documents. The loaded device and dtype appear in each completed report. [GPU evidence](../results/vlm) · [Reproduction steps](../README.md#windows-checkpoint-loading)
 
@@ -35,7 +35,7 @@ Codex and two AI review agents compared the latest three commits with the case b
 
 ## FastMRZ demo package
 
-The project owner supplied a working tree with the FastMRZ integration, selected a free demo and authorized a branch push. Codex extended the benchmark for authenticated loopback HTTP, added regression checks and container startup support, wrote the Docker and Render files, validated the Blueprint schema and prepared the [measurement report](../results/validation80/fastmrz-release.md). These engineering and reporting steps used substantial AI assistance. The measurements compare API responses directly with dataset labels. No language model judged or filled passport fields. The packaged application uses FastMRZ and Tesseract locally in the worker. The Render service has not been created.
+The project owner supplied a working tree with the FastMRZ integration, selected a free demo and authorized a branch push. Codex extended the benchmark for authenticated loopback HTTP, added regression checks and container startup support, wrote the Docker and Render files, validated the Blueprint schema and prepared the [measurement report](../results/validation80/fastmrz-release.md). These engineering and reporting steps used substantial AI assistance. The measurements compare API responses directly with dataset labels. No language model judged or filled passport fields. The packaged application uses FastMRZ and Tesseract locally in the worker. This packaging step preceded the [Render deployment](RENDER.md).
 
 ## Automatic retries
 
@@ -47,7 +47,7 @@ Codex wrote the split checks, checkpointing, grouped scoring and bootstrap repor
 
 ## Perspective and glare
 
-Codex prototyped image processing on difficult samples, implemented MRZ geometry fitting, local contrast correction, tests and paired scoring, and wrote the [comparison](../results/geometry/README.md). Both the 80 validation images and errors from the earlier 298-image test informed development. The replay used original JPEGs. No OCR text was filled by a language model. Independent performance of this version remains unmeasured.
+Codex prototyped image processing on difficult samples, implemented MRZ geometry fitting, local contrast correction, tests and paired scoring, and wrote the [comparison](../results/geometry/README.md). Both the 80 validation images and errors from the earlier 298-image test informed development. The replay used original JPEGs. No OCR text was filled by a language model. The independent MIDV-500 check followed this development run.
 
 ## Local reflection experiment
 
@@ -60,3 +60,17 @@ The project owner requested an independent check against 90% accuracy. Codex res
 ## Phone upload fix
 
 The user reported HTTP 415 on iOS. Codex reproduced the rejection locally with JPEG bytes and missing, generic or stale HEIF media types, implemented byte-based uploads and a restricted fallback on the demo endpoint, and added regression tests. The embedded browser returned seven fields on a large local JPEG specimen. This test does not establish which header the original device sent or verify native HEIC decoding on physical iOS hardware.
+
+At the user's request, Codex removed the short-year warning and color highlight from the demo. The reader and the dates it returns did not change. Codex checked the UI with simulated full, partial and empty results and ran the demo tests.
+
+The [local JPEG replay](../results/validation80/demo-phone.md) used 80 existing validation images. Codex implemented the demo route comparison and tested date normalization. The [recorded counts](../results/validation80/demo-phone.json) cover the server-side demo path. They do not measure browser HEIC support.
+
+## Model selection and testing decisions
+
+The project owner chose FastMRZ for API integration following the [paired comparison](../results/validation80/summary.csv), requested an end-to-end retest on 80 full photos and later asked for an independent evaluation on other passports. Codex wrote most of the application code, ran the tests, investigated failures and contributed to analysis and reporting. For the independent evaluation, Codex selected MIDV-500 and implemented the evaluation protocol. The project owner also chose Nuqta, Xiaomi and GLM-OCR for an earlier comparison.
+
+Codex ran 137 automated tests and exercised the local API and demo with the three bundled examples. It checked the raw and multipart endpoints and the saved JSON responses.
+
+## Hosted demo check
+
+In a separate browser check, Codex used the [Render demo](https://passport-reader-demo.onrender.com/) with the three built-in specimens. The clean example returned seven fields in 19.2 seconds. The conflict example returned six fields in 7.9 seconds and withheld the passport number. The masked example returned seven nulls in 8.9 seconds. Uploading the same fictional conflict example through the file picker and selecting “Oku” reproduced the six-field response in 8.3 seconds. All four JSON responses matched the local examples. The times are individual readings from the interface after the service woke up. This check covered three distinct specimens in a desktop browser and did not test iOS or HEIC uploads.

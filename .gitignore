@@ -6,7 +6,13 @@ __pycache__/
 .venv-*/
 .model-cache/
 .cache/
-output/playwright/
+/output/
+/sunum/
+/docs/PRESENTATION.md
+*.pptx
+*.ppt
+*.pptm
+*.ppsx
 .hf/
 .ipynb_checkpoints/
 private/

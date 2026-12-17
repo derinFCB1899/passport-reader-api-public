@@ -38,12 +38,19 @@ def measure_one(client, route, jpeg, expected):
     args = (dict(files={"file": ("page.jpg", jpeg, "image/jpeg")})
             if route == "/extract" else
             dict(content=jpeg, headers={"Content-Type": "image/jpeg"}))
+    if route == "/demo/read":
+        args["headers"]["X-Passport-Demo"] = "1"
     start = perf_counter()
     response = client.post(route, **args)
     elapsed = (perf_counter() - start) * 1000
     codes = {}
     if response.status_code == 200:
         actual = common_fields(response.json()) if route == "/extract" else response.json()
+        if route == "/demo/read":
+            for field in ("birth_date", "expiry_date"):
+                if actual[field]:
+                    day, month, year = actual[field].split(".")
+                    actual[field] = year[-2:] + month + day
         codes = {k: "empty" if actual[k] is None else "correct" if actual[k] == expected[k]
                  else "wrong" for k in MRZ_FIELDS}
     return dict(status=response.status_code, elapsed_ms=elapsed, codes=codes)
@@ -97,7 +104,9 @@ def grid_diagnostic(files):
     return dict(counts)
 
 
-def run(grid_only=False, loopback=False):
+def run(grid_only=False, loopback=False, demo_only=False):
+    if demo_only and (loopback or grid_only or settings.default != FAST_ID):
+        raise ValueError("Demo benchmark requires local FastMRZ TestClient mode")
     if settings.default not in (OCR_ID, FAST_ID) or (grid_only and settings.default != OCR_ID):
         raise ValueError("Use Tesseract for grid diagnostics or select a supported OCR model")
     with tarfile.open(midv_archive(ROOT, "templates"), "r:") as tar:
@@ -127,6 +136,19 @@ def run(grid_only=False, loopback=False):
         print(json.dumps(report, indent=2))
         return report
     headers = {"Authorization": "Bearer " + settings.api_key} if settings.api_key else {}
+    if demo_only:
+        import demo
+        from unittest.mock import patch
+        session = TestClient(demo.app, headers={"Sec-Fetch-Site": "same-origin"})
+        with patch.object(demo, "DEMO_PER_MINUTE", len(keys)), session as client:
+            if client.get("/ready").status_code != 200:
+                raise RuntimeError("Demo startup failed")
+            report.update(transport="local demo TestClient", model=registry.runtime()["revision"],
+                          demo_budget=len(keys), date_scoring="Compare YYMMDD only")
+            report["packages"].update({k: version(k) for k in ("fastmrz", "opencv-python-headless", "numpy")})
+            report["/demo/read"] = measure(client, "/demo/read", files, references)
+            print(json.dumps(report, indent=2))
+            return report
     if loopback:
         import httpx
         session = httpx.Client(base_url="http://127.0.0.1:8000", headers=headers, trust_env=False, timeout=90)
@@ -152,16 +174,17 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--grid-only", action="store_true", help="Diagnose localization before recognition")
+    parser.add_argument("--demo-only", action="store_true", help="Local anonymous demo route with 80 test slots")
     parser.add_argument("--loopback", action="store_true", help="Use a local worker with matching settings")
     parser.add_argument("--output", type=Path, help="New JSON file for aggregate results")
     args = parser.parse_args()
     if args.output and args.output.exists():
         parser.error("Choose a new output file")
-    result = run(args.grid_only, args.loopback)
+    result = run(args.grid_only, args.loopback, args.demo_only)
     if args.output:
         with args.output.open("x", encoding="utf8") as f:
             json.dump(result, f, indent=2)
             f.write("\n")
-    if not args.grid_only and any(result[r]["http"] != {"200": result["n"]}
-                                  for r in ("/v1/passports/extract", "/extract")):
+    routes = ("/demo/read",) if args.demo_only else ("/v1/passports/extract", "/extract")
+    if not args.grid_only and any(result[r]["http"] != {"200": result["n"]} for r in routes):
         raise SystemExit("Incomplete HTTP run. See status counts above.")

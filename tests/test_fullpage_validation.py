@@ -6,6 +6,19 @@ from benchmarks.midv_scoring import MRZ_FIELDS
 
 
 class FullPageValidationTests(TestCase):
+    def test_demo_compares_both_display_date_lengths_with_printed_digits(self):
+        client = Mock()
+        data = dict.fromkeys(MRZ_FIELDS)
+        data.update(birth_date="11.04.1988", expiry_date="21.03.31")
+        response = Mock(status_code=200)
+        response.json.return_value = data
+        client.post.return_value = response
+        expected = dict.fromkeys(MRZ_FIELDS, "REF")
+        expected.update(birth_date="880411", expiry_date="310321")
+        report = measure(client, "/demo/read", {"a": b"jpeg"}, {"a": expected})
+        self.assertEqual(report["totals"], {"wrong": 0, "empty": 5, "correct": 2})
+        self.assertEqual(client.post.call_args.kwargs["headers"]["X-Passport-Demo"], "1")
+
     def test_projection_only_compares_printed_date_digits(self):
         data = dict.fromkeys(MRZ_FIELDS)
         data.update(date_of_birth="1988-04-11", date_of_expiry=None)

@@ -12,6 +12,7 @@ Güncel API’nin yeni pasaportlarda nasıl çalıştığı için [MIDV-500 bağ
 | İlk sürüm yeni belgelerde ne yaptı? | [İlk bağımsız test](holdout298/README.md) ve [referans incelemesi](holdout298/analysis.md) | 298 farklı MIDV-2020 pasaportu |
 | Hata incelemesinden sonra ne kazandık? | [Perspektif düzeltme](geometry/README.md) ve [yansıma analizi](glare/README.md) | Aynı 298 fotoğraf, geliştirme amaçlı tekrar |
 | Son sürüm başka belgelere genellendi mi? | [Yeni test protokolü](external500/protocol.md), [rapor](external500/README.md) ve [ölçümler](external500/scores.json) | 10 yeni MIDV-500 pasaportu, 80 ana ve 20 ek çekim |
+| Demo yolu kayıtlı JPEG’leri okuyabildi mi? | [Yöntem ve kapsam](validation80/demo-phone.md) ve [sonuçlar](validation80/demo-phone.json) | MIDV-2020’deki 80 doğrulama fotoğrafıyla yerel tekrar. HEIC dönüşümü ve Render bu ölçümün dışında. |
 
 ## Sonuçları okuma
 

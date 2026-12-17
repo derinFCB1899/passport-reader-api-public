@@ -1,7 +1,8 @@
-# Render Free üzerinde korumalı pasaport demosu
+# Render üzerinde pasaport demosu ve korumalı API
 
-**Durum · 15 Aralık 2026**
-Dağıtım paketi hazırlandı. Render'da bir hizmet oluşturulmadı. [Güncel yerel ölçüm](../results/glare/README.md) Windows'ta yapıldı. Linux imajı ve ücretsiz sunucudaki bellek, hız ve zaman aşımı davranışı henüz doğrulanmadı.
+[Görüşme demosunda](https://passport-reader-demo.onrender.com/) tarayıcı, örnek görseli sunucudaki [demo uygulamasına](../demo/__init__.py) gönderir. `POST /demo/read` yolu API anahtarı istemez. Sunucudaki her uygulama süreci, tüm ziyaretçiler için 60 saniyede toplam 12 demo isteği kabul eder. Korumalı API yollarına erişim için ise anahtar gerekir.
+
+[Bağımsız test](../results/external500/README.md) yerel ortamda yapıldı. Render performansı ve telefon tarayıcısında dosya dönüşümü bu ölçümün kapsamı dışındadır.
 
 ## Yayın öncesi
 
@@ -9,10 +10,10 @@ Dağıtım paketi hazırlandı. Render'da bir hizmet oluşturulmadı. [Güncel y
 - [Ücretsiz plan](https://render.com/docs/free) 15 dakika boşta kalınca uyur. İlk isteğin gecikmesini bekleyin. [Kaynaklar](https://render.com/docs/blueprint-spec) 0,1 CPU ve 512 MB bellekle sınırlı. Aynı anda bir belge işlenir. Yoğunken API 503 döndürür.
 - Çalışma alanının ücretsiz kotasını, ücretli eklentileri ve ödeme yöntemi durumunu kontrol edin. Kart kayıtlıysa kota aşımı ücret doğurabilir. Ücretsiz kalmak için kart veya ödeme istenirse işlemi durdurun.
 
-## Daha sonra yayınlamak için
+## Yeni bir servis kurmak için
 
-1. [Render panelinde](https://dashboard.render.com/) **New → Blueprint** seçin. GitHub'da yalnızca `derinFCB1899/passport-reader-api-public` deposuna erişim verin.
-2. Dal olarak **`main`**, dosya olarak **`render.yaml`** seçin. [Blueprint kılavuzu](https://render.com/docs/infrastructure-as-code) otomatik eşitlemeyi açıklar. Değişiklikleri elle onaylamak istiyorsanız Blueprint eşitlemesini de kapatın.
+1. [Render panelinde](https://dashboard.render.com/) **New → Blueprint** seçin. GitHub’da yalnızca dağıtım için kullandığınız depoya erişim verin.
+2. [render.yaml](../render.yaml) dosyasındaki `branch` değerinin dağıtacağınız dal ile eşleştiğini kontrol edin. Aynı dalı ve **`render.yaml`** dosyasını seçin. [Blueprint kılavuzu](https://render.com/docs/infrastructure-as-code) otomatik eşitlemeyi açıklar. Değişiklikleri elle onaylamak istiyorsanız Blueprint eşitlemesini de kapatın.
 3. Önizlemede yalnızca bir **Free** Docker web servisi, Frankfurt bölgesi ve `/ready` kontrol yolu olduğunu doğrulayın. Ek kaynak varsa durun. [Yapılandırma](../render.yaml) servis düzeyinde otomatik dağıtımı kapatır. `PASSPORT_API_KEY` değerini Render üretir.
 4. İlk derlemeden sonra `/health` ve `/ready` için HTTP 200 bekleyin. İkinci kontrol başlangıçtaki model yüklemesini sınar. Doğruluk için aşağıdaki örneklerin de geçmesi gerekir.
 

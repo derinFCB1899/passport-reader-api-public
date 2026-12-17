@@ -8,7 +8,7 @@ The [perspective follow-up](../results/geometry/README.md) reached 90.60% field 
 
 ## What changed
 
-Reviewed [103a9c4 through 4e5c3f2](https://github.com/derinFCB1899/passport-reader-api-public/compare/103a9c4...4e5c3f2) on `main`. The three commits were recorded on 14 December in Istanbul. The remote and local tips matched at review time. There was no later commit dated 15 December.
+The three changes below were recorded on 14 December in Istanbul. The revision identifiers refer to the original development history.
 
 | Commit | Istanbul time | Scope |
 | --- | --- | --- |

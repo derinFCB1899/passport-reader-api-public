@@ -4,7 +4,9 @@ Bir TD3 pasaport sayfasından **ad, soyad, pasaport numarası, uyruk, doğum tar
 
 [Bağımsız test](results/external500/README.md) · [Model karşılaştırması](docs/STUDY8.md) · [Karar kuralları](docs/RELIABILITY.md) · [Yapay zekâ katkısı](docs/AI_USAGE.md)
 
-> **Demo kapsamı** — Yalnızca sentetik veya resmî olarak yayımlanmış örnek belgeler kullanın. Servis belgenin gerçekliğini doğrulamaz. Render için dağıtım dosyaları hazır, canlı servis henüz kurulmadı.
+> [Render demosunda](https://passport-reader-demo.onrender.com/) yalnızca sentetik veya resmî olarak yayımlanmış örnek belgeler kullanın. Servis belgenin gerçekliğini doğrulamaz.
+
+**Kısa demo** — Önce “Net pasaport” örneğinde yedi alanı, ardından “Çelişkili” örneğinde JSON yanıtını gösterin. Basılı numara ile MRZ uyuşmadığında `passport_number` alanı `null` kalır. [Demo arayüzü](demo/) anahtar istemez. Korumalı API yolları aşağıda açıklanmıştır.
 
 ## Sonuçlar
 
@@ -17,6 +19,7 @@ En güncel bağımsız testte 10 yeni pasaportun 80 çekiminden **61’i tamamen
 | [MIDV-2020 ilk bağımsız test](results/holdout298/README.md) | 298 belge, önceki sürüm | 1.778/2.086 (%85,23) | 250/298 |
 | [Perspektif düzeltme](results/geometry/README.md) | Aynı 298 belge üzerinde geliştirme | 1.890/2.086 (%90,60) | 266/298 |
 | [Yansıma ve okunabilirlik](results/glare/README.md) | Aynı 298 belge üzerinde geliştirme | 1.922/2.086 (%92,14) | 268/298 |
+| [Yerel demo kontrolü](results/validation80/demo-phone.md) | MIDV-2020, daha önce kullanılan 80 JPEG | 534/560 (%95,36) | 74/80 |
 
 Alan doğruluğunda boş ve yanlış alanlar paydada kalır. Aynı belgenin farklı çekimleri bağımsız belge sayılmaz. %92,14 sonucu, hataları daha önce incelenen fotoğrafların yeniden ölçümüdür. [Deneylerin sırası ve kaynakları](results/README.md)
 
@@ -90,4 +93,4 @@ Korumalı modda iki POST yolu ve model listesi `Authorization: Bearer <anahtar>`
 | Okuma ve doğrulama | [API](passport_reader/api.py) · [FastMRZ](passport_reader/fast_td3.py) · [TD3 ayrıştırıcı](passport_reader/td3.py) · [Alan kararları](passport_reader/reliability.py) |
 | Deneyler | [Ölçüm kodu](benchmarks/) · [Colab defterleri](notebooks/) · [Önceki Tesseract ve VLM deneyleri](docs/LOCAL_EXPERIMENTS.md) |
 | Doğrulama | [Otomatik testler](tests/) · [Örnek veri](datasets/README.md) · [Sonuçlar](results/README.md) |
-| Teknik görüşme | [Yapay zekâ kullanım dökümü](docs/AI_USAGE.md) |
+| Ölçümler | [Deneylerin sırası](results/README.md) · [Demo sonuçları](results/validation80/demo-phone.json) · [Yapay zekâ kullanım dökümü](docs/AI_USAGE.md) |

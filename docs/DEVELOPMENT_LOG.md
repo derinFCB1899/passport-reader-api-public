@@ -2,7 +2,7 @@
 
 ## 11 December 2026
 
-The starting directory was the existing Git checkout for `derinFCB1899/passport-reader-api-public`. Both the local base and GitHub's advertised main referred to `8b0a4b6f5368af1434e85de1032e92d55166be8f`. It already contained a Tesseract API, annotated examples, a historical benchmark and unit tests. An edited OCR engine and untracked comparison scripts and selection images predated this work. They were inspected and retained. The earlier selection images have no part in the new benchmark or Colab bundle.
+The starting directory contained a Tesseract API, annotated examples, a historical benchmark and unit tests. An edited OCR engine, comparison scripts and selection images predated this work. The earlier selection images have no part in the new benchmark or Colab bundle.
 
 | Check before installing | Observation |
 | --- | --- |
@@ -22,7 +22,7 @@ The starting directory was the existing Git checkout for `derinFCB1899/passport-
 5. Exercise the local CPU installation in isolation. Run unit and HTTP contract tests, start a Uvicorn server on loopback, fetch health and Swagger, and send the clean fictional worksheet over a real multipart connection. All twelve returned values agreed with the annotation. The checked-in response includes measured duration and weights identity. [Recorded response](../results/demo-response.json)
 6. Prepare three Colab notebooks with a checked source bundle containing only required code and synthetic test fixtures. Compile all notebook cells and test the bundle's unpacking checks and in-process development benchmark locally. The notebooks record skipped and failed configurations separately. [Colab workflow](COLAB.md)
 
-The older published metrics describe the seven-field task. Current interview materials use separate measurements for the expanded data contract. Review the observed accent errors and reduced coverage on the official specimens before drawing conclusions about a deployment population.
+The older metrics describe the seven-field task. The expanded data contract has separate measurements. Review the observed accent errors and reduced coverage on the official specimens before drawing conclusions about a deployment population.
 
 The final CPU replay used the isolated Python 3.13 environment. Project tests caught a semantic edge case: a string of filler characters can have a valid check digit for an empty mandatory identifier. A regression test now requires the mandatory raw-zone content before returning the whole MRZ. After that change the same test and validation splits were run again with both weight sets. The field outcomes were unchanged. Each final JSON records the source digests of its run.
 
@@ -35,8 +35,6 @@ A CUDA tensor calculation verified PyTorch 2.9.1+cu128 on the RTX 4060 Laptop GP
 A clean archive of local commit `19ab296` passed all 45 tests and the two-image development evaluation using the isolated CPU environment. It reproduced 23 correct values on 23 readable fields and one correct null. The earlier untracked selection images and local weight caches are excluded from the commit.
 
 All three VLM runs completed on the ten-image test split with the same manifest. The adapter's restored parameters were checked before the tuned run. The Qwen checkpoint loader then reported 625 FP16 parameter tensors for the unquantized base and 300 packed uint8 tensors plus 325 FP16 tensors for the NF4 base. The CPU reports predate the Windows sharding option in the optional VLM loader. Their file fingerprints for the actual OCR, resolver and API implementations match the measured versions. The three GPU reports fingerprint the sharding-aware loader. [Completed model comparison](../results/comparison.md)
-
-The GitHub connector identified the original repository as private. The delivery branch was prepared locally. Publishing that branch and granting interviewers access are separate repository-owner actions.
 
 ## 15 December 2026
 
